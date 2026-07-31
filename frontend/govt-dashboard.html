@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raise IT - Government Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="govt-dashboard.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ===================== SIDEBAR ===================== -->
+
+<aside class="sidebar">
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-tree"></i>
+        </div>
+
+        <div class="logo-text">
+            <h2>RAISE IT</h2>
+            <p>Smart Village</p>
+            <p>Grievance System</p>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <ul>
+
+            <li>
+                <a href="govt-dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    Submit Complaint
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-regular fa-rectangle-list"></i>
+                    My Complaints
+                </a>
+            </li>
+
+            <hr>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-list"></i>
+                    All Complaints
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="#">
+                    <i class="fa-regular fa-folder-open"></i>
+                    Complaint Details
+                </a>
+            </li>
+
+            <hr>
+
+            <li>
+                <a href="#">
+                    <i class="fa-regular fa-bell"></i>
+                    Notifications
+                    <span class="badge">3</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="profile.html">
+                    <i class="fa-regular fa-user"></i>
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-headset"></i>
+                    Help & Support
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Bottom Card -->
+
+    <div class="sidebar-bottom">
+
+        <div class="bottom-card">
+
+            <div class="leaf">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div>
+                <h4>Together for a</h4>
+                <h3>Better Village</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+ <!-- ===================== MAIN CONTENT ===================== -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div class="left-header">
+
+                <button id="menuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h2>
+                    Welcome back,
+                    <span>Officer</span>
+                </h2>
+
+            </div>
+
+
+            <div class="right-header">
+
+                <div class="notification">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span>3</span>
+
+                </div>
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/100?img=12">
+
+                    <span>Village Officer</span>
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- Welcome Banner -->
+
+        <section class="welcome-card">
+
+            <h1>Welcome to Raise It</h1>
+
+            <h2>Together for a Better Village</h2>
+
+            <p>
+                View all citizen complaints, monitor their status,
+                assign work to departments and ensure faster
+                resolution for a better village.
+            </p>
+
+        </section>
+
+
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <!-- Card 1 -->
+
+            <div class="stat-card">
+
+                <div class="icon green">
+
+                    <i class="fa-regular fa-file-lines"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Total Complaints</h4>
+
+                    <h2>1248</h2>
+
+                    <p>All time complaints</p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Card 2 -->
+
+            <div class="stat-card">
+
+                <div class="icon blue">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>In Progress</h4>
+
+                    <h2>356</h2>
+
+                    <p>Complaints in progress</p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Card 3 -->
+
+            <div class="stat-card">
+
+                <div class="icon darkgreen">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Resolved</h4>
+
+                    <h2>892</h2>
+
+                    <p>Complaints resolved</p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Card 4 -->
+
+            <div class="stat-card">
+
+                <div class="icon orange">
+
+                    <i class="fa-regular fa-flag"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Pending</h4>
+
+                    <h2>128</h2>
+
+                    <p>Awaiting action</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Remaining Sections -->
+
+        <!-- Part 2 continues from here -->
+                 <!-- ===================== CONTENT SECTION ===================== -->
+
+        <section class="content-area">
+
+            <!-- ================= RECENT COMPLAINTS ================= -->
+
+            <div class="recent-complaints">
+
+                <div class="section-header">
+                    <h2>Recent Complaints</h2>
+
+                    <button class="view-btn">
+                        View All
+                    </button>
+                </div>
+
+
+                <!-- Complaint 1 -->
+
+                <div class="complaint-item">
+
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356df?w=300"
+                        alt="Road Damage">
+
+                    <div class="complaint-info">
+
+                        <h3>Road Damage</h3>
+
+                        <p>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ward 12, Village Center
+                        </p>
+
+                        <span>Complaint ID : #100123</span>
+
+                    </div>
+
+                    <div class="complaint-status">
+
+                        <span class="status progress">
+                            In Progress
+                        </span>
+
+                        <small>28 Jul 2026</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Complaint 2 -->
+
+                <div class="complaint-item">
+
+                    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=300"
+                        alt="Street Light">
+
+                    <div class="complaint-info">
+
+                        <h3>Street Light Not Working</h3>
+
+                        <p>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ward 8, Near School
+                        </p>
+
+                        <span>Complaint ID : #100122</span>
+
+                    </div>
+
+                    <div class="complaint-status">
+
+                        <span class="status pending">
+                            Pending
+                        </span>
+
+                        <small>27 Jul 2026</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Complaint 3 -->
+
+                <div class="complaint-item">
+
+                    <img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?w=300"
+                        alt="Water Leakage">
+
+                    <div class="complaint-info">
+
+                        <h3>Water Leakage</h3>
+
+                        <p>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ward 5, Old Market
+                        </p>
+
+                        <span>Complaint ID : #100121</span>
+
+                    </div>
+
+                    <div class="complaint-status">
+
+                        <span class="status resolved">
+                            Resolved
+                        </span>
+
+                        <small>26 Jul 2026</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= QUICK ACTIONS ================= -->
+
+            <div class="quick-actions">
+
+                <h2>Quick Actions</h2>
+
+                <div class="action-grid">
+
+                    <div class="action-card">
+
+                        <div class="action-icon green">
+
+                            <i class="fa-regular fa-file-circle-plus"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Submit New Complaint</h4>
+
+                            <p>Report an issue in your village</p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="action-card">
+
+                        <div class="action-icon green">
+
+                            <i class="fa-regular fa-file-lines"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>View My Complaints</h4>
+
+                            <p>Track your complaint status</p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="action-card">
+
+                        <div class="action-icon green">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Notifications</h4>
+
+                            <p>View latest updates and alerts</p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="action-card">
+
+                        <div class="action-icon green">
+
+                            <i class="fa-solid fa-headset"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Help & Support</h4>
+
+                            <p>Get assistance and support</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <p>
+                © 2026 Raise It - Smart Village Grievance System.
+                All Rights Reserved.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="#">Privacy Policy</a>
+
+                <span>|</span>
+
+                <a href="#">Terms of Service</a>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- JavaScript -->
+<script src="govt-dashboard.js"></script>
+
+</body>
+</html>
