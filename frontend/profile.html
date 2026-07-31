@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Profile | Raise It</title>
+<meta name="description" content="Government officer profile — view and manage your Raise It account details.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <img src="images/gov-logo.svg" alt="Government of India emblem">
+      <div class="sidebar__brand-text">
+        <span class="sidebar__brand-name">Raise It</span>
+        <span class="sidebar__brand-tag">Village Grievance Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="sidebar__link" href="index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+      <a class="sidebar__link" href="submit-complaint.html">
+  <i class="fa fa-plus-circle"></i><span>Submit Complaint</span>
+</a>
+
+<a class="sidebar__link" href="my-complaints.html">
+  <i class="fa fa-list"></i><span>My Complaints</span>
+</a>
+
+<a class="sidebar__link" href="all-complaints.html">
+  <i class="fa fa-clipboard-list"></i><span>All Complaints</span>
+</a>
+     <a class="sidebar__link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+     <a class="sidebar__link" href="profile.html"><i class="fa-solid fa-id-badge"></i><span>My Profile</span></a>
+      <a class="sidebar__link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      <a class="sidebar__link" href="help.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
+      <a class="sidebar__link" href="logout.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </nav>
+    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
+  </aside>
+  <div class="sidebar__overlay"></div>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <div class="topbar__title">Official Profile</div>
+        <div class="topbar__subtitle">Your government account details</div>
+      </div>
+    </div>
+    <div class="topbar__right">
+      <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="icon-btn__badge" data-role="notif-count">0</span>
+      </a>
+      <img class="topbar__avatar" src="images/officer-avatar.svg" alt="Officer profile picture">
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main-content">
+
+    <div class="page-header fade-in">
+      <h1>Government Official Profile</h1>
+      <p>View your registered department details and manage your account security.</p>
+    </div>
+
+    <div class="profile-layout">
+
+      <!-- Profile summary card -->
+      <section class="card profile-card fade-in" aria-labelledby="profile-name">
+        <div class="profile-card__cover"></div>
+        <div class="profile-card__body">
+          <div class="profile-card__avatar-wrap">
+            <img src="images/profile.jpg.png" alt="Photo of Officer Ramesh Kumar" class="profile-card__avatar">
+            <span class="profile-card__status" title="Active">
+              <i class="fa-solid fa-circle"></i>
+            </span>
+          </div>
+          <h2 id="profile-name">Ramesh Kumar</h2>
+          <p class="profile-card__role">Grievance Redressal Officer</p>
+          <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Active</span>
+
+          <dl class="profile-card__meta">
+            <div><dt>Employee ID</dt><dd>GOV-TS-08421</dd></div>
+            <div><dt>Department</dt><dd>Rural Development &amp; Panchayat Raj</dd></div>
+            <div><dt>Joined</dt><dd>14 June 2021</dd></div>
+          </dl>
+
+          <div class="profile-card__actions">
+            <button class="btn btn-primary btn-block" id="editProfileBtn" type="button">
+              <i class="fa-solid fa-pen"></i> Edit Profile
+            </button>
+            <button class="btn btn-outline btn-block" id="changePasswordBtn" type="button">
+              <i class="fa-solid fa-lock"></i> Change Password
+            </button>
+            <a class="btn btn-ghost btn-block" href="index.html">
+              <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed info -->
+      <section class="card detail-card fade-in" aria-label="Detailed officer information">
+        <h3 class="detail-card__title"><i class="fa-solid fa-address-card"></i> Account Details</h3>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-item__icon"><i class="fa-solid fa-id-badge"></i></span>
+            <div><span class="detail-item__label">Employee ID</span><span class="detail-item__value">GOV-TS-08421</span></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-item__icon"><i class="fa-solid fa-building-columns"></i></span>
+            <div><span class="detail-item__label">Department</span><span class="detail-item__value">Rural Development &amp; Panchayat Raj</span></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-item__icon"><i class="fa-solid fa-briefcase"></i></span>
+            <div><span class="detail-item__label">Designation</span><span class="detail-item__value">Grievance Redressal Officer</span></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-item__icon"><i class="fa-solid fa-envelope"></i></span>
+            <div><span class="detail-item__label">Email</span><span class="detail-item__value">ramesh.kumar@telangana.gov.in</span></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-item__icon"><i class="fa-solid fa-phone"></i></span>
+            <div><span class="detail-item__label">Phone Number</span><span class="detail-item__value">+91 98765 43210</span></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-item__icon"><i class="fa-solid fa-location-dot"></i></span>
+            <div><span class="detail-item__label">Office Address</span><span class="detail-item__value">Mandal Revenue Office, Siddipet, Telangana &ndash; 502103</span></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-item__icon"><i class="fa-solid fa-calendar-day"></i></span>
+            <div><span class="detail-item__label">Joined Date</span><span class="detail-item__value">14 June 2021</span></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-item__icon"><i class="fa-solid fa-circle-check"></i></span>
+            <div><span class="detail-item__label">Profile Status</span><span class="detail-item__value"><span class="badge badge-success">Active</span></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
+  </footer>
+</div>
+
+<!-- ============ EDIT PROFILE MODAL ============ -->
+<div class="modal-overlay" id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle" hidden>
+  <div class="modal">
+    <div class="modal__header">
+      <h3 id="editProfileTitle"><i class="fa-solid fa-pen"></i> Edit Profile</h3>
+      <button class="modal__close" data-close-modal aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal__body" id="editProfileForm">
+      <div class="form-group">
+        <label class="form-label" for="fullName">Full Name</label>
+        <input class="form-control" type="text" id="fullName" value="Ramesh Kumar" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" type="email" id="email" value="ramesh.kumar@telangana.gov.in" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="phone">Phone Number</label>
+        <input class="form-control" type="tel" id="phone" value="+91 98765 43210" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="address">Office Address</label>
+        <textarea class="form-control" id="address" rows="2" required>Mandal Revenue Office, Siddipet, Telangana – 502103</textarea>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CHANGE PASSWORD MODAL ============ -->
+<div class="modal-overlay" id="changePasswordModal" role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle" hidden>
+  <div class="modal">
+    <div class="modal__header">
+      <h3 id="changePasswordTitle"><i class="fa-solid fa-lock"></i> Change Password</h3>
+      <button class="modal__close" data-close-modal aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal__body" id="changePasswordForm">
+      <div class="form-group">
+        <label class="form-label" for="currentPassword">Current Password</label>
+        <input class="form-control" type="password" id="currentPassword" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="newPassword">New Password</label>
+        <input class="form-control" type="password" id="newPassword" required minlength="6">
+        <span class="form-hint">Use at least 6 characters, including a number.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Confirm New Password</label>
+        <input class="form-control" type="password" id="confirmPassword" required minlength="6">
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Update Password</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

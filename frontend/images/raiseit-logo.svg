@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Raise It logo">
+  <rect x="4" y="4" width="92" height="92" rx="24" fill="#2E7D32"/>
+  <path d="M50 22 L50 62" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M32 40 L50 22 L68 40" stroke="#66BB6A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="50" cy="76" r="6" fill="#FFFFFF"/>
+</svg>

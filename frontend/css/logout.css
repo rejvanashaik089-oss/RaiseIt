@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Logout Page Styles
+   ========================================================================== */
+
+.logout-body {
+  background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-primary) 45%, var(--color-bg) 45%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.logout-screen {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.logout-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2.75rem 2rem;
+  text-align: center;
+}
+
+.logout-card__icon {
+  width: 76px; height: 76px;
+  margin: 0 auto 1.4rem;
+  border-radius: 50%;
+  background: #FCE4E4;
+  color: var(--color-danger);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.9rem;
+}
+
+.logout-card__icon--success {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  animation: popIn 0.45s ease both;
+}
+
+.logout-card h1 { font-size: 1.3rem; color: var(--color-text); margin-bottom: 0.5rem; }
+.logout-card p { color: var(--color-text-muted); font-size: 0.92rem; }
+
+.logout-card__actions { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.75rem; }
+
+#loadingState { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+.logout-loading-text { font-size: 0.92rem; }
+
+@keyframes popIn {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 420px) {
+  .logout-card { padding: 2.25rem 1.5rem; }
+}
