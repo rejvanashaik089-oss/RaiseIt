@@ -1,0 +1,181 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:#f3f8f4;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-page{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:50px;
+}
+
+.logo{
+
+    width:150px;
+    margin-bottom:25px;
+}
+
+h1{
+
+    color:#1b5e20;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+
+    color:#666;
+    margin-bottom:45px;
+    font-size:17px;
+}
+
+.login-form{
+
+    width:100%;
+    max-width:650px;
+}
+
+.input-group{
+
+    display:flex;
+    align-items:center;
+
+    border:2px solid #d9d9d9;
+
+    border-radius:12px;
+
+    margin-bottom:22px;
+
+    background:white;
+
+    padding:18px 20px;
+}
+
+.input-group i{
+
+    color:#2e7d32;
+    font-size:20px;
+}
+
+.input-group input{
+
+    border:none;
+    outline:none;
+
+    flex:1;
+
+    margin-left:15px;
+
+    font-size:17px;
+}
+
+.toggle-password{
+
+    cursor:pointer;
+}
+
+.input-group:focus-within{
+
+    border-color:#2e7d32;
+}
+
+.forgot{
+
+    text-align:right;
+    margin-bottom:25px;
+}
+
+.forgot a{
+
+    color:#2e7d32;
+    text-decoration:none;
+    font-weight:600;
+}
+
+button{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2e7d32;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+
+    background:#1b5e20;
+}
+
+.register{
+
+    text-align:center;
+
+    margin-top:28px;
+
+    font-size:16px;
+}
+
+.register a{
+
+    color:#2e7d32;
+    text-decoration:none;
+    font-weight:600;
+}
+
+@media(max-width:768px){
+
+    .login-page{
+
+        padding:25px;
+    }
+
+    h1{
+
+        font-size:30px;
+        text-align:center;
+    }
+
+    .logo{
+
+        width:180px;
+    }
+
+    .subtitle{
+
+        text-align:center;
+    }
+
+}
