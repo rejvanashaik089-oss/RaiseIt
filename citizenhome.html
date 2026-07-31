@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RaiseIt - Citizen Home</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="phone">
+
+    <div class="header">
+
+        <div>
+            <h2>Hello, Citizen</h2>
+            <p>How can we help your village today?</p>
+        </div>
+
+        <i class="fa-regular fa-bell bell"></i>
+
+    </div>
+
+    <div class="menu">
+
+        <div class="card green" onclick="openRaiseComplaint()">
+            <i class="fa-solid fa-building-columns"></i>
+            <span>Raise Complaint</span>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>View Map</span>
+        </div>
+
+        <div class="card" onclick="openMyComplaints()">
+            <i class="fa-regular fa-file-lines"></i>
+            <span>My Complaints</span>
+        </div>
+
+        <div class="card" onclick="openNotifications()">
+    <i class="fa-regular fa-bell"></i>
+    <span>Notifications</span>
+        </div>
+
+        <div class="card" onclick="openAbout()">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>About RaiseIt</span>
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+
+        <div class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </div>
+
+        <div class="nav-item">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Map</span>
+        </div>
+
+        <div class="nav-item">
+            <i class="fa-regular fa-bell"></i>
+            <span>Notifications</span>
+        </div>
+
+        <div class="nav-item">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
