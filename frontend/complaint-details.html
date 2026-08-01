@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raise It - Complaint Details</title>
+<link rel="stylesheet" href="complaint-details.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="sidebar">
+  <div class="logo"><h2>RAISE IT</h2><p>Smart Village<br>Grievance System</p></div>
+  <ul>
+    <li><a href="#"><i class="fa fa-house"></i> Dashboard</a></li>
+    <li><a href="#"><i class="fa fa-plus-circle"></i> Submit Complaint</a></li>
+    <li><a href="#"><i class="fa fa-list"></i> My Complaints</a></li>
+    <li><a href="#"><i class="fa fa-clipboard-list"></i> All Complaints</a></li>
+    <li class="active"><a href="#"><i class="fa fa-file-circle-check"></i> Complaint Details</a></li>
+    <li><a href="#"><i class="fa fa-bell"></i> Notifications</a></li>
+    <li><a href="#"><i class="fa fa-user"></i> Profile</a></li>
+    <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+    <li><a href="#"><i class="fa fa-circle-question"></i> Help & Support</a></li>
+    <li><a href="#"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+  </ul>
+</div>
+
+<div class="main">
+<header class="header">
+<div><h1>Complaint Details</h1></div>
+<div class="officer"><i class="fa fa-user-circle"></i><span>Village Officer</span></div>
+</header>
+
+<div class="summary">
+<div class="summary-card"><h4>Complaint ID</h4><p>#100123</p></div>
+<div class="summary-card"><h4>Category</h4><p>Road Damage</p></div>
+<div class="summary-card"><h4>Location</h4><p>Ward 12, Village Center</p></div>
+<div class="summary-card"><h4>Status</h4><span class="status">In Progress</span></div>
+</div>
+
+<div class="content">
+<div class="left-column">
+
+<div class="card">
+<h2>Complaint Photo</h2>
+<img src="images/road.jpg" alt="Complaint">
+<button class="btn">View Full Image</button>
+</div>
+
+<div class="card">
+<h2>Update Complaint Status</h2>
+<label>Current Status</label>
+<input type="text" value="In Progress" readonly>
+<label>New Status</label>
+<select id="status">
+<option>Submitted</option>
+<option selected>In Progress</option>
+<option>Resolved</option>
+<option>Closed</option>
+</select>
+<label>Resolution Remarks</label>
+<textarea id="remarks"></textarea>
+<button class="btn" onclick="updateComplaint()">Update Status</button>
+</div>
+
+</div>
+
+<div class="right-column">
+
+<div class="card">
+<h2>Complaint Location</h2>
+<img src="images/map.png" class="map">
+<p>Ward 12, Village Center, Ongole</p>
+<button class="btn">Open in Maps</button>
+</div>
+
+<div class="card">
+<h2>Complaint Timeline</h2>
+<ul class="timeline">
+<li><h4>Complaint Submitted</h4><p>28 July 2026</p></li>
+<li><h4>Under Review</h4><p>28 July 2026</p></li>
+<li><h4>In Progress</h4><p>29 July 2026</p></li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>Keep the citizens informed about complaint status and ensure timely resolution.</p>
+</footer>
+</div>
+<script src="complaint-details.js"></script>
+</body>
+</html>
