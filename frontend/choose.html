@@ -1,53 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaiseIt - Choose Role</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<title>Select Role</title>
-
-<link rel="stylesheet" href="style.css">
-
-<!-- Icons -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <link rel="stylesheet" href="choose.css">
 </head>
-
-<body class="choose-page">
+<body>
 
 <div class="container">
 
-<h1>Select Your Role</h1>
+    <!-- Logo -->
+    <div class="header">
 
-<div class="cards">
+        <img src="assets/logo.png" alt="RaiseIt Logo">
 
-<div class="card citizen"
-onclick="location.href='citizen.html'">
+        <h1>RaiseIt</h1>
 
-<i class="fa-solid fa-user"></i>
+        <p>Select your role to continue</p>
 
-<h2>Citizen</h2>
+    </div>
 
-<p>Report public issues</p>
+    <!-- Cards -->
+    <div class="role-container">
+
+        <!-- Citizen -->
+        <div class="role-card" id="citizen">
+
+            <div class="icon-circle">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h2>Citizen</h2>
+
+            <p>
+                Report issues in your village with photos and GPS.
+            </p>
+
+        </div>
+
+        <!-- Officer -->
+        <div class="role-card" id="officer">
+
+            <div class="icon-circle">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <h2>Government Officer</h2>
+
+            <p>
+                View, manage and resolve reported complaints.
+            </p>
+
+        </div>
+
+    </div>
 
 </div>
 
-<div class="card govt"
-onclick="location.href='login.html'">
-
-<i class="fa-solid fa-building-columns"></i>
-
-<h2>Government Official</h2>
-
-<p>Resolve complaints</p>
-
-</div>
-
-</div>
-
-</div>
+<script src="choose.js"></script>
 
 </body>
 </html>

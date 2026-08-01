@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Official Registration | Raise It</title>
+
+    <link rel="stylesheet" href="css/signup.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <div class="signup-card">
+
+        <img src="rizzzu.png" class="logo" alt="Raise It Logo">
+
+        <h2>Government Official Registration</h2>
+
+        <p class="subtitle">
+            Create your official account to access the Raise It Government Portal.
+        </p>
+
+        <form id="signupForm">
+
+            <!-- Full Name -->
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="fullname" placeholder="Enter Full Name" required>
+                </div>
+            </div>
+
+            <!-- Official Email -->
+
+            <div class="input-group">
+                <label>Official Email</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Enter Official Email" required>
+                </div>
+            </div>
+
+            <!-- Mobile Number -->
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="mobile" maxlength="10" placeholder="Enter Mobile Number" required>
+                </div>
+            </div>
+
+            <!-- Employee ID -->
+
+            <div class="input-group">
+                <label>Employee ID</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-id-card"></i>
+                    <input type="text" id="employeeId" placeholder="Enter Employee ID" required>
+                </div>
+            </div>
+
+            <!-- Department -->
+
+            <div class="input-group">
+                <label>Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option>Gram Panchayat</option>
+                    <option>Village Secretariat</option>
+                    <option>Sanitation Department</option>
+                    <option>Water Supply Department</option>
+                    <option>Street Lighting Department</option>
+                    <option>Roads & Drainage Department</option>
+                    <option>Waste Management</option>
+                    <option>Public Health Department</option>
+                    <option>Electrical Maintenance</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="input-group hidden" id="otherDepartmentGroup">
+                <label>Department Name</label>
+                <input type="text" id="otherDepartment" placeholder="Enter Department Name">
+            </div>
+
+            <!-- Designation -->
+
+            <div class="input-group">
+                <label>Designation</label>
+                <select id="designation" required>
+                    <option value="">Select Designation</option>
+                    <option>Panchayat Secretary</option>
+                    <option>Village Administrative Officer</option>
+                    <option>Village Revenue Officer</option>
+                    <option>Village Development Officer</option>
+                    <option>Ward Secretary</option>
+                    <option>Sanitation Supervisor</option>
+                    <option>Water Supply Officer</option>
+                    <option>Electrical Maintenance Officer</option>
+                    <option>Roads & Drainage Supervisor</option>
+                    <option>Public Health Officer</option>
+                    <option>Assistant Engineer</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="input-group hidden" id="otherDesignationGroup">
+                <label>Designation</label>
+                <input type="text" id="otherDesignation" placeholder="Enter Designation">
+            </div>
+
+            <!-- Office Location -->
+
+            <div class="input-group">
+                <label>District</label>
+                <select id="district" required>
+                    <option value="">Select District</option>
+                    <option>Prakasam</option>
+                    <option>Bapatla</option>
+                    <option>Guntur</option>
+                    <option>Nellore</option>
+                    <option>Palnadu</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="input-group hidden" id="otherDistrictGroup">
+                <label>District Name</label>
+                <input type="text" id="otherDistrict" placeholder="Enter District">
+            </div>
+
+            <div class="input-group">
+                <label>Mandal</label>
+                <input type="text" id="mandal" placeholder="Enter Mandal" required>
+            </div>
+
+            <div class="input-group">
+                <label>Village / Gram Panchayat</label>
+                <input type="text" id="village" placeholder="Enter Village Name" required>
+            </div>
+
+            <!-- Password -->
+
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Create Password" required>
+                    <i class="fa-solid fa-eye toggle-password"></i>
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    <i class="fa-solid fa-eye toggle-password"></i>
+                </div>
+            </div>
+
+            <!-- Declaration -->
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="agree" required>
+
+                <label for="agree">
+                    I certify that the above information is accurate and belongs to an authorized government official.
+                </label>
+            </div>
+
+            <!-- Register Button -->
+
+            <button type="submit" class="signup-btn">
+                <i class="fa-solid fa-user-plus"></i>
+                Create Account
+            </button>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="official-login.html">Login Here</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/signup.js"></script>
+
+</body>
+</html>

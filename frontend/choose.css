@@ -1,0 +1,196 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#f2fff4,#e8f8ec,#ffffff);
+    padding:20px;
+}
+
+/* Main Container */
+.container{
+    width:100%;
+    max-width:1000px;
+    text-align:center;
+}
+
+/* Header */
+.header img{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+    margin-bottom:15px;
+}
+
+.header h1{
+    color:#157347;
+    font-size:2.4rem;
+    font-weight:700;
+}
+
+.header p{
+    color:#666;
+    margin-top:8px;
+    margin-bottom:40px;
+    font-size:1rem;
+}
+
+/* Cards */
+.role-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+/* Card */
+.role-card{
+    width:320px;
+    min-height:300px;
+    background:#fff;
+    border-radius:22px;
+    padding:35px 25px;
+    border:2px solid #e8e8e8;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+    transition:.35s ease;
+}
+
+/* Hover */
+.role-card:hover{
+    transform:translateY(-8px);
+    background:#157347;
+    border-color:#157347;
+    box-shadow:0 20px 40px rgba(21,115,71,.30);
+}
+
+/* Selected */
+.role-card.active{
+    background:#157347;
+    border-color:#157347;
+    transform:scale(1.03);
+}
+
+/* Icon Circle */
+.icon-circle{
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    background:#157347;
+    color:#fff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:35px;
+    margin-bottom:20px;
+
+    transition:.35s;
+}
+
+/* Icon Animation */
+.role-card:hover .icon-circle,
+.role-card.active .icon-circle{
+    background:#fff;
+    color:#157347;
+    transform:rotate(8deg) scale(1.08);
+}
+
+/* Text */
+.role-card h2{
+    font-size:1.5rem;
+    margin-bottom:15px;
+    color:#222;
+    text-align:center;
+    min-height:48px;
+}
+
+.role-card p{
+    color:#666;
+    text-align:center;
+    line-height:1.6;
+}
+
+/* Text Hover */
+.role-card:hover h2,
+.role-card:hover p,
+.role-card.active h2,
+.role-card.active p{
+    color:#fff;
+}
+
+/* Tablet */
+@media(max-width:900px){
+
+    .role-container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .role-card{
+        width:100%;
+        max-width:400px;
+    }
+
+}
+
+/* Mobile */
+@media(max-width:480px){
+
+    body{
+        padding:15px;
+    }
+
+    .header img{
+        width:65px;
+        height:65px;
+    }
+
+    .header h1{
+        font-size:2rem;
+    }
+
+    .header p{
+        font-size:.9rem;
+        margin-bottom:30px;
+    }
+
+    .role-card{
+        width:100%;
+        min-height:260px;
+        padding:25px 20px;
+    }
+
+    .icon-circle{
+        width:70px;
+        height:70px;
+        font-size:28px;
+    }
+
+    .role-card h2{
+        font-size:1.3rem;
+    }
+
+    .role-card p{
+        font-size:.9rem;
+    }
+
+}
