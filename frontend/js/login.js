@@ -50,13 +50,13 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("Password must contain at least 8 characters.");
             return;
         }
-          window.location.href = "govt-dashboard.html";
+          window.location.href = "dashboard.html";
       
         
  
 
         // Future Django Redirect
-        // window.location.href = "official-dashboard.html";
+        // window.location.href = "dashboard.html";
 
     });
 
