@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logout | Raise It</title>
+<meta name="description" content="Confirm logout from the Raise It officer portal.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/logout.css">
+</head>
+<body class="logout-body">
+
+<main class="logout-screen">
+
+  <!-- Confirmation state -->
+  <div class="logout-card card fade-in" id="confirmState">
+    <div class="logout-card__icon">
+      <i class="fa-solid fa-right-from-bracket"></i>
+    </div>
+    <h1>Log out of Raise It?</h1>
+    <p>Are you sure you want to logout?</p>
+    <div class="logout-card__actions">
+      <button class="btn btn-danger btn-block" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      <a class="btn btn-outline btn-block" href="index.html" id="cancelBtn"><i class="fa-solid fa-xmark"></i> Cancel</a>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div class="logout-card card" id="loadingState" hidden>
+    <div class="spinner" role="status" aria-label="Logging out"></div>
+    <p class="logout-loading-text">Logging you out securely&hellip;</p>
+  </div>
+
+  <!-- Success state -->
+  <div class="logout-card card" id="successState" hidden>
+    <div class="logout-card__icon logout-card__icon--success">
+      <i class="fa-solid fa-check"></i>
+    </div>
+    <h1>You have successfully logged out.</h1>
+    <p>Redirecting you to the login page&hellip;</p>
+  </div>
+
+</main>
+
+<script src="js/logout.js"></script>
+</body>
+</html>
