@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Raise It</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+<div class="container">
+
+    <div class="sidebar">
+
+    <div class="logo">
+        <h2>Raise It</h2>
+        <p>Village Grievance Portal</p>
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li class="active" onclick="navigate('citizenhome.html')">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </li>
+
+        <li onclick="navigate('raiseComplaint.html')">
+            <i class="fas fa-plus-circle"></i>
+            <span>Raise Complaint</span>
+        </li>
+
+        <li onclick="navigate('mycomplaints.html')">
+            <i class="fas fa-file-alt"></i>
+            <span>My Complaints</span>
+        </li>
+
+        <li onclick="navigate('notifications.html')">
+            <i class="fas fa-bell"></i>
+            <span>Notifications</span>
+        </li>
+
+        <li onclick="navigate('aboutraiseit.html')">
+            <i class="fas fa-info-circle"></i>
+            <span>Help / About</span>
+        </li>
+
+    </ul>
+
+</div>
+    <div class="main-content">
+
+    <h1>Raise Complaint</h1>
+<p class="subtitle">
+    Fill the details below to submit your complaint
+</p>
+
+<div class="form-card">
+
+    <!-- Complaint Title -->
+    <label>Complaint Title</label>
+    <input type="text" placeholder="Enter complaint title">
+
+    <!-- Category -->
+    <label>Select Category</label>
+    <select>
+        <option>Select Category</option>
+        <option>Road Damage</option>
+        <option>Street Light</option>
+        <option>Water Supply</option>
+        <option>Garbage</option>
+    </select>
+
+    <!-- Description -->
+    <label>Describe your Issue</label>
+    <textarea rows="2" placeholder="Describe your issue in detail..."></textarea>
+
+    <!-- Location -->
+    <label>Location</label>
+
+    <div class="bottom-section">
+
+        <!-- Manual Location -->
+        <div class="option-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Enter Manually</h3>
+            <p>Type the location manually</p>
+
+            <input type="text" placeholder="Enter location">
+        </div>
+
+        <!-- Live Location -->
+        <div class="option-card">
+            <i class="fas fa-crosshairs"></i>
+            <h3>Live Location Tracking</h3>
+            <p>Track your current live location</p>
+
+            <button type="button" class="mini-btn">
+                Use Live Location
+            </button>
+        </div>
+
+        <!-- Camera -->
+        <div class="option-card">
+            <i class="fas fa-camera"></i>
+            <h3>Camera</h3>
+            <p>Capture photo using camera</p>
+
+            <label class="mini-btn">
+                Open Camera
+                <input type="file"
+                        accept="image/*"
+                        capture="environment"
+                        hidden>
+            </label>
+        </div>
+
+        <!-- Upload File -->
+        <div class="option-card">
+            <i class="fas fa-folder"></i>
+            <h3>Choose File</h3>
+            <p>Upload from your device</p>
+
+            <label class="mini-btn">
+                Choose File
+                <input type="file"
+                        accept="image/*"
+                        hidden>
+            </label>
+        </div>
+
+    </div>
+
+    <!-- Submit -->
+    <button class="submit-btn">
+        Submit Complaint
+        <i class="fas fa-paper-plane"></i>
+    </button>
+
+</div>
+
+</div>
+</div>
+</body>
+<script src="script.js"></script>
+</html>
