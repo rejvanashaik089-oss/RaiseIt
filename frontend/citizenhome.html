@@ -1,165 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Raise It — Village Grievance Management System</title>
+<meta name="description" content="Raise It officer dashboard — access your profile, notifications, settings and support.">
 
-    <title>Raise IT - Citizen Dashboard</title>
-
-    <link rel="stylesheet" href="citizenhome.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Google Font: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Stylesheet -->
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <div class="container">
+<div class="app-shell">
 
-        <!-- SIDEBAR -->
-        <div class="sidebar">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <img src="images/gov-logo.svg" alt="Government of India emblem">
+      <div class="sidebar__brand-text">
+        <span class="sidebar__brand-name">Raise It</span>
+        <span class="sidebar__brand-tag">Village Grievance Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="sidebar__link" href="citizenhome.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+       
 
-            <div class="logo">
-                <h2>Raise It</h2>
-                <p>Village Grievance Portal</p>
-            </div>
+      <a class="sidebar__link" href="new.html"><i class="fa-solid fa-id-badge"></i><span>Raise Complaint</span></a>
 
-            <ul class="sidebar-menu">
+  <a class="sidebar__link" href="citcomplaint.html">
+    <i class="fa fa-clipboard-list"></i><span>My Complaints</span>
+  </a>
+    
 
-                <li class="active" onclick="navigate('citizenhome.html')">
-                    <i class="fas fa-home"></i>
-                    <span>Dashboard</span>
-                </li>
+      <a class="sidebar__link" href="citizenhelp.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
 
-                <li onclick="navigate('new.html')">
-                    <i class="fas fa-plus-circle"></i>
-                    <span>Raise Complaint</span>
-                </li>
+    </nav>
+    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
+  </aside>
+  <div class="sidebar__overlay"></div>
 
-                <li onclick="navigate('mycomplaints.html')">
-                    <i class="fas fa-file-alt"></i>
-                    <span>My Complaints</span>
-                </li>
-
-                <li onclick="navigate('notifications.html')">
-                    <i class="fas fa-bell"></i>
-                    <span>Notifications</span>
-                </li>
-
-                <li onclick="navigate('new.html')">
-                    <i class="fas fa-info-circle"></i>
-                    <span>Help / About</span>
-                </li>
-
-            </ul>
-
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      
+        <div class="topbar__title">Citizen Dashboard</div>
         </div>
+  </header>
 
-
-        <!-- MAIN CONTENT -->
-        <div class="main">
-
-            <!-- TOP BAR -->
-            <div class="topbar">
-
-                <div>
-                    <h2>Citizen Dashboard</h2>
-                </div>
-
-                <div class="profile">
-                    <i class="fas fa-user"></i>
-                </div>
-
-            </div>
-
-
-            <!-- WELCOME MESSAGE -->
-            <h1>Welcome back, Citizen</h1>
-
-
-            <!-- DASHBOARD CARDS -->
-            <div class="card-grid">
-
-                <div class="card"
-                    onclick="navigate('raiseComplaint.html')">
-
-                    <i class="fas fa-plus-circle"></i>
-
-                    <h3>Raise Complaint</h3>
-
-                    <p>Report village issues quickly.</p>
-
-                </div>
-
-
-                <div class="card"
-                    onclick="navigate('mycomplaints.html')">
-
-                    <i class="fas fa-file-alt"></i>
-
-                    <h3>My Complaints</h3>
-
-                    <p>Track complaint status.</p>
-
-                </div>
-
-
-                <div class="card"
-                    onclick="navigate('notifications.html')">
-
-                    <i class="fas fa-bell"></i>
-
-                    <h3>Notifications</h3>
-
-                    <p>Latest updates from officers.</p>
-
-                </div>
-
-
-                <div class="card"
-                    onclick="navigate('aboutraiseit.html')">
-
-                    <i class="fas fa-info-circle"></i>
-
-                    <h3>Help / About</h3>
-
-                    <p>Learn how Raise It works.</p>
-
-                </div>
-
-            </div>
-
-        </div>
-
+  <!-- ============ MAIN ============ -->
+  <main class="main-content">
+    <div class="page-header fade-in">
+      <h1>Welcome back</h1>
+      
     </div>
 
+    <section class="quick-grid stagger" aria-label="Account tools">
+      <a class="quick-card card" href="new.html">
+        <div class="quick-card__icon"><i class="fa-solid fa-id-badge"></i></div>
+        <h3>Raise Complaint</h3>
+        <p>View and edit your department details, designation and contact information.</p>
+      </a>
 
-    <!-- JAVASCRIPT -->
-    <script src="citizenhome.js"></script>
+      <a class="quick-card card" href="citcomplaint.html">
+        <div class="quick-card__icon"><i class="fa-solid fa-bell"></i></div>
+        <h3>My complaints</h3>
+        <p>Track complaint assignments, escalations and citizen replies.</p>
+      </a>
 
+      
+
+      <a class="quick-card card" href="citizenhelp.html">
+        <div class="quick-card__icon"><i class="fa-solid fa-circle-info"></i></div>
+        <h3>Help / About</h3>
+        <p>Learn how Raise It works and get in touch with support.</p>
+      </a>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+<style>
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+  }
+  .quick-card { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .quick-card__icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: var(--color-primary-light); color: var(--color-primary-dark);
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+    margin-bottom: 0.4rem; transition: background var(--transition-fast), color var(--transition-fast);
+  }
+  .quick-card:hover .quick-card__icon { background: var(--color-primary); color: var(--color-white); }
+  .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
+  .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
+</style>
 </body>
-
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

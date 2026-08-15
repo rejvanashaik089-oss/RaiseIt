@@ -1,149 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Raise It — Village Grievance Management System</title>
+<meta name="description" content="Raise It officer dashboard — access your profile, notifications, settings and support.">
 
-    <meta charset="UTF-8">
+<!-- Google Font: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Stylesheet -->
+<link rel="stylesheet" href="css/style.css">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>Raise Complaint | RaiseIt</title>
-    
+    <link rel="stylesheet" href="raise-complaint.css">
 
-    <link rel="stylesheet"
-          href="raise-complaint.css">
-
+    <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+          
 </head>
-
-
 <body>
 
+<div class="app-shell">
 
-<!-- SIDEBAR -->
-        <div class="sidebar">
 
-            <div class="logo">
-                <h2>Raise It</h2>
-                <p>Village Grievance Portal</p>
-            </div>
+    
+</head>
 
-            <ul class="sidebar-menu">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <img src="images/gov-logo.svg" alt="Government of India emblem">
+      <div class="sidebar__brand-text">
+        <span class="sidebar__brand-name">Raise It</span>
+        <span class="sidebar__brand-tag">Village Grievance Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="sidebar__link" href="citizenhome.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+       
 
-                <li class="active" onclick="navigate('citizenhome.html')">
-                    <i class="fas fa-home"></i>
-                    <span>Dashboard</span>
-                </li>
+      <a class="sidebar__link" href="new.html"><i class="fa-solid fa-id-badge"></i><span>Raise Complaint</span></a>
 
-                <li onclick="navigate('new.html')">
-                    <i class="fas fa-plus-circle"></i>
-                    <span>Raise Complaint</span>
-                </li>
+  <a class="sidebar__link" href="citcomplaint.html">
+    <i class="fa fa-clipboard-list"></i><span>My Complaints</span>
+  </a>
 
-                <li onclick="navigate('mycomplaints.html')">
-                    <i class="fas fa-file-alt"></i>
-                    <span>My Complaints</span>
-                </li>
 
-                <li onclick="navigate('notifications.html')">
-                    <i class="fas fa-bell"></i>
-                    <span>Notifications</span>
-                </li>
+      <a class="sidebar__link" href="citizenhelp.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
+     
+    </nav>
+    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
+  </aside>
+  <div class="sidebar__overlay"></div>
 
-                <li onclick="navigate('new.html')">
-                    <i class="fas fa-info-circle"></i>
-                    <span>Help / About</span>
-                </li>
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <div class="topbar__title"> Raise Complaints</div>
+        <div class="topbar__subtitle">  </div>
+      </div>
+    </div>
+   
+  </header>
 
-            </ul>
+  <!-- ============ MAIN ============ -->
 
+
+<!-- RAISE COMPLAINT MAIN CONTENT ONLY -->
+
+<!-- RAISE COMPLAINT MAIN CONTENT -->
+
+<div class="raise-content">
+
+    <div class="raise-title">
+        <div class="raise-title-icon">
+            <i class="fa-solid fa-bullhorn"></i>
         </div>
 
-
-
-<!-- =========================
-     MAIN
-========================= -->
-
-<main class="container">
-
-
-    <div class="page-heading">
-
-        <h1>Raise a Complaint</h1>
-
-        <p>Show the problem and location</p>
-
+        <div>
+            <h1>Raise a Complaint</h1>
+            <p>Report a problem in your area</p>
+        </div>
     </div>
 
 
+    <!-- PHOTO CARD -->
 
-    <!-- =========================
-         PHOTO CARD
-    ========================== -->
+    <div class="raise-card">
 
-    <section class="card">
+        <div class="raise-card-title">
 
-
-        <div class="card-heading">
-
-            <div class="number">
-                1
-            </div>
-
+            <div class="raise-step">1</div>
 
             <div>
-
-                <h2>Take a Photo</h2>
-
-                <p>Show us the problem</p>
-
+                <h2>Show the Problem</h2>
+                <p>Take a photo or upload a photo</p>
             </div>
 
         </div>
 
 
+        <div class="raise-photo-options">
 
-        <div class="photo-grid">
-
-
-            <!-- CAMERA -->
-
-            <button class="option-card"
+            <button type="button"
+                    class="raise-photo-btn"
                     onclick="openCamera()">
 
                 <i class="fa-solid fa-camera"></i>
 
-                <strong>Camera</strong>
+                <strong>Take Photo</strong>
 
-                <small>Take Photo</small>
+                <small>Use camera</small>
 
             </button>
 
 
-
-            <!-- UPLOAD -->
-
-            <button class="option-card"
+            <button type="button"
+                    class="raise-photo-btn"
                     onclick="openUpload()">
 
                 <i class="fa-solid fa-image"></i>
 
-                <strong>Upload</strong>
+                <strong>Upload Photo</strong>
 
-                <small>Choose Photo</small>
+                <small>Choose from phone</small>
 
             </button>
 
-
         </div>
 
-
-
-        <!-- CAMERA -->
 
         <input type="file"
                id="cameraInput"
@@ -151,27 +144,18 @@
                capture="environment"
                hidden>
 
-
-
-        <!-- UPLOAD -->
-
         <input type="file"
                id="uploadInput"
                accept="image/*"
                hidden>
 
 
+        <div id="photoPreview"
+             class="raise-photo-preview">
 
-        <!-- PREVIEW -->
+            <img id="previewImage">
 
-        <div id="previewContainer"
-             class="preview">
-
-            <img id="photoPreview"
-                 alt="Complaint photo">
-
-
-            <button class="remove-photo"
+            <button type="button"
                     onclick="removePhoto()">
 
                 <i class="fa-solid fa-xmark"></i>
@@ -180,114 +164,86 @@
 
         </div>
 
-    </section>
+    </div>
 
 
+    <!-- LOCATION CARD -->
 
-    <!-- =========================
-         LOCATION CARD
-    ========================== -->
+    <div class="raise-card">
 
-    <section class="card">
+        <div class="raise-card-title">
 
-
-        <div class="card-heading">
-
-            <div class="number">
-                2
-            </div>
-
+            <div class="raise-step">2</div>
 
             <div>
-
-                <h2>Where is the Problem?</h2>
-
-                <p>Choose your location</p>
-
+                <h2>Problem Location</h2>
+                <p>Tell us where the problem is</p>
             </div>
 
         </div>
 
 
-
         <!-- LIVE LOCATION -->
 
-        <button class="location-option"
-                onclick="getLiveLocation()">
+        <button type="button"
+                class="raise-location-btn"
+                onclick="getLocation()">
 
-
-            <div class="location-icon">
+            <div class="raise-location-icon">
 
                 <i class="fa-solid fa-location-crosshairs"></i>
 
             </div>
 
+            <div class="raise-location-text">
 
-            <div class="location-info">
-
-                <strong>
-                    Use My Current Location
-                </strong>
+                <strong>Use Current Location</strong>
 
                 <small>
-                    Automatically detect location
+                    Automatically find your location
                 </small>
 
             </div>
 
-
-            <i class="fa-solid fa-chevron-right arrow"></i>
-
+            <i class="fa-solid fa-chevron-right"></i>
 
         </button>
 
 
-
         <!-- LOCATION RESULT -->
 
-        <div id="locationStatus"
-             class="location-result">
-
+        <div id="locationResult"
+             class="raise-location-result">
 
             <i class="fa-solid fa-location-dot"></i>
-
 
             <div>
 
                 <strong id="locationName">
-
                     Location not selected
-
                 </strong>
 
-
                 <small id="locationDetails">
-
-                    Tap above to detect your location
-
+                    Your location will appear here
                 </small>
 
             </div>
 
-
         </div>
-
 
 
         <!-- OR -->
 
-        <div class="or">
-
+        <div class="raise-or">
             <span>OR</span>
-
         </div>
-
 
 
         <!-- MANUAL LOCATION -->
 
-        <button class="manual-option"
-                onclick="showManualLocation()">
+        <button type="button"
+                class="raise-manual-btn"
+                onclick="toggleManual()">
 
             <i class="fa-solid fa-pen"></i>
 
@@ -296,29 +252,23 @@
         </button>
 
 
+        <div id="manualForm"
+             class="raise-manual-form">
 
-        <!-- MANUAL FORM -->
+            <input type="text"
+                   id="area"
+                   placeholder="Street / Area / Village">
 
-        <div id="manualLocation"
-             class="manual-box">
+            <input type="text"
+                   id="district"
+                   placeholder="District">
 
+            <input type="text"
+                   id="state"
+                   placeholder="State">
 
-            <input id="addressInput"
-                   type="text"
-                   placeholder="Enter village / area / street">
-
-
-            <input id="districtInput"
-                   type="text"
-                   placeholder="Enter district">
-
-
-            <input id="stateInput"
-                   type="text"
-                   placeholder="Enter state">
-
-
-            <button onclick="saveManualLocation()">
+            <button type="button"
+                    onclick="saveManualLocation()">
 
                 <i class="fa-solid fa-check"></i>
 
@@ -326,22 +276,16 @@
 
             </button>
 
-
         </div>
 
-
-    </section>
-
+    </div>
 
 
-    <!-- =========================
-         SUBMIT
-    ========================== -->
+    <!-- SUBMIT -->
 
-    <section class="submit-area">
+    <div class="raise-submit">
 
-
-        <button class="submit-button"
+        <button type="button"
                 onclick="submitComplaint()">
 
             <i class="fa-solid fa-paper-plane"></i>
@@ -350,706 +294,40 @@
 
         </button>
 
-
-        <small>
-
-            Your complaint will be sent
-            to the concerned authority.
-
-        </small>
-
-
-    </section>
-
-
-</main>
-
-
-
-<!-- =========================
-     SUCCESS POPUP
-========================= -->
-
-<div id="successPopup"
-     class="popup">
-
-
-    <div class="success-card">
-
-
-        <div class="success-icon">
-
-            <i class="fa-solid fa-check"></i>
-
-        </div>
-
-
-        <h2>
-            Complaint Raised!
-        </h2>
-
-
         <p>
-            Your complaint has been submitted.
+            Your complaint will be sent to the concerned authority.
         </p>
 
-
-        <div class="complaint-id">
-
-            Complaint ID:
-
-            <strong id="complaintId">
-                RI-000000
-            </strong>
-
-        </div>
-
-
-        <button onclick="goToStatus()">
-
-            View Status
-
-        </button>
-
-
     </div>
-
 
 </div>
 
 
-
-<script>
-
-
-/* =================================
-   VARIABLES
-================================= */
-
-let selectedPhoto = null;
-
-let selectedLocation = null;
-
-
-
-/* =================================
-   BACK
-================================= */
-
-function goBack() {
-
-    window.history.back();
-
-}
-
-
-
-/* =================================
-   CAMERA
-================================= */
-
-function openCamera() {
-
-    document
-        .getElementById("cameraInput")
-        .click();
-
-}
-
-
-
-/* =================================
-   UPLOAD
-================================= */
-
-function openUpload() {
-
-    document
-        .getElementById("uploadInput")
-        .click();
-
-}
-
-
-
-/* =================================
-   PHOTO INPUT
-================================= */
-
-document
-    .getElementById("cameraInput")
-    .addEventListener(
-        "change",
-        handlePhoto
-    );
-
-
-document
-    .getElementById("uploadInput")
-    .addEventListener(
-        "change",
-        handlePhoto
-    );
-
-
-
-/* =================================
-   PHOTO
-================================= */
-
-function handlePhoto(event) {
-
-
-    const file =
-        event.target.files[0];
-
-
-    if (!file) {
-
-        return;
-
-    }
-
-
-    selectedPhoto = file;
-
-
-    const reader =
-        new FileReader();
-
-
-    reader.onload = function(e) {
-
-
-        document
-            .getElementById("photoPreview")
-            .src =
-            e.target.result;
-
-
-        document
-            .getElementById("previewContainer")
-            .classList
-            .add("show");
-
-    };
-
-
-    reader.readAsDataURL(file);
-
-}
-
-
-
-/* =================================
-   REMOVE PHOTO
-================================= */
-
-function removePhoto() {
-
-
-    selectedPhoto = null;
-
-
-    document
-        .getElementById("previewContainer")
-        .classList
-        .remove("show");
-
-
-    document
-        .getElementById("cameraInput")
-        .value = "";
-
-
-    document
-        .getElementById("uploadInput")
-        .value = "";
-
-}
-
-
-
-/* =================================
-   LIVE LOCATION
-================================= */
-
-function getLiveLocation() {
-
-
-    const name =
-        document.getElementById(
-            "locationName"
-        );
-
-
-    const details =
-        document.getElementById(
-            "locationDetails"
-        );
-
-
-    name.innerText =
-        "Finding your location...";
-
-
-    details.innerText =
-        "Please allow location access";
-
-
-    document
-        .getElementById("locationStatus")
-        .classList
-        .remove("success");
-
-
-
-    if (!navigator.geolocation) {
-
-
-        name.innerText =
-            "Location not supported";
-
-
-        details.innerText =
-            "Please enter your location manually";
-
-
-        showManualLocation();
-
-
-        return;
-
-    }
-
-
-
-    navigator.geolocation.getCurrentPosition(
-
-
-        function(position) {
-
-
-            const latitude =
-                position.coords.latitude;
-
-
-            const longitude =
-                position.coords.longitude;
-
-
-
-            /*
-             * IMPORTANT:
-             *
-             * These are the actual GPS
-             * coordinates obtained from
-             * the user's device.
-             */
-
-            selectedLocation = {
-
-                method: "GPS",
-
-                latitude: latitude,
-
-                longitude: longitude
-
-            };
-
-
-
-            name.innerText =
-                "Location detected";
-
-
-            details.innerText =
-                "Finding exact address...";
-
-
-
-            /*
-             * Reverse geocoding.
-             *
-             * We request the complete
-             * address instead of trying
-             * to guess the village name.
-             */
-
-            fetch(
-                "https://nominatim.openstreetmap.org/reverse" +
-                "?format=jsonv2" +
-                "&lat=" + latitude +
-                "&lon=" + longitude +
-                "&zoom=18" +
-                "&addressdetails=1" +
-                "&accept-language=en"
-            )
-
-            .then(function(response) {
-
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        "Address lookup failed"
-                    );
-
-                }
-
-
-                return response.json();
-
-            })
-
-
-            .then(function(data) {
-
-
-                /*
-                 * Use the complete readable
-                 * address returned by Nominatim.
-                 *
-                 * Do NOT construct the address
-                 * ourselves because that can
-                 * result in the wrong village.
-                 */
-
-                const fullAddress =
-                    data.display_name;
-
-
-                if (fullAddress) {
-
-
-                    name.innerText =
-                        fullAddress;
-
-
-                    details.innerText =
-                        "Current location detected";
-
-
-                    selectedLocation.address =
-                        fullAddress;
-
-
-                } else {
-
-
-                    name.innerText =
-                        "Location detected";
-
-
-                    details.innerText =
-                        latitude.toFixed(6) +
-                        ", " +
-                        longitude.toFixed(6);
-
-                }
-
-
-
-                document
-                    .getElementById(
-                        "locationStatus"
-                    )
-                    .classList
-                    .add("success");
-
-
-            })
-
-
-            .catch(function(error) {
-
-
-                /*
-                 * GPS is still valid even if
-                 * address lookup fails.
-                 */
-
-                name.innerText =
-                    "Location detected";
-
-
-                details.innerText =
-                    "GPS: " +
-                    latitude.toFixed(6) +
-                    ", " +
-                    longitude.toFixed(6);
-
-
-                document
-                    .getElementById(
-                        "locationStatus"
-                    )
-                    .classList
-                    .add("success");
-
-            });
-
-
-        },
-
-
-        function(error) {
-
-
-            name.innerText =
-                "Location access failed";
-
-
-            details.innerText =
-                "Please enter location manually";
-
-
-            showManualLocation();
-
-        },
-
-
-        {
-
-
-            enableHighAccuracy: true,
-
-            timeout: 20000,
-
-            maximumAge: 0
-
-        }
-
-    );
-
-}
-
-
-
-/* =================================
-   MANUAL LOCATION
-================================= */
-
-function showManualLocation() {
-
-
-    document
-        .getElementById("manualLocation")
-        .classList
-        .toggle("show");
-
-}
-
-
-
-/* =================================
-   SAVE MANUAL LOCATION
-================================= */
-
-function saveManualLocation() {
-
-
-    const address =
-
-        document
-            .getElementById("addressInput")
-            .value
-            .trim();
-
-
-    const district =
-
-        document
-            .getElementById("districtInput")
-            .value
-            .trim();
-
-
-    const state =
-
-        document
-            .getElementById("stateInput")
-            .value
-            .trim();
-
-
-
-    if (
-        !address ||
-        !district ||
-        !state
-    ) {
-
-
-        alert(
-            "Please enter the complete location."
-        );
-
-
-        return;
-
-    }
-
-
-
-    const fullAddress =
-
-        address +
-        ", " +
-        district +
-        ", " +
-        state;
-
-
-
-    selectedLocation = {
-
-
-        method: "Manual",
-
-        address: fullAddress,
-
-        village: address,
-
-        district: district,
-
-        state: state
-
-    };
-
-
-
-    document
-        .getElementById("locationName")
-        .innerText =
-        fullAddress;
-
-
-    document
-        .getElementById("locationDetails")
-        .innerText =
-        "Location added manually";
-
-
-    document
-        .getElementById("locationStatus")
-        .classList
-        .add("success");
-
-
-    document
-        .getElementById("manualLocation")
-        .classList
-        .remove("show");
-
-}
-
-
-
-/* =================================
-   SUBMIT
-================================= */
-
-function submitComplaint() {
-
-
-    if (!selectedPhoto) {
-
-
-        alert(
-            "Please take or upload a photo."
-        );
-
-
-        return;
-
-    }
-
-
-
-    if (!selectedLocation) {
-
-
-        alert(
-            "Please select your location."
-        );
-
-
-        return;
-
-    }
-
-
-
-    /*
-     * Temporary complaint ID.
-     *
-     * Your backend will eventually
-     * generate the real ID.
-     */
-
-    const complaintId =
-
-        "RI-" +
-        Date.now()
-            .toString()
-            .slice(-6);
-
-
-
-    document
-        .getElementById("complaintId")
-        .innerText =
-        complaintId;
-
-
-
-    document
-        .getElementById("successPopup")
-        .classList
-        .add("show");
-
-
-
-    /*
-     * BACKEND DATA:
-     *
-     * photo
-     *
-     * selectedLocation.method
-     *
-     * selectedLocation.latitude
-     *
-     * selectedLocation.longitude
-     *
-     * selectedLocation.address
-     *
-     * selectedLocation.village
-     *
-     * selectedLocation.district
-     *
-     * selectedLocation.state
-     */
-
-}
-
-
-
-/* =================================
-   STATUS PAGE
-================================= */
-
-function goToStatus() {
-
-    window.location.href =
-        "status.html";
-
-}
-
-
-</script>
-
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+<style>
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+  }
+  .quick-card { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .quick-card__icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: var(--color-primary-light); color: var(--color-primary-dark);
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+    margin-bottom: 0.4rem; transition: background var(--transition-fast), color var(--transition-fast);
+  }
+  .quick-card:hover .quick-card__icon { background: var(--color-primary); color: var(--color-white); }
+  .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
+  .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
+</style>
+<script src="raisecomplaint.js"></script>
 
 </body>
-
 </html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Raise It — Village Grievance Management System</title>
+<meta name="description" content="Raise It officer dashboard — access your profile, notifications, settings and support.">
+
+<!-- Google Font: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Stylesheet -->
+<link rel="stylesheet" href="css/style.css">
+
+
+    <link rel="stylesheet" href="mycitcomplaint.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          
+</head>
+<body>
+
+<div class="app-shell">
+
+
+    
+</head>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <img src="images/gov-logo.svg" alt="Government of India emblem">
+      <div class="sidebar__brand-text">
+        <span class="sidebar__brand-name">Raise It</span>
+        <span class="sidebar__brand-tag">Village Grievance Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="sidebar__link" href="citizenhome.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+       
+
+      <a class="sidebar__link" href="new.html"><i class="fa-solid fa-id-badge"></i><span>Raise Complaint</span></a>
+
+  <a class="sidebar__link" href="citcomplaint.html">
+    <i class="fa fa-clipboard-list"></i><span>My Complaints</span>
+  </a>
+     
+
+      <a class="sidebar__link" href="citizenhelp.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
+     
+    </nav>
+    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
+  </aside>
+  <div class="sidebar__overlay"></div>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <div class="topbar__title">Complaints</div>
+        <div class="topbar__subtitle">  </div>
+      </div>
+    </div>
+   
+  </header>
+
+  <!-- ============ MAIN ============ -->
+
+<div class="my-complaint-page">
+
+    <!-- PAGE TITLE -->
+    <div class="my-complaint-header">
+        <div class="header-icon">
+            <i class="fa-solid fa-file-lines"></i>
+        </div>
+
+        <div>
+            <h1>My Complaint</h1>
+            <p>View your complaint details</p>
+        </div>
+    </div>
+
+
+    <!-- COMPLAINT CARD -->
+    <div class="complaint-card">
+
+        <!-- PHOTO -->
+        <div class="complaint-photo">
+           
+                <img
+                    src="https://images.unsplash.com/photo-1530587191325-3db32d826c18"
+                    alt=" complaint photo"
+                >
+ 
+        </div>
+
+
+        <!-- DETAILS -->
+        <div class="complaint-details">
+
+            <div class="complaint-status">
+                <span class="status-dot"></span>
+                Complaint Submitted
+            </div>
+
+            <h2>Road Damage</h2>
+
+            <p class="complaint-description">
+                The road near the village has been damaged
+                and requires immediate repair.
+            </p>
+
+
+            <!-- LOCATION -->
+            <div class="detail-row">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+                    <small>Location</small>
+                    <strong>
+                        Khar, Mumbai, Maharashtra
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <!-- DATE -->
+            <div class="detail-row">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <div>
+                    <small>Date Submitted</small>
+                    <strong>
+                        15 August 2026
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <!-- COMPLAINT ID -->
+            <div class="detail-row">
+
+                <i class="fa-solid fa-hashtag"></i>
+
+                <div>
+                    <small>Complaint ID</small>
+                    <strong>
+                        RI-2026-00125
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATUS -->
+    <div class="status-card">
+
+        <h2>Complaint Status</h2>
+
+        <div class="status-line">
+
+            <div class="status-item active">
+
+                <div class="status-circle">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <div>
+                    <strong>Complaint Submitted</strong>
+                    <small>15 Aug 2026</small>
+                </div>
+
+            </div>
+
+
+            <div class="status-item">
+
+                <div class="status-circle">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <strong>Under Review</strong>
+                    <small>Waiting for officer</small>
+                </div>
+
+            </div>
+
+
+            <div class="status-item">
+
+                <div class="status-circle">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+
+                <div>
+                    <strong>Work Started</strong>
+                    <small>Not started</small>
+                </div>
+
+            </div>
+
+
+            <div class="status-item">
+
+                <div class="status-circle">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <strong>Resolved</strong>
+                    <small>Not resolved</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+<style>
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+  }
+  .quick-card { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .quick-card__icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: var(--color-primary-light); color: var(--color-primary-dark);
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+    margin-bottom: 0.4rem; transition: background var(--transition-fast), color var(--transition-fast);
+  }
+  .quick-card:hover .quick-card__icon { background: var(--color-primary); color: var(--color-white); }
+  .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
+  .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
+</style>
+<script src="raisecomplaint.js"></script>
+
+</body>
+</html>

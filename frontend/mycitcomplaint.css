@@ -1,0 +1,311 @@
+.my-complaint-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+
+/* HEADER */
+
+.my-complaint-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.header-icon {
+    width: 42px;
+    height: 42px;
+
+    background: #228b22;
+    color: white;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.my-complaint-header h1 {
+    margin: 0;
+    color: #176317;
+    font-size: 23px;
+}
+
+.my-complaint-header p {
+    margin: 3px 0;
+    color: #777;
+    font-size: 11px;
+}
+
+
+/* COMPLAINT CARD */
+
+.complaint-card {
+    background: white;
+
+    border: 1px solid #dfe7df;
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+
+/* PHOTO */
+
+.complaint-photo {
+    width: 42%;
+    min-height: 250px;
+}
+
+.complaint-photo img {
+    width: 100%;
+    height: 100%;
+
+    min-height: 250px;
+
+    object-fit: cover;
+    display: block;
+}
+
+
+/* DETAILS */
+
+.complaint-details {
+    flex: 1;
+    padding: 20px;
+}
+
+.complaint-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    background: #eef8ee;
+    color: #228b22;
+
+    padding: 6px 9px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #228b22;
+}
+
+.complaint-details h2 {
+    margin: 15px 0 7px;
+
+    font-size: 20px;
+    color: #222;
+}
+
+.complaint-description {
+    color: #666;
+    font-size: 11px;
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+}
+
+
+/* DETAIL ROW */
+
+.detail-row {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 9px 0;
+
+    border-top: 1px solid #eee;
+}
+
+.detail-row i {
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: #eef8ee;
+    color: #228b22;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+}
+
+.detail-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.detail-row small {
+    color: #888;
+    font-size: 9px;
+}
+
+.detail-row strong {
+    font-size: 10px;
+}
+
+
+/* STATUS CARD */
+
+.status-card {
+    background: white;
+
+    border: 1px solid #dfe7df;
+    border-radius: 14px;
+
+    margin-top: 14px;
+
+    padding: 18px;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.status-card h2 {
+    margin: 0 0 18px;
+
+    font-size: 15px;
+}
+
+
+/* STATUS ITEMS */
+
+.status-line {
+    display: flex;
+    justify-content: space-between;
+
+    position: relative;
+}
+
+.status-line::before {
+    content: "";
+
+    position: absolute;
+
+    top: 15px;
+    left: 7%;
+    right: 7%;
+
+    height: 2px;
+
+    background: #ddd;
+
+    z-index: 0;
+}
+
+.status-item {
+    width: 24%;
+
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.status-circle {
+    width: 31px;
+    height: 31px;
+
+    border-radius: 50%;
+
+    background: #eee;
+    color: #888;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 11px;
+
+    margin-bottom: 7px;
+}
+
+.status-item.active .status-circle {
+    background: #228b22;
+    color: white;
+}
+
+.status-item strong {
+    font-size: 9px;
+}
+
+.status-item small {
+    margin-top: 3px;
+
+    font-size: 8px;
+    color: #888;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .my-complaint-page {
+        padding: 12px 10px;
+    }
+
+    .complaint-card {
+        display: block;
+    }
+
+    .complaint-photo {
+        width: 100%;
+        height: 190px;
+        min-height: 0;
+    }
+
+    .complaint-photo img {
+        height: 190px;
+        min-height: 0;
+    }
+
+    .complaint-details {
+        padding: 15px;
+    }
+
+    .complaint-details h2 {
+        font-size: 17px;
+    }
+
+    .status-card {
+        padding: 14px 8px;
+    }
+
+    .status-item strong {
+        font-size: 8px;
+    }
+
+    .status-item small {
+        font-size: 7px;
+    }
+
+}
