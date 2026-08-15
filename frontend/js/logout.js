@@ -8,9 +8,9 @@
   "use strict";
 
   // TODO: point this at the Django login URL, e.g. "{% url 'login' %}"
-  const LOGIN_URL = "index.html";
-  const REDIRECT_DELAY_MS = 1600;
-  const LOADING_DURATION_MS = 1400;
+  const LOGIN_URL = "official-login.html";
+  const REDIRECT_DELAY_MS = 1800;
+  const LOADING_DURATION_MS = 550;
 
   function showState(id) {
     ["confirmState", "loadingState", "successState"].forEach(function (stateId) {

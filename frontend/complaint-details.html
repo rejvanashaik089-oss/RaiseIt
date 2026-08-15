@@ -3,92 +3,289 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raise It - Complaint Details</title>
-<link rel="stylesheet" href="complaint-details.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<title>Dashboard | Raise It — Village Grievance Management System</title>
+<meta name="description" content="Raise It officer dashboard — access your profile, notifications, settings and support.">
+
+<!-- Google Font: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Stylesheet -->
+<link rel="stylesheet" href="css/style.css">
+<!-- Complaints-only CSS -->
+    <link rel="stylesheet" href="complaints.css">
 </head>
 <body>
-<div class="sidebar">
-  <div class="logo"><h2>RAISE IT</h2><p>Smart Village<br>Grievance System</p></div>
-  <ul>
-    <li><a href="dashboard.html"><i class="fa fa-house"></i> Dashboard</a></li>
-    <li><a href="#"><i class="fa fa-plus-circle"></i> Submit Complaint</a></li>
-    <li><a href="#"><i class="fa fa-list"></i> My Complaints</a></li>
-    <li><a href="#"><i class="fa fa-clipboard-list"></i> All Complaints</a></li>
-   
-    <li><a href="notifications.html"><i class="fa fa-bell"></i> Notifications</a></li>
-    <li><a href="profile.html"><i class="fa fa-user"></i> Profile</a></li>
-    <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
-    <li><a href="help.html"><i class="fa fa-circle-question"></i> Help & Support</a></li>
-    <li><a href="logout.html"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
-  </ul>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <img src="images/gov-logo.svg" alt="Government of India emblem">
+      <div class="sidebar__brand-text">
+        <span class="sidebar__brand-name">Raise It</span>
+        <span class="sidebar__brand-tag">Village Grievance Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="sidebar__link" href="dashboard.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+       
+
+      <a class="sidebar__link" href="profile.html"><i class="fa-solid fa-id-badge"></i><span>My Profile</span></a>
+
+  <a class="sidebar__link" href="complaint-details.html">
+    <i class="fa fa-clipboard-list"></i><span>All Complaints</span>
+  </a>
+      <a class="sidebar__link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+      <a class="sidebar__link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      <a class="sidebar__link" href="help.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
+      <a class="sidebar__link" href="logout.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </nav>
+    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
+  </aside>
+  <div class="sidebar__overlay"></div>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <div class="topbar__title">Complaints</div>
+        <div class="topbar__subtitle">  </div>
+      </div>
+    </div>
+    <div class="topbar__right">
+      <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="icon-btn__badge" data-role="notif-count">0</span>
+      </a>
+      <a href="profile.html" aria-label="My profile">
+        <img class="topbar__avatar" src="images/officer-avatar.svg" alt="Officer profile picture">
+      </a>
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+
+
+
+    <!-- ONLY COMPLAINT CONTENT -->
+    <main class="complaints-content">
+
+        <div class="complaints-heading">
+            <div>
+                <h1> My Complaints</h1>
+                <p>Manage citizen complaints</p>
+            </div>
+
+            <div class="total-complaints">
+                <strong>2</strong>
+                <span>Total</span>
+            </div>
+        </div>
+
+
+        <!-- Complaint -->
+
+        <div class="complaint-card">
+
+            <div class="complaint-top">
+
+                <div>
+                    <span class="complaint-id">#RI-001</span>
+                    <h2>Garbage Dumping</h2>
+                </div>
+
+                <span class="complaint-status pending">
+                    Pending
+                </span>
+
+            </div>
+
+
+            <div class="complaint-info">
+
+                <img
+                    src="https://images.unsplash.com/photo-1530587191325-3db32d826c18"
+                    alt="Complaint"
+                >
+
+                <div class="complaint-details">
+
+                    <div>
+                        <label>Location</label>
+                        <p>Mangalagiri Village</p>
+                    </div>
+
+                    <div>
+                        <label>Date</label>
+                        <p>15 Aug 2026</p>
+                    </div>
+
+                    <div class="description">
+                        <label>Description</label>
+                        <p>
+                            Garbage has been dumped near the
+                            village road causing inconvenience
+                            to residents.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-update">
+
+                <label>Update Status</label>
+
+                <select onchange="updateStatus(this)">
+
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+
+                </select>
+
+            </div>
+
+        
+        <div class="status-update">
+
+    
+
+    <div class="resolution-upload">
+
+        <label for="resolutionPhoto1">
+            Resolution Photo
+        </label>
+
+        <input
+            type="file"
+            id="resolutionPhoto1"
+            accept="image/*"
+            onchange="previewResolutionPhoto(this)"
+        >
+
+        <img
+            id="resolutionPreview1"
+            class="resolution-preview"
+            alt="Resolution photo"
+        >
+
+    </div>
+
+    <button class="update-btn" onclick="saveComplaint(this)">
+        Update
+    </button>
+
+</div>
 </div>
 
-<div class="main">
-<header class="header">
-<div><h1>Complaint Details</h1></div>
-<div class="officer"><i class="fa fa-user-circle"></i><span>Village Officer</span></div>
-</header>
 
-<div class="summary">
-<div class="summary-card"><h4>Complaint ID</h4><p>#100123</p></div>
-<div class="summary-card"><h4>Category</h4><p>Road Damage</p></div>
-<div class="summary-card"><h4>Location</h4><p>Ward 12, Village Center</p></div>
-<div class="summary-card"><h4>Status</h4><span class="status">In Progress</span></div>
+        <!-- Complaint -->
+
+        <div class="complaint-card">
+
+            <div class="complaint-top">
+
+                <div>
+                    <span class="complaint-id">#RI-002</span>
+                    <h2>Street Light</h2>
+                </div>
+
+                <span class="complaint-status pending">
+                    Pending
+                </span>
+
+            </div>
+
+
+            <div class="complaint-info">
+
+                <img
+                    src=""
+                    alt="Complaint"
+                >
+
+                <div class="complaint-details">
+
+                    <div>
+                        <label>Location</label>
+                        <p>Mangalagiri Village</p>
+                    </div>
+
+                    <div>
+                        <label>Date</label>
+                        <p>19 Aug 2026</p>
+                    </div>
+
+                    <div class="description">
+                        <label>Description</label>
+                        <p>
+                            street light damaged.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-update">
+
+                <label>Update Status</label>
+
+                <select onchange="updateStatus(this)">
+
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- Add more complaint cards here -->
+
+    </main>
+
+
+    <script src="complaints.js"></script>
+
+</body>
+</html>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
+  </footer>
 </div>
 
-<div class="content">
-<div class="left-column">
-
-<div class="card">
-<h2>Complaint Photo</h2>
-<img src="images/road.jpg" alt="Complaint">
-<button class="btn">View Full Image</button>
-</div>
-
-<div class="card">
-<h2>Update Complaint Status</h2>
-<label>Current Status</label>
-<input type="text" value="In Progress" readonly>
-<label>New Status</label>
-<select id="status">
-<option>Submitted</option>
-<option selected>In Progress</option>
-<option>Resolved</option>
-<option>Closed</option>
-</select>
-<label>Resolution Remarks</label>
-<textarea id="remarks"></textarea>
-<button class="btn" onclick="updateComplaint()">Update Status</button>
-</div>
-
-</div>
-
-<div class="right-column">
-
-<div class="card">
-<h2>Complaint Location</h2>
-<img src="images/map.png" class="map">
-<p>Ward 12, Village Center, Ongole</p>
-<button class="btn">Open in Maps</button>
-</div>
-
-<div class="card">
-<h2>Complaint Timeline</h2>
-<ul class="timeline">
-<li><h4>Complaint Submitted</h4><p>28 July 2026</p></li>
-<li><h4>Under Review</h4><p>28 July 2026</p></li>
-<li><h4>In Progress</h4><p>29 July 2026</p></li>
-</ul>
-</div>
-
-</div>
-</div>
-
-<footer>
-<p>Keep the citizens informed about complaint status and ensure timely resolution.</p>
-</footer>
-</div>
-<script src="complaint-details.js"></script>
+<script src="js/main.js"></script>
+<style>
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+  }
+  .quick-card { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .quick-card__icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: var(--color-primary-light); color: var(--color-primary-dark);
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+    margin-bottom: 0.4rem; transition: background var(--transition-fast), color var(--transition-fast);
+  }
+  .quick-card:hover .quick-card__icon { background: var(--color-primary); color: var(--color-white); }
+  .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
+  .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
+</style>
 </body>
 </html>

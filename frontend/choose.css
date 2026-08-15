@@ -111,7 +111,7 @@ body{
 .role-card.active .icon-circle{
     background:#fff;
     color:#157347;
-    transform:rotate(8deg) scale(1.08);
+    
 }
 
 /* Text */

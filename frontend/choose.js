@@ -12,10 +12,7 @@ roleCards.forEach(card => {
         // Highlight selected card
         card.classList.add("active");
 
-        // Slight vibration (supported devices only)
-        if (navigator.vibrate) {
-            navigator.vibrate(50);
-        }
+        
 
         // Navigate after animation
         setTimeout(() => {
