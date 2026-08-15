@@ -1,0 +1,1035 @@
+/* =====================================
+   RAISEIT COMPLAINT PAGE
+   FOREST GREEN
+===================================== */
+
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+:root {
+
+    --green: #228B22;
+
+    --dark-green: #176317;
+
+    --light-green: #eef8ee;
+
+    --border: #dfe7df;
+
+    --text: #222;
+
+    --muted: #707070;
+
+}
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #f4f7f4;
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+}
+
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.topbar {
+
+    height: 58px;
+
+    background: var(--green);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 18px;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.12);
+
+}
+
+
+.back-btn {
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    margin-right: 14px;
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+}
+
+
+.brand-icon {
+
+    width: 32px;
+
+    height: 32px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: var(--green);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.container {
+
+    width: 94%;
+
+    max-width: 680px;
+
+    margin: auto;
+
+    padding: 18px 0 35px;
+
+}
+
+
+.page-heading {
+
+    text-align: center;
+
+    margin-bottom: 16px;
+
+}
+
+
+.page-heading h1 {
+
+    color: var(--dark-green);
+
+    font-size: 25px;
+
+    margin-bottom: 4px;
+
+}
+
+
+.page-heading p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+
+/* =====================================
+   CARDS
+===================================== */
+
+.card {
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    padding: 15px;
+
+    margin-bottom: 13px;
+
+    box-shadow:
+        0 2px 7px rgba(0,0,0,0.05);
+
+}
+
+
+.card-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 13px;
+
+}
+
+
+.number {
+
+    width: 30px;
+
+    height: 30px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+}
+
+
+.card-heading h2 {
+
+    font-size: 16px;
+
+}
+
+
+.card-heading p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-top: 2px;
+
+}
+
+
+
+/* =====================================
+   PHOTO OPTIONS
+===================================== */
+
+.photo-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 9px;
+
+}
+
+
+.option-card {
+
+    min-height: 95px;
+
+    border: 1.5px solid var(--border);
+
+    background: white;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+}
+
+
+.option-card:hover {
+
+    background: var(--light-green);
+
+    border-color: var(--green);
+
+}
+
+
+.option-card i {
+
+    font-size: 27px;
+
+    color: var(--green);
+
+}
+
+
+.option-card strong {
+
+    font-size: 14px;
+
+}
+
+
+.option-card small {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+
+
+/* =====================================
+   PHOTO PREVIEW
+===================================== */
+
+.preview {
+
+    display: none;
+
+    position: relative;
+
+    margin-top: 10px;
+
+}
+
+
+.preview.show {
+
+    display: block;
+
+}
+
+
+.preview img {
+
+    width: 100%;
+
+    max-height: 230px;
+
+    object-fit: cover;
+
+    border-radius: 9px;
+
+}
+
+
+.remove-photo {
+
+    position: absolute;
+
+    top: 7px;
+
+    right: 7px;
+
+    width: 29px;
+
+    height: 29px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #c62828;
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+
+
+/* =====================================
+   LOCATION BUTTON
+===================================== */
+
+.location-option {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1.5px solid var(--green);
+
+    border-radius: 10px;
+
+    background: var(--light-green);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+}
+
+
+.location-icon {
+
+    width: 39px;
+
+    height: 39px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 17px;
+
+}
+
+
+.location-info {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+.location-info strong {
+
+    font-size: 13px;
+
+}
+
+
+.location-info small {
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+}
+
+
+.arrow {
+
+    color: var(--green);
+
+    font-size: 12px;
+
+}
+
+
+
+/* =====================================
+   LOCATION RESULT
+===================================== */
+
+.location-result {
+
+    margin-top: 9px;
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    background: #f5f5f5;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+}
+
+
+.location-result > i {
+
+    color: var(--green);
+
+    font-size: 18px;
+
+    margin-top: 2px;
+
+}
+
+
+.location-result div {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+.location-result strong {
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.location-result small {
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+}
+
+
+.location-result.success {
+
+    background: var(--light-green);
+
+}
+
+
+
+/* =====================================
+   OR
+===================================== */
+
+.or {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin: 11px 0;
+
+    color: #999;
+
+    font-size: 10px;
+
+}
+
+
+.or::before,
+.or::after {
+
+    content: "";
+
+    height: 1px;
+
+    background: #ddd;
+
+    flex: 1;
+
+}
+
+
+
+/* =====================================
+   MANUAL LOCATION
+===================================== */
+
+.manual-option {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #ddd;
+
+    background: white;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    color: #444;
+
+}
+
+
+.manual-option:hover {
+
+    border-color: var(--green);
+
+}
+
+
+.manual-option i {
+
+    color: var(--green);
+
+    margin-right: 5px;
+
+}
+
+
+.manual-box {
+
+    display: none;
+
+    margin-top: 9px;
+
+    padding: 11px;
+
+    background: #f7f7f7;
+
+    border-radius: 9px;
+
+}
+
+
+.manual-box.show {
+
+    display: block;
+
+}
+
+
+.manual-box input {
+
+    width: 100%;
+
+    padding: 10px;
+
+    margin-bottom: 7px;
+
+    border: 1px solid #d5d5d5;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+}
+
+
+.manual-box input:focus {
+
+    outline: none;
+
+    border-color: var(--green);
+
+}
+
+
+.manual-box button {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: var(--green);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+}
+
+
+
+/* =====================================
+   SUBMIT
+===================================== */
+
+.submit-area {
+
+    text-align: center;
+
+    margin-top: 16px;
+
+}
+
+
+.submit-button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: var(--green);
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+}
+
+
+.submit-button:hover {
+
+    background: var(--dark-green);
+
+}
+
+
+.submit-area small {
+
+    display: block;
+
+    color: var(--muted);
+
+    margin-top: 7px;
+
+    font-size: 9px;
+
+}
+
+
+
+/* =====================================
+   SUCCESS POPUP
+===================================== */
+
+.popup {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.45);
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 15px;
+
+    z-index: 1000;
+
+}
+
+
+.popup.show {
+
+    display: flex;
+
+}
+
+
+.success-card {
+
+    width: 100%;
+
+    max-width: 350px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 24px;
+
+    text-align: center;
+
+}
+
+
+.success-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    margin: auto auto 11px;
+
+    border-radius: 50%;
+
+    background: var(--light-green);
+
+    color: var(--green);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 27px;
+
+}
+
+
+.success-card h2 {
+
+    color: var(--dark-green);
+
+    font-size: 20px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.success-card p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-bottom: 13px;
+
+}
+
+
+.complaint-id {
+
+    background: #f5f5f5;
+
+    padding: 9px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.success-card > button {
+
+    width: 100%;
+
+    padding: 11px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--green);
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 550px) {
+
+
+    .topbar {
+
+        height: 54px;
+
+        padding: 0 13px;
+
+    }
+
+
+    .brand {
+
+        font-size: 18px;
+
+    }
+
+
+    .brand-icon {
+
+        width: 29px;
+
+        height: 29px;
+
+        font-size: 13px;
+
+    }
+
+
+    .container {
+
+        width: 92%;
+
+        padding-top: 14px;
+
+    }
+
+
+    .page-heading h1 {
+
+        font-size: 22px;
+
+    }
+
+
+    .page-heading p {
+
+        font-size: 12px;
+
+    }
+
+
+    .card {
+
+        padding: 12px;
+
+        border-radius: 10px;
+
+    }
+
+
+    .card-heading h2 {
+
+        font-size: 15px;
+
+    }
+
+
+    .option-card {
+
+        min-height: 85px;
+
+    }
+
+
+    .option-card i {
+
+        font-size: 23px;
+
+    }
+
+
+    .submit-button {
+
+        font-size: 15px;
+
+        padding: 12px;
+
+    }
+
+}
+
+
+
+/* =====================================
+   VERY SMALL PHONE
+===================================== */
+
+@media (max-width: 350px) {
+
+
+    .container {
+
+        width: 94%;
+
+    }
+
+
+    .card {
+
+        padding: 10px;
+
+    }
+
+
+    .option-card {
+
+        min-height: 78px;
+
+    }
+
+
+    .location-info strong {
+
+        font-size: 12px;
+
+    }
+
+}
