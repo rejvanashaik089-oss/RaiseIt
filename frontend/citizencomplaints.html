@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Raise It — About Complaints</title>
+<link rel="stylesheet" href="citizenhome.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a7a3c" stroke-width="2"><path d="M12 2C8 6 6 10 6 13a6 6 0 0012 0c0-3-2-7-6-11z"/></svg>
+      </div>
+      <div>
+        <h1>Raise It</h1>
+        <p>Village Grievance Portal</p>
+      </div>
+    </div>
+    <div class="nav">
+      <a class="nav-item" href="citizenhome.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Home
+      </a>
+      <a class="nav-item" href="citizenraiseComplaint.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Raise Complaint
+      </a>
+      <a class="nav-item active" href="citizencomplaints.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        About Complaints
+      </a>
+      <a class="nav-item" href="citizenhelp.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2 1.5-2 3.2M12 17h.01"/></svg>
+        Help
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="avatar-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
+      <div class="who"><b>Citizen</b><span>citizen@example.com</span></div>
+    </div>
+    <div class="deco-hill"></div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h2>About Complaints</h2>
+        <p>Track your complaints and check their status</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="toggleDrop('notifDrop')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+          <span class="dot-badge"></span>
+          <div class="dropdown" id="notifDrop">No new notifications right now.</div>
+        </button>
+        <button class="icon-btn" onclick="toggleDrop('userDrop')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <div class="dropdown" id="userDrop"><b>Citizen</b><br>citizen@example.com<br><a href="#" style="color:var(--green-700)">Sign out</a></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="view active">
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Complaint ID</th><th>Title</th><th>Category</th><th>Status</th><th>Assigned</th><th>Date &amp; Time</th><th>Action</th></tr>
+              </thead>
+              <tbody id="tableBody">
+                <tr>
+                  <td>CMP20250523015</td>
+                  <td>Street light not working</td>
+                  <td>Electricity</td>
+                  <td><span class="pill assigned">Assigned</span></td>
+                  <td>Ramesh Kumar</td>
+                  <td>23 May 2025, 04:15 PM</td>
+                  <td><button class="eye-btn" onclick="alert('Complaint CMP20250523015\nStreet light not working\nCategory: Electricity\nStatus: Assigned')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td>CMP20250521008</td>
+                  <td>Garbage not collected</td>
+                  <td>Sanitation</td>
+                  <td><span class="pill progress">In Progress</span></td>
+                  <td>Suresh Babu</td>
+                  <td>21 May 2025, 09:20 AM</td>
+                  <td><button class="eye-btn" onclick="alert('Complaint CMP20250521008\nGarbage not collected\nCategory: Sanitation\nStatus: In Progress')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td>CMP20250518022</td>
+                  <td>Water leakage in pipeline</td>
+                  <td>Water Supply</td>
+                  <td><span class="pill resolved">Resolved</span></td>
+                  <td>Anil Kumar</td>
+                  <td>18 May 2025, 02:45 PM</td>
+                  <td><button class="eye-btn" onclick="alert('Complaint CMP20250518022\nWater leakage in pipeline\nCategory: Water Supply\nStatus: Resolved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+            You will receive a notification when there is an update on your complaint.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="citizenhome.js"></script>
+<script>loadNewComplaintFromURL();</script>
+</body>
+</html>

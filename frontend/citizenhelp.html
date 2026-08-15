@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Raise It — Help</title>
+<link rel="stylesheet" href="citizenhome.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a7a3c" stroke-width="2"><path d="M12 2C8 6 6 10 6 13a6 6 0 0012 0c0-3-2-7-6-11z"/></svg>
+      </div>
+      <div>
+        <h1>Raise It</h1>
+        <p>Village Grievance Portal</p>
+      </div>
+    </div>
+    <div class="nav">
+      <a class="nav-item" href="citizenhome.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Home
+      </a>
+      <a class="nav-item" href="citizenraiseComplaint.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Raise Complaint
+      </a>
+      <a class="nav-item" href="citizencomplaints.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        About Complaints
+      </a>
+      <a class="nav-item active" href="citizenhelp.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2 1.5-2 3.2M12 17h.01"/></svg>
+        Help
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="avatar-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
+      <div class="who"><b>Citizen</b><span>citizen@example.com</span></div>
+    </div>
+    <div class="deco-hill"></div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h2>Help</h2>
+        <p>Information and guidance on using the portal</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="toggleDrop('notifDrop')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+          <span class="dot-badge"></span>
+          <div class="dropdown" id="notifDrop">No new notifications right now.</div>
+        </button>
+        <button class="icon-btn" onclick="toggleDrop('userDrop')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <div class="dropdown" id="userDrop"><b>Citizen</b><br>citizen@example.com<br><a href="#" style="color:var(--green-700)">Sign out</a></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="view active">
+        <div class="help-wrap">
+
+          <div class="help-item">
+            <button class="help-q" onclick="toggleHelp(this.parentElement)">
+              <div class="help-ic ic1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="htxt"><b>How to Raise a Complaint</b></div>
+              <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            </button>
+            <div class="help-a"><p>Click on 'Raise Complaint', fill in the details, add photos or location and submit your complaint.</p></div>
+          </div>
+
+          <div class="help-item">
+            <button class="help-q" onclick="toggleHelp(this.parentElement)">
+              <div class="help-ic ic2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+              <div class="htxt"><b>How to Track Complaints</b></div>
+              <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            </button>
+            <div class="help-a"><p>Go to 'About Complaints' to check the status of your submitted complaints.</p></div>
+          </div>
+
+          <div class="help-item">
+            <button class="help-q" onclick="toggleHelp(this.parentElement)">
+              <div class="help-ic ic3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s7-6.6 7-11.5A7 7 0 105 9.5C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/></svg></div>
+              <div class="htxt"><b>How to Use Live Location</b></div>
+              <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            </button>
+            <div class="help-a"><p>Click on 'Live Location' and allow location access to fetch your current position.</p></div>
+          </div>
+
+          <div class="help-item">
+            <button class="help-q" onclick="toggleHelp(this.parentElement)">
+              <div class="help-ic ic4"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8a2 2 0 012-2h1l1-2h8l1 2h1a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.2"/></svg></div>
+              <div class="htxt"><b>Photo Capture &amp; Upload</b></div>
+              <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            </button>
+            <div class="help-a"><p>You can capture a new photo using camera or upload from your gallery.</p></div>
+          </div>
+
+          <div class="help-item">
+            <button class="help-q" onclick="toggleHelp(this.parentElement)">
+              <div class="help-ic ic5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg></div>
+              <div class="htxt"><b>General Information</b></div>
+              <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            </button>
+            <div class="help-a"><p>This portal is here to help citizens report issues in their village and get them resolved.</p></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="citizenhome.js"></script>
+</body>
+</html>

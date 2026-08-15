@@ -1,147 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Raise IT - Citizen Dashboard</title>
-
-    <link rel="stylesheet" href="citizenhome.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Raise It — Dashboard</title>
+<link rel="stylesheet" href="citizenhome.css">
 </head>
-
 <body>
+<div class="app">
 
-    <div class="container">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a7a3c" stroke-width="2"><path d="M12 2C8 6 6 10 6 13a6 6 0 0012 0c0-3-2-7-6-11z"/></svg>
+      </div>
+      <div>
+        <h1>Raise It</h1>
+        <p>Village Grievance Portal</p>
+      </div>
+    </div>
+    <div class="nav">
+      <a class="nav-item active" href="citizenhome.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Home
+      </a>
+      <a class="nav-item" href="citizenraiseComplaint.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Raise Complaint
+      </a>
+      <a class="nav-item" href="citizencomplaints.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        About Complaints
+      </a>
+      <a class="nav-item" href="citizenhelp.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2 1.5-2 3.2M12 17h.01"/></svg>
+        Help
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="avatar-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
+      <div class="who"><b>Citizen</b><span>citizen@example.com</span></div>
+    </div>
+    <div class="deco-hill"></div>
+  </div>
 
-        <!-- SIDEBAR -->
-        <div class="sidebar">
-
-            <div class="logo">
-                <h2>Raise It</h2>
-                <p>Village Grievance Portal</p>
-            </div>
-
-            <ul class="sidebar-menu">
-
-                <li class="active" onclick="navigate('citizenhome.html')">
-                    <i class="fas fa-home"></i>
-                    <span>Dashboard</span>
-                </li>
-
-                <li onclick="navigate('raiseComplaint.html')">
-                    <i class="fas fa-plus-circle"></i>
-                    <span>Raise Complaint</span>
-                </li>
-
-                <li onclick="navigate('mycomplaints.html')">
-                    <i class="fas fa-file-alt"></i>
-                    <span>My Complaints</span>
-                </li>
-
-                <li onclick="navigate('notifications.html')">
-                    <i class="fas fa-bell"></i>
-                    <span>Notifications</span>
-                </li>
-
-                <li onclick="navigate('aboutraiseit.html')">
-                    <i class="fas fa-info-circle"></i>
-                    <span>Help / About</span>
-                </li>
-
-            </ul>
-
-        </div>
-
-
-        <!-- MAIN CONTENT -->
-        <div class="main">
-
-            <!-- TOP BAR -->
-            <div class="topbar">
-
-                <div>
-                    <h2>Citizen Dashboard</h2>
-                </div>
-
-                <div class="profile">
-                    <i class="fas fa-user"></i>
-                </div>
-
-            </div>
-
-
-            <!-- WELCOME MESSAGE -->
-            <h1>Welcome back, Citizen</h1>
-
-
-            <!-- DASHBOARD CARDS -->
-            <div class="card-grid">
-
-                <div class="card"
-                    onclick="navigate('raiseComplaint.html')">
-
-                    <i class="fas fa-plus-circle"></i>
-
-                    <h3>Raise Complaint</h3>
-
-                    <p>Report village issues quickly.</p>
-
-                </div>
-
-
-                <div class="card"
-                    onclick="navigate('mycomplaints.html')">
-
-                    <i class="fas fa-file-alt"></i>
-
-                    <h3>My Complaints</h3>
-
-                    <p>Track complaint status.</p>
-
-                </div>
-
-
-                <div class="card"
-                    onclick="navigate('notifications.html')">
-
-                    <i class="fas fa-bell"></i>
-
-                    <h3>Notifications</h3>
-
-                    <p>Latest updates from officers.</p>
-
-                </div>
-
-
-                <div class="card"
-                    onclick="navigate('aboutraiseit.html')">
-
-                    <i class="fas fa-info-circle"></i>
-
-                    <h3>Help / About</h3>
-
-                    <p>Learn how Raise It works.</p>
-
-                </div>
-
-            </div>
-
-        </div>
-
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h2>Welcome, Citizen!</h2>
+        <p>We are here to help you. Raise a complaint and get it resolved.</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="toggleDrop('notifDrop')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+          <span class="dot-badge"></span>
+          <div class="dropdown" id="notifDrop">No new notifications right now.</div>
+        </button>
+        <button class="icon-btn" onclick="toggleDrop('userDrop')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <div class="dropdown" id="userDrop"><b>Citizen</b><br>citizen@example.com<br><a href="#" style="color:var(--green-700)">Sign out</a></div>
+        </button>
+      </div>
     </div>
 
+    <div class="content">
+      <div class="dash-grid">
+        <a class="dash-card" href="citizenraiseComplaint.html">
+          <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></div>
+          <h3>Raise Complaint</h3>
+          <p>Submit a new complaint with details and photos</p>
+        </a>
+        <a class="dash-card" href="citizencomplaints.html">
+          <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <h3>About Complaints</h3>
+          <p>Track your complaints and check status</p>
+        </a>
+        <a class="dash-card" href="citizenhelp.html">
+          <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2 1.5-2 3.2M12 17h.01"/></svg></div>
+          <h3>Help</h3>
+          <p>Information and guidance on how to use the portal</p>
+        </a>
+        <div class="dash-card" onclick="alert('You are all caught up! We will notify you about any village updates here.')">
+          <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+          <h3>Stay Informed</h3>
+          <p>Get notified about updates on your complaints</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-    <!-- JAVASCRIPT -->
-    <script src="citizenhome.js"></script>
-
+<script src="citizenhome.js"></script>
 </body>
-
 </html>
-
 
 
 
