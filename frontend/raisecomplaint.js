@@ -10,16 +10,143 @@ let selectedLocation = null;
    CAMERA
 ===================================================== */
 
-function openCamera() {
+let cameraStream = null;
 
-    const cameraInput =
-        document.getElementById("cameraInput");
+async function openCamera() {
 
-    if (cameraInput) {
-        cameraInput.click();
+    const cameraBox =
+        document.getElementById("cameraBox");
+
+    const video =
+        document.getElementById("cameraVideo");
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+
+        alert("Camera is not supported by this browser.");
+        return;
+    }
+
+    try {
+
+        cameraStream =
+            await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: "user"
+                },
+                audio: false
+            });
+
+        video.srcObject = cameraStream;
+
+        cameraBox.style.display = "block";
+
+    } catch (error) {
+
+        console.error("Camera error:", error);
+
+        alert(
+            "Camera could not be opened. Please allow camera permission."
+        );
     }
 }
+function takeCameraPhoto() {
 
+    const video =
+        document.getElementById("cameraVideo");
+
+    const canvas =
+        document.getElementById("cameraCanvas");
+
+    const preview =
+        document.getElementById("photoPreview");
+
+    const image =
+        document.getElementById("previewImage");
+
+
+    if (!video.videoWidth) {
+
+        alert("Camera is not ready.");
+        return;
+
+    }
+
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+
+    const context =
+        canvas.getContext("2d");
+
+
+    context.drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    canvas.toBlob(function(blob) {
+
+        if (!blob) {
+
+            alert("Could not capture photo.");
+            return;
+
+        }
+
+
+        selectedPhoto =
+            new File(
+                [blob],
+                "camera-photo.jpg",
+                {
+                    type: "image/jpeg"
+                }
+            );
+
+
+        image.src =
+            URL.createObjectURL(selectedPhoto);
+
+
+        preview.classList.add("show");
+
+
+        closeCamera();
+
+    }, "image/jpeg", 0.9);
+}
+function closeCamera() {
+
+    if (cameraStream) {
+
+        cameraStream
+            .getTracks()
+            .forEach(function(track) {
+
+                track.stop();
+
+            });
+
+        cameraStream = null;
+    }
+
+
+    const cameraBox =
+        document.getElementById("cameraBox");
+
+
+    if (cameraBox) {
+
+        cameraBox.style.display = "none";
+
+    }
+}
 
 /* =====================================================
    UPLOAD PHOTO

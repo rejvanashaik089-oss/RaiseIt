@@ -118,8 +118,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         alert("Registration Successful!");
 
-        //form.reset();
-        window.location.href="profile.html";
+        form.reset();
+        
 
         otherDepartmentGroup.classList.add("hidden");
         otherDesignationGroup.classList.add("hidden");
