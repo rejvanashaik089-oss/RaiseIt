@@ -280,6 +280,85 @@
 
     </div>
 
+<!-- CATEGORY & DESCRIPTION CARD -->
+
+<div class="raise-card">
+
+    <div class="raise-card-title">
+
+        <div class="raise-step">3</div>
+
+        <div>
+            <h2>Complaint Details</h2>
+            <p>Select the type of problem</p>
+        </div>
+
+    </div>
+
+    <!-- CATEGORY -->
+
+    <label for="category">
+        Problem Category
+    </label>
+
+    <select id="category" name="category">
+
+        <option value="">
+            Select Problem Type
+        </option>
+
+        <option value="Road Damage">
+            Road Damage
+        </option>
+
+        <option value="Street Light">
+            Street Light
+        </option>
+
+        <option value="Water Problem">
+            Water Problem
+        </option>
+
+        <option value="Garbage">
+            Garbage
+        </option>
+
+        <option value="Drainage">
+            Drainage
+        </option>
+
+        <option value="Electricity">
+            Electricity
+        </option>
+
+        <option value="Public Toilet">
+            Public Toilet
+        </option>
+
+        <option value="Other">
+            Other
+        </option>
+
+    </select>
+
+
+    <!-- OPTIONAL DESCRIPTION -->
+
+    <label for="description">
+        Description
+        <span style="font-weight: normal;">
+            (Optional)
+        </span>
+    </label>
+
+    <textarea
+        id="description"
+        name="description"
+        rows="4"
+        placeholder="Tell us more about the problem (optional)">
+    </textarea>
+
+</div>
 
     <!-- SUBMIT -->
 
@@ -309,7 +388,7 @@
   </footer>
 </div>
 
-<script src="js/main.js"></script>
+
 <style>
   .quick-grid {
     display: grid;
@@ -327,6 +406,8 @@
   .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
   .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
 </style>
+<script src="js/main.js"></script>
+<script src="js/citizen.js"></script>
 <script src="raisecomplaint.js"></script>
 
 </body>

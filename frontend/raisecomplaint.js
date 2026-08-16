@@ -18,7 +18,6 @@ function openCamera() {
     if (cameraInput) {
         cameraInput.click();
     }
-
 }
 
 
@@ -34,44 +33,48 @@ function openUpload() {
     if (uploadInput) {
         uploadInput.click();
     }
-
 }
 
 
 /* =====================================================
-   CAMERA PHOTO SELECTED
+   PHOTO INPUTS
 ===================================================== */
 
-const cameraInput =
-    document.getElementById("cameraInput");
+document.addEventListener("DOMContentLoaded", function () {
 
-if (cameraInput) {
+    const cameraInput =
+        document.getElementById("cameraInput");
 
-    cameraInput.addEventListener("change", function () {
-
-        handlePhoto(this.files[0]);
-
-    });
-
-}
+    const uploadInput =
+        document.getElementById("uploadInput");
 
 
-/* =====================================================
-   UPLOAD PHOTO SELECTED
-===================================================== */
+    if (cameraInput) {
 
-const uploadInput =
-    document.getElementById("uploadInput");
+        cameraInput.addEventListener(
+            "change",
+            function () {
 
-if (uploadInput) {
+                handlePhoto(this.files[0]);
 
-    uploadInput.addEventListener("change", function () {
+            }
+        );
+    }
 
-        handlePhoto(this.files[0]);
 
-    });
+    if (uploadInput) {
 
-}
+        uploadInput.addEventListener(
+            "change",
+            function () {
+
+                handlePhoto(this.files[0]);
+
+            }
+        );
+    }
+
+});
 
 
 /* =====================================================
@@ -85,40 +88,61 @@ function handlePhoto(file) {
     }
 
 
+    if (!file.type.startsWith("image/")) {
+
+        alert("Please select an image file.");
+
+        return;
+    }
+
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        alert("Photo must be less than 5 MB.");
+
+        return;
+    }
+
+
     selectedPhoto = file;
 
 
-    const reader = new FileReader();
+    const reader =
+        new FileReader();
 
 
-    reader.onload = function (event) {
+    reader.onload =
+        function (event) {
 
-        const preview =
-            document.getElementById("photoPreview");
+            const preview =
+                document.getElementById(
+                    "photoPreview"
+                );
 
-        const image =
-            document.getElementById("previewImage");
-
-
-        if (image) {
-
-            image.src =
-                event.target.result;
-
-        }
+            const image =
+                document.getElementById(
+                    "previewImage"
+                );
 
 
-        if (preview) {
+            if (image) {
 
-            preview.classList.add("show");
+                image.src =
+                    event.target.result;
+            }
 
-        }
 
-    };
+            if (preview) {
+
+                preview.classList.add(
+                    "show"
+                );
+            }
+
+        };
 
 
     reader.readAsDataURL(file);
-
 }
 
 
@@ -132,35 +156,39 @@ function removePhoto() {
 
 
     const preview =
-        document.getElementById("photoPreview");
+        document.getElementById(
+            "photoPreview"
+        );
 
     const camera =
-        document.getElementById("cameraInput");
+        document.getElementById(
+            "cameraInput"
+        );
 
     const upload =
-        document.getElementById("uploadInput");
+        document.getElementById(
+            "uploadInput"
+        );
 
 
     if (preview) {
 
-        preview.classList.remove("show");
-
+        preview.classList.remove(
+            "show"
+        );
     }
 
 
     if (camera) {
 
         camera.value = "";
-
     }
 
 
     if (upload) {
 
         upload.value = "";
-
     }
-
 }
 
 
@@ -171,33 +199,51 @@ function removePhoto() {
 function getLocation() {
 
     const locationName =
-        document.getElementById("locationName");
+        document.getElementById(
+            "locationName"
+        );
 
     const locationDetails =
-        document.getElementById("locationDetails");
+        document.getElementById(
+            "locationDetails"
+        );
 
     const locationResult =
-        document.getElementById("locationResult");
+        document.getElementById(
+            "locationResult"
+        );
 
 
     if (!navigator.geolocation) {
 
-        locationName.innerText =
-            "Location not supported";
+        if (locationName) {
 
-        locationDetails.innerText =
-            "Please enter your location manually.";
+            locationName.innerText =
+                "Location not supported";
+        }
+
+        if (locationDetails) {
+
+            locationDetails.innerText =
+                "Please enter your location manually.";
+        }
 
         return;
-
     }
 
 
-    locationName.innerText =
-        "Finding your location...";
+    if (locationName) {
 
-    locationDetails.innerText =
-        "Please allow location permission";
+        locationName.innerText =
+            "Finding your location...";
+    }
+
+
+    if (locationDetails) {
+
+        locationDetails.innerText =
+            "Please allow location permission";
+    }
 
 
     navigator.geolocation.getCurrentPosition(
@@ -222,18 +268,19 @@ function getLocation() {
             };
 
 
-            locationName.innerText =
-                "Finding location name...";
+            if (locationName) {
 
-            locationDetails.innerText =
-                "Please wait";
+                locationName.innerText =
+                    "Finding location name...";
+            }
 
 
-            /*
-             * Reverse geocoding
-             * Converts GPS coordinates
-             * into a readable location name.
-             */
+            if (locationDetails) {
+
+                locationDetails.innerText =
+                    "Please wait";
+            }
+
 
             const url =
                 "https://nominatim.openstreetmap.org/reverse" +
@@ -257,11 +304,18 @@ function getLocation() {
 
                     if (data.display_name) {
 
-                        locationName.innerText =
-                            data.display_name;
+                        if (locationName) {
 
-                        locationDetails.innerText =
-                            "Current location detected";
+                            locationName.innerText =
+                                data.display_name;
+                        }
+
+
+                        if (locationDetails) {
+
+                            locationDetails.innerText =
+                                "Current location detected";
+                        }
 
 
                         selectedLocation.address =
@@ -271,41 +325,57 @@ function getLocation() {
 
                     else {
 
-                        locationName.innerText =
-                            "Location detected";
+                        if (locationName) {
 
-                        locationDetails.innerText =
-                            latitude.toFixed(6) +
-                            ", " +
-                            longitude.toFixed(6);
+                            locationName.innerText =
+                                "Location detected";
+                        }
+
+
+                        if (locationDetails) {
+
+                            locationDetails.innerText =
+                                latitude.toFixed(6) +
+                                ", " +
+                                longitude.toFixed(6);
+                        }
 
                     }
 
 
                     if (locationResult) {
 
-                        locationResult.classList.add("success");
-
+                        locationResult.classList.add(
+                            "success"
+                        );
                     }
 
                 })
 
                 .catch(function () {
 
-                    locationName.innerText =
-                        "Location detected";
+                    if (locationName) {
 
-                    locationDetails.innerText =
-                        "GPS: " +
-                        latitude.toFixed(6) +
-                        ", " +
-                        longitude.toFixed(6);
+                        locationName.innerText =
+                            "Location detected";
+                    }
+
+
+                    if (locationDetails) {
+
+                        locationDetails.innerText =
+                            "GPS: " +
+                            latitude.toFixed(6) +
+                            ", " +
+                            longitude.toFixed(6);
+                    }
 
 
                     if (locationResult) {
 
-                        locationResult.classList.add("success");
-
+                        locationResult.classList.add(
+                            "success"
+                        );
                     }
 
                 });
@@ -315,35 +385,41 @@ function getLocation() {
 
         function (error) {
 
-            locationName.innerText =
-                "Unable to get location";
+            if (locationName) {
 
-
-            if (error.code === 1) {
-
-                locationDetails.innerText =
-                    "Location permission was denied.";
-
+                locationName.innerText =
+                    "Unable to get location";
             }
 
-            else if (error.code === 2) {
 
-                locationDetails.innerText =
-                    "Location information is unavailable.";
+            if (locationDetails) {
 
-            }
+                if (error.code === 1) {
 
-            else if (error.code === 3) {
+                    locationDetails.innerText =
+                        "Location permission was denied. Use manual location.";
 
-                locationDetails.innerText =
-                    "Location request timed out.";
+                }
 
-            }
+                else if (error.code === 2) {
 
-            else {
+                    locationDetails.innerText =
+                        "Location information is unavailable. Use manual location.";
 
-                locationDetails.innerText =
-                    "Please enter your location manually.";
+                }
+
+                else if (error.code === 3) {
+
+                    locationDetails.innerText =
+                        "Location request timed out. Use manual location.";
+
+                }
+
+                else {
+
+                    locationDetails.innerText =
+                        "Please enter your location manually.";
+                }
 
             }
 
@@ -361,7 +437,6 @@ function getLocation() {
         }
 
     );
-
 }
 
 
@@ -372,15 +447,17 @@ function getLocation() {
 function toggleManual() {
 
     const form =
-        document.getElementById("manualForm");
+        document.getElementById(
+            "manualForm"
+        );
 
 
     if (form) {
 
-        form.classList.toggle("show");
-
+        form.classList.toggle(
+            "show"
+        );
     }
-
 }
 
 
@@ -390,14 +467,38 @@ function toggleManual() {
 
 function saveManualLocation() {
 
+    const areaElement =
+        document.getElementById(
+            "area"
+        );
+
+    const districtElement =
+        document.getElementById(
+            "district"
+        );
+
+    const stateElement =
+        document.getElementById(
+            "state"
+        );
+
+
     const area =
-        document.getElementById("area").value.trim();
+        areaElement
+            ? areaElement.value.trim()
+            : "";
+
 
     const district =
-        document.getElementById("district").value.trim();
+        districtElement
+            ? districtElement.value.trim()
+            : "";
+
 
     const state =
-        document.getElementById("state").value.trim();
+        stateElement
+            ? stateElement.value.trim()
+            : "";
 
 
     if (!area || !district || !state) {
@@ -407,13 +508,14 @@ function saveManualLocation() {
         );
 
         return;
-
     }
 
 
     const address =
-        area + ", " +
-        district + ", " +
+        area +
+        ", " +
+        district +
+        ", " +
         state;
 
 
@@ -426,22 +528,217 @@ function saveManualLocation() {
     };
 
 
-    document.getElementById("locationName")
-        .innerText = address;
+    const locationName =
+        document.getElementById(
+            "locationName"
+        );
+
+    const locationDetails =
+        document.getElementById(
+            "locationDetails"
+        );
+
+    const locationResult =
+        document.getElementById(
+            "locationResult"
+        );
+
+    const manualForm =
+        document.getElementById(
+            "manualForm"
+        );
 
 
-    document.getElementById("locationDetails")
-        .innerText =
-        "Location entered manually";
+    if (locationName) {
+
+        locationName.innerText =
+            address;
+    }
 
 
-    document.getElementById("locationResult")
-        .classList.add("success");
+    if (locationDetails) {
+
+        locationDetails.innerText =
+            "Location entered manually";
+    }
 
 
-    document.getElementById("manualForm")
-        .classList.remove("show");
+    if (locationResult) {
 
+        locationResult.classList.add(
+            "success"
+        );
+    }
+
+
+    if (manualForm) {
+
+        manualForm.classList.remove(
+            "show"
+        );
+    }
+}
+
+
+/* =====================================================
+   GET CATEGORY
+===================================================== */
+
+function getCategory() {
+
+    const categoryElement =
+        document.getElementById(
+            "category"
+        );
+
+
+    if (categoryElement) {
+
+        return categoryElement.value.trim();
+    }
+
+
+    return "";
+}
+
+
+/* =====================================================
+   GET DESCRIPTION
+===================================================== */
+
+function getDescription() {
+
+    const descriptionElement =
+        document.getElementById(
+            "description"
+        );
+
+
+    if (descriptionElement) {
+
+        return descriptionElement.value.trim();
+    }
+
+
+    return "";
+}
+
+
+/* =====================================================
+   GET / CREATE CITIZEN TOKEN
+===================================================== */
+
+async function getCitizenTokenForComplaint() {
+
+    /*
+       IMPORTANT:
+       Do not declare API_URL here.
+       Another project JS file already has it.
+    */
+
+
+    let token = null;
+
+
+    try {
+
+        token =
+            localStorage.getItem(
+                "citizen_token"
+            );
+
+    }
+
+    catch (error) {
+
+        console.warn(
+            "LocalStorage unavailable."
+        );
+
+    }
+
+
+    if (token) {
+
+        return token;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:5000/api/citizens/get-or-create",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({})
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            throw new Error(
+                data.message ||
+                "Failed to create citizen"
+            );
+        }
+
+
+        if (data.citizen_token) {
+
+            try {
+
+                localStorage.setItem(
+                    "citizen_token",
+                    data.citizen_token
+                );
+
+            }
+
+            catch (error) {
+
+                console.warn(
+                    "Could not save citizen token."
+                );
+
+            }
+
+
+            return data.citizen_token;
+        }
+
+
+        throw new Error(
+            "Citizen token was not returned."
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Citizen token error:",
+            error
+        );
+
+
+        return null;
+    }
 }
 
 
@@ -449,7 +746,11 @@ function saveManualLocation() {
    SUBMIT COMPLAINT
 ===================================================== */
 
-function submitComplaint() {
+async function submitComplaint() {
+
+    /* ---------------------------------------------
+       PHOTO
+    --------------------------------------------- */
 
     if (!selectedPhoto) {
 
@@ -458,9 +759,12 @@ function submitComplaint() {
         );
 
         return;
-
     }
 
+
+    /* ---------------------------------------------
+       LOCATION
+    --------------------------------------------- */
 
     if (!selectedLocation) {
 
@@ -469,20 +773,235 @@ function submitComplaint() {
         );
 
         return;
+    }
+
+
+    /* ---------------------------------------------
+       CATEGORY
+    --------------------------------------------- */
+
+    const category =
+        getCategory();
+
+
+    if (!category) {
+
+        alert(
+            "Please select the complaint category."
+        );
+
+        return;
+    }
+
+
+    /* ---------------------------------------------
+       DESCRIPTION
+       OPTIONAL
+    --------------------------------------------- */
+
+    const description =
+        getDescription();
+
+
+    /* ---------------------------------------------
+       CITIZEN TOKEN
+    --------------------------------------------- */
+
+    const citizenToken =
+        await getCitizenTokenForComplaint();
+
+
+    if (!citizenToken) {
+
+        alert(
+            "Unable to create citizen session. Please try again."
+        );
+
+        return;
+    }
+
+
+    /* ---------------------------------------------
+       FORM DATA
+    --------------------------------------------- */
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "photo",
+        selectedPhoto
+    );
+
+
+    formData.append(
+        "citizen_token",
+        citizenToken
+    );
+
+
+    formData.append(
+        "category",
+        category
+    );
+
+
+    if (description) {
+
+        formData.append(
+            "description",
+            description
+        );
+    }
+
+
+    /* ---------------------------------------------
+       LOCATION
+    --------------------------------------------- */
+
+    if (
+        selectedLocation.type === "live"
+    ) {
+
+        formData.append(
+            "latitude",
+            selectedLocation.latitude
+        );
+
+
+        formData.append(
+            "longitude",
+            selectedLocation.longitude
+        );
 
     }
 
 
-    console.log("Photo:", selectedPhoto);
+    else if (
+        selectedLocation.type === "manual"
+    ) {
 
-    console.log(
-        "Location:",
-        selectedLocation
-    );
+        formData.append(
+            "manual_location",
+            selectedLocation.address
+        );
+
+    }
 
 
-    alert(
-        "Complaint submitted successfully!"
-    );
+    /* ---------------------------------------------
+       SEND TO BACKEND
+    --------------------------------------------- */
 
+    try {
+
+        console.log(
+            "Submitting complaint..."
+        );
+
+
+        const response =
+            await fetch(
+                "http://localhost:5000/api/complaints/submit",
+                {
+
+                    method: "POST",
+
+                    body: formData
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Backend response:",
+            data
+        );
+
+
+        /* -----------------------------------------
+           SUCCESS
+        ----------------------------------------- */
+
+        if (
+            response.ok &&
+            data.success
+        ) {
+
+            /*
+               Save complaint ID if backend returns it.
+            */
+
+            if (
+                data.complaint &&
+                data.complaint.complaint_id
+            ) {
+
+                try {
+
+                    localStorage.setItem(
+                        "last_complaint_id",
+                        data.complaint.complaint_id
+                    );
+
+                }
+
+                catch (error) {
+
+                    console.warn(
+                        "Could not save complaint ID."
+                    );
+
+                }
+
+            }
+
+
+            alert(
+                "Complaint submitted successfully!"
+            );
+
+
+            /*
+               My Complaints page
+            */
+
+            window.location.href =
+                "mycitcomplaint.html";
+
+
+            return;
+        }
+
+
+        /* -----------------------------------------
+           BACKEND FAILURE
+        ----------------------------------------- */
+
+        alert(
+            data.message ||
+            "Failed to submit complaint."
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Complaint submission error:",
+            error
+        );
+
+
+        alert(
+            "Unable to connect to RaiseIt server. " +
+            "Please make sure the backend is running."
+        );
+    }
 }
