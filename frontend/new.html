@@ -78,66 +78,69 @@
 
 <!-- RAISE COMPLAINT MAIN CONTENT -->
 
-<div class="raise-content">
+<!-- ============ MAIN CONTENT ============ -->
 
-    <div class="raise-title">
-        <div class="raise-title-icon">
+<main class="raise-content">
+
+    <!-- PAGE TITLE -->
+    <div class="raise-page-title">
+
+        <div class="title-icon">
             <i class="fa-solid fa-bullhorn"></i>
         </div>
 
         <div>
             <h1>Raise a Complaint</h1>
-            <p>Report a problem in your area</p>
+            <p>Take a photo and we will automatically collect the details.</p>
         </div>
+
     </div>
 
 
-    <!-- PHOTO CARD -->
+    <!-- PHOTO SECTION -->
+    <div class="photo-card">
 
-    <div class="raise-card">
+        <h2>Report a Problem</h2>
 
-        <div class="raise-card-title">
-
-            <div class="raise-step">1</div>
-
-            <div>
-                <h2>Show the Problem</h2>
-                <p>Take a photo or upload a photo</p>
-            </div>
-
-        </div>
+        <p class="photo-help">
+            Take a photo or upload an existing photo.
+        </p>
 
 
-        <div class="raise-photo-options">
+        <!-- PHOTO BUTTONS -->
+        <div class="photo-buttons">
 
+            <!-- CAMERA -->
             <button type="button"
-                    class="raise-photo-btn"
+                    class="photo-button"
                     onclick="openCamera()">
 
                 <i class="fa-solid fa-camera"></i>
 
                 <strong>Take Photo</strong>
 
-                <small>Use camera</small>
+                <span>Open camera</span>
 
             </button>
 
 
+            <!-- UPLOAD -->
             <button type="button"
-                    class="raise-photo-btn"
+                    class="photo-button"
                     onclick="openUpload()">
 
                 <i class="fa-solid fa-image"></i>
 
                 <strong>Upload Photo</strong>
 
-                <small>Choose from phone</small>
+                <span>Choose photo</span>
 
             </button>
 
         </div>
 
 
+        <!-- FILE INPUTS -->
         <input type="file"
                id="cameraInput"
                accept="image/*"
@@ -150,151 +153,158 @@
                hidden>
 
 
+        <!-- CAMERA VIEW -->
+        <div id="cameraBox"
+             class="camera-box"
+             style="display:none;">
+
+            <video id="cameraVideo"
+                   autoplay
+                   playsinline>
+            </video>
+
+            <canvas id="cameraCanvas"
+                    hidden>
+            </canvas>
+
+            <div class="camera-buttons">
+
+                <button type="button"
+                        class="capture-button"
+                        onclick="takeCameraPhoto()">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    Capture Photo
+
+                </button>
+
+
+                <button type="button"
+                        class="cancel-button"
+                        onclick="closeCamera()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PHOTO PREVIEW -->
         <div id="photoPreview"
-             class="raise-photo-preview">
+             class="photo-preview"
+             style="display:none;">
 
-            <img id="previewImage">
+            <div class="preview-container">
 
-            <button type="button"
-                    onclick="removePhoto()">
+                <img id="previewImage"
+                     alt="Complaint photo">
 
-                <i class="fa-solid fa-xmark"></i>
+                <button type="button"
+                        class="remove-photo"
+                        onclick="removePhoto()">
 
-            </button>
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
 
         </div>
 
     </div>
-    <!-- LAPTOP CAMERA -->
-
-<div id="cameraBox" style="display:none; margin-top:20px;">
-
-    <video id="cameraVideo"
-           autoplay
-           playsinline
-           style="width:100%; max-width:500px; border-radius:12px;">
-    </video>
-
-    <br><br>
-
-    <button type="button" onclick="takeCameraPhoto()">
-        <i class="fa-solid fa-camera"></i>
-        Capture Photo
-    </button>
-
-    <button type="button" onclick="closeCamera()">
-        Cancel
-    </button>
-
-    <canvas id="cameraCanvas" style="display:none;"></canvas>
-
-</div>
 
 
-    <!-- LOCATION CARD -->
+    <!-- AUTOMATIC DETAILS -->
+    <div id="complaintDetails"
+         class="complaint-details"
+         style="display:none;">
 
-    <div class="raise-card">
 
-        <div class="raise-card-title">
+        <!-- PROBLEM TYPE -->
+        <div class="detail-card">
 
-            <div class="raise-step">2</div>
+            <div class="detail-icon problem-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
 
-            <div>
-                <h2>Problem Location</h2>
-                <p>Tell us where the problem is</p>
+            <div class="detail-content">
+
+                <span>Problem Type</span>
+
+                <strong id="aiProblemType">
+                    Detecting...
+                </strong>
+
+                <small id="aiProblemStatus">
+                    AI is analyzing the photo
+                </small>
+
             </div>
 
         </div>
 
 
-        <!-- LIVE LOCATION -->
+        <!-- LOCATION -->
+        <div class="detail-card">
 
-        <button type="button"
-                class="raise-location-btn"
-                onclick="getLocation()">
-
-            <div class="raise-location-icon">
-
-                <i class="fa-solid fa-location-crosshairs"></i>
-
+            <div class="detail-icon location-icon">
+                <i class="fa-solid fa-location-dot"></i>
             </div>
 
-            <div class="raise-location-text">
+            <div class="detail-content">
 
-                <strong>Use Current Location</strong>
-
-                <small>
-                    Automatically find your location
-                </small>
-
-            </div>
-
-            <i class="fa-solid fa-chevron-right"></i>
-
-        </button>
-
-
-        <!-- LOCATION RESULT -->
-
-        <div id="locationResult"
-             class="raise-location-result">
-
-            <i class="fa-solid fa-location-dot"></i>
-
-            <div>
+                <span>Location</span>
 
                 <strong id="locationName">
-                    Location not selected
+                    Detecting location...
                 </strong>
 
                 <small id="locationDetails">
-                    Your location will appear here
+                    Getting your current location
                 </small>
+
+
+                <!-- Only shown when GPS fails -->
+                <button type="button"
+                        id="enterLocationBtn"
+                        class="enter-location-button"
+                        onclick="showManualLocation()"
+                        style="display:inline-block;">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Enter Location
+
+                </button>
 
             </div>
 
-        </div>
-
-
-        <!-- OR -->
-
-        <div class="raise-or">
-            <span>OR</span>
         </div>
 
 
         <!-- MANUAL LOCATION -->
-
-        <button type="button"
-                class="raise-manual-btn"
-                onclick="toggleManual()">
-
-            <i class="fa-solid fa-pen"></i>
-
-            Enter Location Manually
-
-        </button>
-
-
-        <div id="manualForm"
-             class="raise-manual-form">
+        <div id="manualLocationBox"
+             class="manual-location"
+             style="display:none;">
 
             <input type="text"
-                   id="area"
-                   placeholder="Street / Area / Village">
+                   id="manualArea"
+                   placeholder="Area / Village / Street">
 
             <input type="text"
-                   id="district"
+                   id="manualDistrict"
                    placeholder="District">
 
             <input type="text"
-                   id="state"
+                   id="manualState"
                    placeholder="State">
 
             <button type="button"
                     onclick="saveManualLocation()">
-
-                <i class="fa-solid fa-check"></i>
 
                 Save Location
 
@@ -302,93 +312,66 @@
 
         </div>
 
-    </div>
 
-<!-- CATEGORY & DESCRIPTION CARD -->
+        <!-- AI DESCRIPTION -->
+        <div class="detail-card">
 
-<div class="raise-card">
+            <div class="detail-icon description-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
 
-    <div class="raise-card-title">
+            <div class="detail-content">
 
-        <div class="raise-step">3</div>
+                <span>Description</span>
 
-        <div>
-            <h2>Complaint Details</h2>
-            <p>Select the type of problem</p>
+                <p id="aiDescription">
+                    AI-generated description will appear here.
+                </p>
+
+            </div>
+
         </div>
 
-    </div>
 
-    <!-- CATEGORY -->
+        <!-- VALUES SENT TO BACKEND -->
+        
 
-    <label for="category">
-        Problem Category
-    </label>
+        <input type="hidden"
+               id="latitude"
+               name="latitude">
 
-    <select id="category" name="category">
+        <input type="hidden"
+               id="longitude"
+               name="longitude">
 
-        <option value="">
-            Select Problem Type
-        </option>
-
-        <option value="Road Damage">
-            Road Damage
-        </option>
-
-        <option value="Street Light">
-            Street Light
-        </option>
-
-        <option value="Water Problem">
-            Water Problem
-        </option>
-
-        <option value="Garbage">
-            Garbage
-        </option>
-
-        <option value="Drainage">
-            Drainage
-        </option>
-
-        <option value="Electricity">
-            Electricity
-        </option>
-
-        <option value="Public Toilet">
-            Public Toilet
-        </option>
-
-        <option value="Other">
-            Other
-        </option>
-
-    </select>
+        <input type="hidden"
+               id="manualLocationValue"
+               name="manual_location">
 
 
-    <!-- OPTIONAL DESCRIPTION -->
+        <!-- OPTIONAL DESCRIPTION -->
+        <div class="optional-description">
 
-    <label for="description">
-        Description
-        <span style="font-weight: normal;">
-            (Optional)
-        </span>
-    </label>
+            <label for="description">
 
-    <textarea
-        id="description"
-        name="description"
-        rows="4"
-        placeholder="Tell us more about the problem (optional)">
-    </textarea>
+                Add anything else
 
-</div>
+                <span>(Optional)</span>
 
-    <!-- SUBMIT -->
+            </label>
 
-    <div class="raise-submit">
+            <textarea id="description"
+                      name="description"
+                      rows="3"
+                      placeholder="Add additional information if needed..."></textarea>
 
+        </div>
+
+
+        <!-- SUBMIT -->
         <button type="button"
+                id="submitComplaintBtn"
+                class="submit-button"
                 onclick="submitComplaint()">
 
             <i class="fa-solid fa-paper-plane"></i>
@@ -397,14 +380,9 @@
 
         </button>
 
-        <p>
-            Your complaint will be sent to the concerned authority.
-        </p>
-
     </div>
 
-</div>
-
+</main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="app-footer">

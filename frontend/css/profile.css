@@ -145,3 +145,110 @@
   .modal__actions { flex-direction: column-reverse; }
   .modal__actions .btn { width: 100%; }
 }
+
+.profile-card__avatar-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+}
+
+.profile-card__avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Camera button */
+.profile-photo-edit {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+
+    width: 38px;
+    height: 38px;
+
+    border: 3px solid #fff;
+    border-radius: 50%;
+
+    background: var(--color-primary);
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: 0.2s ease;
+    z-index: 5;
+}
+
+.profile-photo-edit:hover {
+    transform: scale(1.08);
+}
+.camera-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+}
+
+.camera-modal[hidden] {
+    display: none;
+}
+
+.camera-box {
+    width: min(500px, 92vw);
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    position: relative;
+    text-align: center;
+}
+
+.camera-box h3 {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+#cameraVideo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #111;
+}
+
+.camera-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #eee;
+    cursor: pointer;
+
+    font-size: 18px;
+}
+
+.camera-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+}

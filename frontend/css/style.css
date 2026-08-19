@@ -549,3 +549,281 @@ body[data-font-size="large"] { font-size: 18px; }
   .main-content { padding: 0.85rem; }
   .page-header h1 { font-size: 1.15rem; }
 }
+/* ================= RAISE COMPLAINT NEW UI ================= */
+
+.raise-content {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+.raise-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.raise-header-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #228b22;
+    color: white;
+    font-size: 23px;
+}
+
+.raise-header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.raise-header p {
+    margin: 5px 0 0;
+    color: #777;
+}
+
+.complaint-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+.photo-card h2 {
+    margin: 0;
+}
+
+.card-help {
+    color: #777;
+    margin-top: 7px;
+}
+
+.photo-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.photo-action {
+    border: 2px dashed #228b22;
+    background: #f7fff7;
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+}
+
+.photo-action i {
+    font-size: 30px;
+    color: #228b22;
+}
+
+.photo-action strong,
+.photo-action small {
+    display: block;
+}
+
+.photo-action small {
+    color: #777;
+    margin-top: 4px;
+}
+
+.photo-preview {
+    position: relative;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.photo-preview img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.remove-photo {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #222;
+    color: white;
+    cursor: pointer;
+}
+
+.complaint-details {
+    animation: detailsAppear 0.35s ease;
+}
+
+@keyframes detailsAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.detail-icon {
+    min-width: 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.ai-icon {
+    background: #eee8ff;
+    color: #7048d8;
+}
+
+.location-icon {
+    background: #e8f7ec;
+    color: #228b22;
+}
+
+.description-icon {
+    background: #fff2df;
+    color: #d47b00;
+}
+
+.detail-content {
+    flex: 1;
+}
+
+.detail-label {
+    display: block;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.detail-content strong {
+    display: block;
+    font-size: 17px;
+}
+
+.detail-content small {
+    display: block;
+    margin-top: 5px;
+    color: #888;
+}
+
+.detail-content p {
+    margin: 4px 0 0;
+    line-height: 1.6;
+}
+
+.enter-location-btn {
+    margin-top: 12px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 9px;
+    background: #228b22;
+    color: white;
+    cursor: pointer;
+}
+
+.manual-location {
+    background: #f7f7f7;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.manual-location input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.manual-location button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #228b22;
+    color: white;
+    cursor: pointer;
+}
+
+.description-edit label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.description-edit label span {
+    color: #888;
+    font-weight: normal;
+}
+
+.description-edit textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: inherit;
+}
+
+.submit-complaint-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #228b22;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-complaint-btn:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 650px) {
+
+    .raise-content {
+        padding: 15px;
+    }
+
+    .raise-header h1 {
+        font-size: 22px;
+    }
+
+    .photo-buttons {
+        grid-template-columns: 1fr;
+    }
+
+}

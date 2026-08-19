@@ -12,6 +12,10 @@ const complaintRoutes =
 
 const citizenRoutes =
     require("./routes/citizenRoutes");
+const locationRoutes =
+    require("./routes/locationRoutes");
+const officialRoutes =
+    require("./routes/officialRoutes");
 
 app.use(
     "/api/complaints",
@@ -22,7 +26,16 @@ app.use(
     "/api/citizens",
     citizenRoutes
 );
+app.use(
+    "/api/location",
+    locationRoutes
+);
 
+
+app.use(
+    "/api/officials",
+    officialRoutes
+);
 app.get("/", (req, res) => {
     res.json({
         message: "RaiseIt Backend is running"

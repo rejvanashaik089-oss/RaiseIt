@@ -1,98 +1,756 @@
-/* ==========================================================================
-   RAISE IT — profile.js
-   Handles the Edit Profile and Change Password dialogs.
-   ========================================================================== */
+document.addEventListener("DOMContentLoaded", function () {
 
-(function () {
-  "use strict";
+    console.log("RaiseIt profile page loaded");
 
-  function openModal(modal) {
-    modal.hidden = false;
-    const firstField = modal.querySelector("input, textarea, button");
-    firstField && firstField.focus();
-    document.body.style.overflow = "hidden";
-  }
 
-  function closeModal(modal) {
-    modal.hidden = true;
-    document.body.style.overflow = "";
-  }
+    // =====================================================
+    // GET REGISTERED OFFICIAL
+    // =====================================================
 
-  document.addEventListener("DOMContentLoaded", function () {
-    const editBtn = document.getElementById("editProfileBtn");
-    const editModal = document.getElementById("editProfileModal");
-    const editForm = document.getElementById("editProfileForm");
+    const savedProfile =
+        localStorage.getItem("official_profile");
 
-    const pwBtn = document.getElementById("changePasswordBtn");
-    const pwModal = document.getElementById("changePasswordModal");
-    const pwForm = document.getElementById("changePasswordForm");
 
-    editBtn && editBtn.addEventListener("click", function () { openModal(editModal); });
-    pwBtn && pwBtn.addEventListener("click", function () { openModal(pwModal); });
+    if (!savedProfile) {
 
-    // Close buttons + overlay click
-    document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        closeModal(btn.closest(".modal-overlay"));
-      });
-    });
+        console.warn(
+            "No official profile found in localStorage"
+        );
 
-    [editModal, pwModal].forEach(function (modal) {
-      if (!modal) return;
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal) closeModal(modal);
-      });
-    });
+        alert(
+            "Official profile not found. Please register or login."
+        );
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
-      [editModal, pwModal].forEach(function (modal) {
-        if (modal && !modal.hidden) closeModal(modal);
-      });
-    });
+        window.location.href =
+            "official-login.html";
 
-    // Edit profile submit — updates the visible detail values (front-end only)
-    editForm && editForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const name = document.getElementById("fullName").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const address = document.getElementById("address").value.trim();
-
-      const nameEl = document.getElementById("profile-name");
-      if (nameEl) nameEl.textContent = name;
-
-      const values = document.querySelectorAll(".detail-item__value");
-      values.forEach(function (el) {
-        const label = el.closest(".detail-item").querySelector(".detail-item__label").textContent;
-        if (label === "Email") el.textContent = email;
-        if (label === "Phone Number") el.textContent = phone;
-        if (label === "Office Address") el.textContent = address;
-      });
-
-      closeModal(editModal);
-      window.RaiseIt && window.RaiseIt.showToast("Profile updated", "Your profile details were saved successfully.");
-    });
-
-    // Change password submit — front-end validation only, ready to wire to Django
-    pwForm && pwForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const current = document.getElementById("currentPassword").value;
-      const next = document.getElementById("newPassword").value;
-      const confirm = document.getElementById("confirmPassword").value;
-
-      if (next !== confirm) {
-        window.RaiseIt && window.RaiseIt.showToast("Passwords do not match", "Re-enter the new password and confirmation.", "error");
         return;
-      }
-      if (next.length < 6) {
-        window.RaiseIt && window.RaiseIt.showToast("Password too short", "Use at least 6 characters.", "error");
-        return;
-      }
 
-      pwForm.reset();
-      closeModal(pwModal);
-      window.RaiseIt && window.RaiseIt.showToast("Password changed", "Your account password was updated.");
+    }
+
+
+    let official;
+
+    try {
+
+        official =
+            JSON.parse(savedProfile);
+
+    } catch (error) {
+
+        console.error(
+            "Invalid profile data:",
+            error
+        );
+
+        localStorage.removeItem(
+            "official_profile"
+        );
+
+        window.location.href =
+            "official-login.html";
+
+        return;
+
+    }
+
+
+    console.log(
+        "Loaded official:",
+        official
+    );
+
+
+    // =====================================================
+    // HELPER
+    // =====================================================
+
+    function setText(id, value) {
+
+        const element =
+            document.getElementById(id);
+
+        if (element) {
+
+            element.textContent =
+                value || "-";
+
+        }
+
+    }
+
+
+    // =====================================================
+    // FORMAT OFFICIAL ID
+    // =====================================================
+
+    const officialId =
+        official.id
+            ? "OFF-" + official.id
+            : "-";
+
+
+    // =====================================================
+    // JOINED DATE
+    // =====================================================
+
+    let joinedDate = "-";
+
+
+    if (official.created_at) {
+
+        const date =
+            new Date(
+                official.created_at
+            );
+
+        if (!isNaN(date.getTime())) {
+
+            joinedDate =
+                date.toLocaleDateString(
+                    "en-IN",
+                    {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric"
+                    }
+                );
+
+        }
+
+    }
+
+
+    // =====================================================
+    // PROFILE SUMMARY
+    // =====================================================
+
+    setText(
+        "profile-name",
+        official.fullname
+    );
+
+
+    setText(
+        "profile-role",
+        official.designation
+    );
+
+
+    setText(
+        "profile-official-id",
+        officialId
+    );
+
+
+    setText(
+        "profile-department",
+        official.department
+    );
+
+
+    setText(
+        "profile-joined",
+        joinedDate
+    );
+
+
+    // =====================================================
+    // ACCOUNT DETAILS
+    // =====================================================
+
+    setText(
+        "detail-official-id",
+        officialId
+    );
+
+
+    setText(
+        "detail-department",
+        official.department
+    );
+
+
+    setText(
+        "detail-designation",
+        official.designation
+    );
+
+
+    setText(
+        "detail-email",
+        official.email
+    );
+
+
+    setText(
+        "detail-mobile",
+        official.mobile
+    );
+
+
+    setText(
+        "detail-district",
+        official.district
+    );
+
+
+    setText(
+        "detail-mandal",
+        official.mandal
+    );
+
+
+    setText(
+        "detail-village",
+        official.village
+    );
+
+
+    setText(
+        "detail-joined",
+        joinedDate
+    );
+
+
+    // =====================================================
+    // EDIT PROFILE FORM
+    // =====================================================
+
+    const fullNameInput =
+        document.getElementById("fullName");
+
+    const emailInput =
+        document.getElementById("email");
+
+    const phoneInput =
+        document.getElementById("phone");
+
+    const departmentInput =
+        document.getElementById("department");
+
+    const designationInput =
+        document.getElementById("designation");
+
+    const districtInput =
+        document.getElementById("district");
+
+    const mandalInput =
+        document.getElementById("mandal");
+
+    const villageInput =
+        document.getElementById("village");
+
+
+    if (fullNameInput) {
+
+        fullNameInput.value =
+            official.fullname || "";
+
+    }
+
+
+    if (emailInput) {
+
+        emailInput.value =
+            official.email || "";
+
+    }
+
+
+    if (phoneInput) {
+
+        phoneInput.value =
+            official.mobile || "";
+
+    }
+
+
+    if (departmentInput) {
+
+        departmentInput.value =
+            official.department || "";
+
+    }
+
+
+    if (designationInput) {
+
+        designationInput.value =
+            official.designation || "";
+
+    }
+
+
+    if (districtInput) {
+
+        districtInput.value =
+            official.district || "";
+
+    }
+
+
+    if (mandalInput) {
+
+        mandalInput.value =
+            official.mandal || "";
+
+    }
+
+
+    if (villageInput) {
+
+        villageInput.value =
+            official.village || "";
+
+    }
+
+
+    // =====================================================
+    // EDIT PROFILE MODAL
+    // =====================================================
+
+    const editProfileBtn =
+        document.getElementById(
+            "editProfileBtn"
+        );
+
+    const editProfileModal =
+        document.getElementById(
+            "editProfileModal"
+        );
+
+
+    if (
+        editProfileBtn &&
+        editProfileModal
+    ) {
+
+        editProfileBtn.addEventListener(
+            "click",
+            function () {
+
+                editProfileModal.hidden =
+                    false;
+
+            }
+        );
+
+    }
+
+
+    // =====================================================
+    // CHANGE PASSWORD MODAL
+    // =====================================================
+
+    const changePasswordBtn =
+        document.getElementById(
+            "changePasswordBtn"
+        );
+
+    const changePasswordModal =
+        document.getElementById(
+            "changePasswordModal"
+        );
+
+
+    if (
+        changePasswordBtn &&
+        changePasswordModal
+    ) {
+
+        changePasswordBtn.addEventListener(
+            "click",
+            function () {
+
+                changePasswordModal.hidden =
+                    false;
+
+            }
+        );
+
+    }
+
+
+    // =====================================================
+    // CLOSE MODALS
+    // =====================================================
+
+    const closeButtons =
+        document.querySelectorAll(
+            "[data-close-modal]"
+        );
+
+
+    closeButtons.forEach(
+        function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    const modal =
+                        this.closest(
+                            ".modal-overlay"
+                        );
+
+                    if (modal) {
+
+                        modal.hidden =
+                            true;
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+    // =====================================================
+    // EDIT PROFILE
+    // =====================================================
+
+    const editProfileForm =
+        document.getElementById(
+            "editProfileForm"
+        );
+
+
+    if (editProfileForm) {
+
+        editProfileForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                // Update local profile
+
+                official.fullname =
+                    fullNameInput.value.trim();
+
+
+                official.mobile =
+                    phoneInput.value.trim();
+
+
+                official.department =
+                    departmentInput.value.trim();
+
+
+                official.designation =
+                    designationInput.value.trim();
+
+
+                official.district =
+                    districtInput.value.trim();
+
+
+                official.mandal =
+                    mandalInput.value.trim();
+
+
+                official.village =
+                    villageInput.value.trim();
+
+
+                // Save updated profile
+
+                localStorage.setItem(
+                    "official_profile",
+                    JSON.stringify(official)
+                );
+
+
+                // Update page immediately
+
+                setText(
+                    "profile-name",
+                    official.fullname
+                );
+
+
+                setText(
+                    "profile-role",
+                    official.designation
+                );
+
+
+                setText(
+                    "profile-department",
+                    official.department
+                );
+
+
+                setText(
+                    "detail-department",
+                    official.department
+                );
+
+
+                setText(
+                    "detail-designation",
+                    official.designation
+                );
+
+
+                setText(
+                    "detail-mobile",
+                    official.mobile
+                );
+
+
+                setText(
+                    "detail-district",
+                    official.district
+                );
+
+
+                setText(
+                    "detail-mandal",
+                    official.mandal
+                );
+
+
+                setText(
+                    "detail-village",
+                    official.village
+                );
+
+
+                editProfileModal.hidden =
+                    true;
+
+
+                alert(
+                    "Profile updated successfully."
+                );
+
+            }
+        );
+
+    }
+
+
+    // =====================================================
+    // CHANGE PASSWORD
+    // =====================================================
+
+    const changePasswordForm =
+        document.getElementById(
+            "changePasswordForm"
+        );
+
+
+    if (changePasswordForm) {
+
+        changePasswordForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const currentPassword =
+                    document.getElementById(
+                        "currentPassword"
+                    ).value;
+
+
+                const newPassword =
+                    document.getElementById(
+                        "newPassword"
+                    ).value;
+
+
+                const confirmPassword =
+                    document.getElementById(
+                        "confirmPassword"
+                    ).value;
+
+
+                if (
+                    newPassword.length < 8
+                ) {
+
+                    alert(
+                        "New password must contain at least 8 characters."
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    newPassword !==
+                    confirmPassword
+                ) {
+
+                    alert(
+                        "New passwords do not match."
+                    );
+
+                    return;
+
+                }
+
+
+                /*
+                 * IMPORTANT:
+                 * Actual password change will later
+                 * be connected to the backend.
+                 */
+
+                console.log(
+                    "Password change requested"
+                );
+
+
+                changePasswordModal.hidden =
+                    true;
+
+
+                changePasswordForm.reset();
+
+
+                alert(
+                    "Password change will be connected to the secure backend."
+                );
+
+            }
+        );
+
+    }
+
+
+});
+/* =====================================================
+   PROFILE PHOTO CHANGE
+===================================================== */
+
+const changeProfilePhotoBtn = document.getElementById(
+    "changeProfilePhotoBtn"
+);
+
+const profilePhotoInput = document.getElementById(
+    "profilePhotoInput"
+);
+
+const profileImage = document.getElementById(
+    "profileImage"
+);
+
+const topbarAvatar = document.querySelector(
+    ".topbar__avatar"
+);
+
+
+/* Open camera / file picker */
+
+if (changeProfilePhotoBtn && profilePhotoInput) {
+
+    changeProfilePhotoBtn.addEventListener("click", () => {
+
+        profilePhotoInput.click();
+
     });
-  });
-})();
+
+}
+
+
+/* When user selects or captures photo */
+
+if (profilePhotoInput) {
+
+    profilePhotoInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+
+        /* Check if selected file is an image */
+
+        if (!file.type.startsWith("image/")) {
+
+            alert("Please select a valid image.");
+
+            return;
+
+        }
+
+
+        const reader = new FileReader();
+
+
+        reader.onload = function (event) {
+
+            const imageData = event.target.result;
+
+
+            /* Change profile image */
+
+            if (profileImage) {
+
+                profileImage.src = imageData;
+
+            }
+
+
+            /* Change topbar image also */
+
+            if (topbarAvatar) {
+
+                topbarAvatar.src = imageData;
+
+            }
+
+
+            /* Save temporarily in browser */
+
+            localStorage.setItem(
+                "raiseitProfilePhoto",
+                imageData
+            );
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+/* Load saved profile photo when page opens */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const savedProfilePhoto = localStorage.getItem(
+        "raiseitProfilePhoto"
+    );
+
+
+    if (savedProfilePhoto) {
+
+        if (profileImage) {
+
+            profileImage.src = savedProfilePhoto;
+
+        }
+
+
+        if (topbarAvatar) {
+
+            topbarAvatar.src = savedProfilePhoto;
+
+        }
+
+    }
+
+});
