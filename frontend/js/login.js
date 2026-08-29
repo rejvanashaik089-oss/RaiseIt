@@ -1,63 +1,86 @@
-document.addEventListener("DOMContentLoaded", function () {
+const API_URL = "http://localhost:5000/api";
 
-    const loginForm = document.getElementById("loginForm");
-    const password = document.getElementById("password");
-    const togglePassword = document.querySelector(".toggle-password");
+const loginForm = document.getElementById("loginForm");
 
-    // Show / Hide Password
+loginForm.addEventListener("submit", async (event) => {
 
-    togglePassword.addEventListener("click", function () {
+    event.preventDefault();
 
-        if (password.type === "password") {
-            password.type = "text";
-            this.classList.remove("fa-eye");
-            this.classList.add("fa-eye-slash");
-        } else {
-            password.type = "password";
-            this.classList.remove("fa-eye-slash");
-            this.classList.add("fa-eye");
-        }
+    const email =
+        document.getElementById("email").value.trim();
 
-    });
+    const password =
+        document.getElementById("password").value;
 
-    // Login Validation
 
-    loginForm.addEventListener("submit", function (e) {
+    if (!email || !password) {
 
-        e.preventDefault();
+        alert("Please enter email and password");
 
-        const email = document.getElementById("email").value.trim();
-        const passwordValue = password.value.trim();
+        return;
+    }
 
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (email === "") {
-            alert("Please enter your official email.");
+    try {
+
+        const response = await fetch(
+            `${API_URL}/officials/login`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email,
+                    password
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            alert(data.message || "Login failed");
+
             return;
         }
 
-        if (!emailPattern.test(email)) {
-            alert("Please enter a valid official email.");
-            return;
-        }
 
-        if (passwordValue === "") {
-            alert("Please enter your password.");
-            return;
-        }
+        // =========================================
+        // SAVE OFFICIAL INFORMATION
+        // =========================================
 
-        if (passwordValue.length < 8) {
-            alert("Password must contain at least 8 characters.");
-            return;
-        }
-          window.location.href = "dashboard.html";
-      
-        
- 
+        localStorage.setItem(
+            "official",
+            JSON.stringify(data.official)
+        );
 
-        // Future Django Redirect
-        // window.location.href = "dashboard.html";
 
-    });
+        // =========================================
+        // GO TO DASHBOARD
+        // =========================================
+
+        window.location.href =
+            "dashboard.html";
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Login error:",
+            error
+        );
+
+        alert(
+            "Unable to connect to server"
+        );
+
+    }
 
 });
