@@ -4,7 +4,9 @@ const multer = require("multer");
 const router = express.Router();
 
 const {
-    submitComplaint
+    submitComplaint,
+    getMyComplaints,
+    updateComplaintStatus
 } = require("../controllers/complaintController");
 
 // Store uploaded photos in uploads/
@@ -25,7 +27,13 @@ const upload = multer({
     storage: storage
 });
 
+router.get("/my",getMyComplaints);
 // Photo + complaint data
+router.put(
+    "/status",
+    updateComplaintStatus
+);
+
 router.post(
     "/submit",
     upload.single("photo"),

@@ -249,6 +249,175 @@ const submitComplaint = (req, res) => {
 // EXPORT
 // ==================================================
 
+//module.exports = {
+  //  submitComplaint
+//};
+// ==================================================
+// GET MY COMPLAINTS
+// ==================================================
+
+const getMyComplaints = (req, res) => {
+
+    const { citizen_token } = req.query;
+
+    if (!citizen_token) {
+        return res.status(400).json({
+            success: false,
+            message: "Citizen token is required"
+        });
+    }
+
+    const findCitizenSQL = `
+        SELECT id
+        FROM citizens
+        WHERE citizen_token = ?
+    `;
+
+    db.query(
+        findCitizenSQL,
+        [citizen_token],
+        (citizenError, citizenRows) => {
+
+            if (citizenError) {
+                console.error(citizenError);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Failed to find citizen"
+                });
+            }
+
+            if (citizenRows.length === 0) {
+                return res.json({
+                    success: true,
+                    complaints: []
+                });
+            }
+
+            const citizenId = citizenRows[0].id;
+
+            const complaintsSQL = `
+                SELECT
+                    complaint_id,
+                    photo,
+                    category,
+                    description,
+                    latitude,
+                    longitude,
+                    manual_location,
+                    status,
+                    created_at
+                FROM complaints
+                WHERE citizen_id = ?
+                ORDER BY created_at DESC
+            `;
+
+            db.query(
+                complaintsSQL,
+                [citizenId],
+                (complaintError, complaintRows) => {
+
+                    if (complaintError) {
+                        console.error(complaintError);
+
+                        return res.status(500).json({
+                            success: false,
+                            message: "Failed to fetch complaints"
+                        });
+                    }
+
+                    return res.json({
+                        success: true,
+                        complaints: complaintRows
+                    });
+                }
+            );
+        }
+    );
+};
+
+// ==================================================
+// UPDATE COMPLAINT STATUS
+// ==================================================
+
+const updateComplaintStatus = (req, res) => {
+
+    const {
+        complaint_id,
+        status
+    } = req.body;
+
+    // Validate input
+    if (!complaint_id || !status) {
+
+        return res.status(400).json({
+            success: false,
+            message: "Complaint ID and status are required"
+        });
+    }
+
+    // Allow only valid statuses
+    const allowedStatuses = [
+        "Pending",
+        "In Progress",
+        "Resolved"
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+
+        return res.status(400).json({
+            success: false,
+            message: "Invalid complaint status"
+        });
+    }
+
+    const sql = `
+        UPDATE complaints
+        SET status = ?
+        WHERE complaint_id = ?
+    `;
+
+    db.query(
+        sql,
+        [status, complaint_id],
+        (err, result) => {
+
+            if (err) {
+
+                console.error(
+                    "Status update error:",
+                    err
+                );
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Failed to update complaint status"
+                });
+            }
+
+            if (result.affectedRows === 0) {
+
+                return res.status(404).json({
+                    success: false,
+                    message: "Complaint not found"
+                });
+            }
+
+            return res.json({
+                success: true,
+                message: "Complaint status updated successfully",
+                complaint_id: complaint_id,
+                status: status
+            });
+        }
+    );
+};
+// ==================================================
+// EXPORT
+// ==================================================
+
 module.exports = {
-    submitComplaint
+    submitComplaint,
+    getMyComplaints,
+    updateComplaintStatus
 };

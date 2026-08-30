@@ -988,22 +988,28 @@ async function submitComplaint() {
     --------------------------------------------- */
 
     if (
-        selectedLocation.type === "live"
-    ) {
+    selectedLocation.type === "live"
+) {
+
+    formData.append(
+        "latitude",
+        selectedLocation.latitude
+    );
+
+    formData.append(
+        "longitude",
+        selectedLocation.longitude
+    );
+
+    if (selectedLocation.address) {
 
         formData.append(
-            "latitude",
-            selectedLocation.latitude
-        );
-
-
-        formData.append(
-            "longitude",
-            selectedLocation.longitude
+            "manual_location",
+            selectedLocation.address
         );
 
     }
-
+}
 
     else if (
         selectedLocation.type === "manual"
@@ -1099,7 +1105,7 @@ async function submitComplaint() {
             */
 
             window.location.href =
-                "mycitcomplaint.html";
+                "citcomplaint.html";
 
 
             return;
