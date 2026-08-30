@@ -1,3 +1,7 @@
+/* =========================================
+   MY COMPLAINTS PAGE
+   ========================================= */
+
 .my-complaint-page {
     width: 100%;
     max-width: 1050px;
@@ -7,97 +11,159 @@
 }
 
 
-/* HEADER */
+/* =========================================
+   PAGE HEADER
+   ========================================= */
 
 .my-complaint-header {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .header-icon {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
 
     background: #228b22;
     color: white;
 
-    border-radius: 10px;
+    border-radius: 11px;
 
     display: flex;
     align-items: center;
     justify-content: center;
+
+    flex-shrink: 0;
 }
 
 .my-complaint-header h1 {
     margin: 0;
+
     color: #176317;
-    font-size: 23px;
+
+    font-size: 24px;
+    font-weight: 700;
 }
 
 .my-complaint-header p {
-    margin: 3px 0;
+    margin: 4px 0 0;
+
     color: #777;
+
     font-size: 11px;
 }
 
 
-/* COMPLAINT CARD */
+/* =========================================
+   COMPLAINT CARD
+   ========================================= */
 
 .complaint-card {
-    background: white;
+    background: #ffffff;
 
-    border: 1px solid #dfe7df;
-    border-radius: 14px;
+    border: 1px solid #e1e8e1;
+
+    border-radius: 15px;
+
+    display: flex;
+    align-items: stretch;
+
+    gap: 20px;
+
+    padding: 14px;
+
+    margin-bottom: 16px;
 
     overflow: hidden;
 
-    display: flex;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.045);
 
-    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.complaint-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
 
-/* PHOTO */
+/* =========================================
+   COMPLAINT PHOTO
+   ========================================= */
 
 .complaint-photo {
     width: 42%;
     min-height: 250px;
+   
+
+    overflow: hidden;
+
+    border-radius: 11px;
+
+    background: #f1f4f1;
+
 }
 
 .complaint-photo img {
     width: 100%;
     height: 100%;
 
+
     min-height: 250px;
 
+
     object-fit: cover;
+
     display: block;
+
+    transition: transform 0.3s ease;
+}
+
+.complaint-card:hover .complaint-photo img {
+    transform: scale(1.02);
 }
 
 
-/* DETAILS */
+/* =========================================
+   DETAILS
+   ========================================= */
 
 .complaint-details {
     flex: 1;
-    padding: 20px;
+
+    min-width: 0;
+
+    padding: 5px 6px 4px 0;
 }
+
+
+/* =========================================
+   STATUS
+   ========================================= */
 
 .complaint-status {
     display: inline-flex;
+
     align-items: center;
+
     gap: 6px;
 
     background: #eef8ee;
+
     color: #228b22;
 
-    padding: 6px 9px;
+    padding: 6px 10px;
 
     border-radius: 20px;
 
     font-size: 10px;
-    font-weight: bold;
+
+    font-weight: 700;
 }
 
 .status-dot {
@@ -109,45 +175,67 @@
     background: #228b22;
 }
 
-.complaint-details h2 {
-    margin: 15px 0 7px;
 
-    font-size: 20px;
+/* =========================================
+   CATEGORY
+   ========================================= */
+
+.complaint-details h2 {
+    margin: 10px 0 5px;
+
+    font-size: 21px;
+
+    line-height: 1.25;
+
     color: #222;
 }
 
+
+/* =========================================
+   DESCRIPTION
+   ========================================= */
+
 .complaint-description {
     color: #666;
-    font-size: 11px;
-    line-height: 1.6;
 
-    margin-bottom: 18px;
+    font-size: 11px;
+
+    line-height: 1.45;
+
+    margin: 0 0 10px;
 }
 
 
-/* DETAIL ROW */
+/* =========================================
+   DETAIL ROW
+   ========================================= */
 
 .detail-row {
     display: flex;
+
     align-items: center;
 
     gap: 10px;
 
-    padding: 9px 0;
+    padding: 7px 0;
 
-    border-top: 1px solid #eee;
+    border-top: 1px solid #eeeeee;
 }
 
 .detail-row i {
     width: 30px;
     height: 30px;
 
+    min-width: 30px;
+
     border-radius: 50%;
 
     background: #eef8ee;
+
     color: #228b22;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -156,33 +244,49 @@
 
 .detail-row div {
     display: flex;
+
     flex-direction: column;
-    gap: 3px;
+
+    gap: 2px;
+
+    min-width: 0;
 }
 
 .detail-row small {
     color: #888;
+
     font-size: 9px;
+
+    font-weight: 400;
 }
 
 .detail-row strong {
+    color: #222;
+
     font-size: 10px;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
 }
 
 
-/* STATUS CARD */
+/* =========================================
+   STATUS TIMELINE
+   ========================================= */
 
 .status-card {
     background: white;
 
     border: 1px solid #dfe7df;
+
     border-radius: 14px;
 
     margin-top: 14px;
 
     padding: 18px;
 
-    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
 }
 
 .status-card h2 {
@@ -191,11 +295,9 @@
     font-size: 15px;
 }
 
-
-/* STATUS ITEMS */
-
 .status-line {
     display: flex;
+
     justify-content: space-between;
 
     position: relative;
@@ -207,6 +309,7 @@
     position: absolute;
 
     top: 15px;
+
     left: 7%;
     right: 7%;
 
@@ -221,10 +324,13 @@
     width: 24%;
 
     position: relative;
+
     z-index: 1;
 
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
 
     text-align: center;
@@ -237,9 +343,11 @@
     border-radius: 50%;
 
     background: #eee;
+
     color: #888;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -250,6 +358,7 @@
 
 .status-item.active .status-circle {
     background: #228b22;
+
     color: white;
 }
 
@@ -261,13 +370,32 @@
     margin-top: 3px;
 
     font-size: 8px;
+
     color: #888;
 }
 
 
-/* MOBILE */
+/* =========================================
+   TABLET
+   ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
+
+    .complaint-photo {
+        width: 250px;
+        height: 175px;
+
+        min-width: 250px;
+        min-height: 175px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
 
     .my-complaint-page {
         padding: 12px 10px;
@@ -275,30 +403,63 @@
 
     .complaint-card {
         display: block;
+
+        padding: 12px;
+
+        margin-bottom: 14px;
     }
 
     .complaint-photo {
         width: 100%;
         height: 190px;
+
+        min-width: 0;
         min-height: 0;
+
+        margin-bottom: 13px;
     }
 
     .complaint-photo img {
+        width: 100%;
         height: 190px;
-        min-height: 0;
     }
 
     .complaint-details {
-        padding: 15px;
+        padding: 0;
     }
 
     .complaint-details h2 {
-        font-size: 17px;
+        font-size: 19px;
     }
 
-    .status-card {
-        padding: 14px 8px;
+    .detail-row {
+        padding: 8px 0;
     }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .my-complaint-header h1 {
+        font-size: 21px;
+    }
+
+    .my-complaint-header p {
+        font-size: 10px;
+    }
+
+    .complaint-photo {
+        height: 170px;
+    }
+
+    .complaint-photo img {
+        height: 170px;
+    }
+
 
     .status-item strong {
         font-size: 8px;
@@ -308,4 +469,6 @@
         font-size: 7px;
     }
 
+ }
 }
+
