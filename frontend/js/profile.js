@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================================
 
     const savedProfile =
-        localStorage.getItem("official_profile");
+        localStorage.getItem("official");
 
 
     if (!savedProfile) {

@@ -99,6 +99,106 @@ body{
     color:#777;
 }
 
+
+/* ========================================
+   EMAIL VERIFY BUTTON
+======================================== */
+
+.email-input-wrapper{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.email-input-wrapper .input-box{
+    flex:1;
+}
+
+.verify-email-btn{
+    border:none;
+    background:#2E7D32;
+    color:#fff;
+    padding:12px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.verify-email-btn:hover{
+    background:#1B5E20;
+}
+
+.verify-email-btn:disabled{
+    opacity:.7;
+    cursor:not-allowed;
+}
+
+
+/* ========================================
+   OTP SECTION
+======================================== */
+
+#otpGroup{
+    margin-top:10px;
+}
+
+.otp-wrapper{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.otp-wrapper .input-box{
+    flex:1;
+}
+
+.verify-otp-btn{
+    border:none;
+    background:#2E7D32;
+    color:#fff;
+    padding:12px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.verify-otp-btn:hover{
+    background:#1B5E20;
+}
+
+.verify-otp-btn:disabled{
+    opacity:.7;
+    cursor:not-allowed;
+}
+
+
+/* ========================================
+   VERIFICATION MESSAGE
+======================================== */
+
+.verification-message{
+    margin-top:8px;
+    font-size:14px;
+    font-weight:500;
+}
+
+.success-message{
+    color:#2E7D32;
+}
+
+.error-message{
+    color:#d32f2f;
+}
+
+
+/* ========================================
+   SELECT AND NORMAL INPUTS
+======================================== */
+
 select,
 .input-group>input{
     width:100%;
@@ -117,6 +217,11 @@ select:focus,
     box-shadow:0 0 0 4px rgba(46,125,50,.12);
 }
 
+
+/* ========================================
+   CHECKBOX
+======================================== */
+
 .checkbox-group{
     display:flex;
     align-items:flex-start;
@@ -133,6 +238,11 @@ select:focus,
     color:#555;
     line-height:1.5;
 }
+
+
+/* ========================================
+   SIGNUP BUTTON
+======================================== */
 
 .signup-btn{
     width:100%;
@@ -152,9 +262,20 @@ select:focus,
     box-shadow:0 8px 18px rgba(46,125,50,.35);
 }
 
+.signup-btn:disabled{
+    opacity:.7;
+    cursor:not-allowed;
+    transform:none;
+}
+
 .signup-btn i{
     margin-right:8px;
 }
+
+
+/* ========================================
+   LOGIN TEXT
+======================================== */
 
 .login-text{
     margin-top:22px;
@@ -173,22 +294,41 @@ select:focus,
     text-decoration:underline;
 }
 
+
+/* ========================================
+   HIDDEN
+======================================== */
+
 .hidden{
-    display:none;
+    display:none !important;
 }
 
+
+/* ========================================
+   ANIMATION
+======================================== */
+
 @keyframes fadeIn{
+
     from{
         opacity:0;
         transform:translateY(20px);
     }
+
     to{
         opacity:1;
         transform:translateY(0);
     }
+
 }
 
+
+/* ========================================
+   TABLET
+======================================== */
+
 @media(max-width:768px){
+
     .signup-card{
         padding:25px;
     }
@@ -200,9 +340,16 @@ select:focus,
     .logo{
         width:100px;
     }
+
 }
 
+
+/* ========================================
+   MOBILE
+======================================== */
+
 @media(max-width:480px){
+
     .signup-card{
         padding:20px;
     }
@@ -218,4 +365,16 @@ select:focus,
     .signup-btn{
         font-size:15px;
     }
+
+    .email-input-wrapper,
+    .otp-wrapper{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .verify-email-btn,
+    .verify-otp-btn{
+        width:100%;
+    }
+
 }

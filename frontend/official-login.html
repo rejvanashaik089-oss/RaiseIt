@@ -4,16 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Government Official Login | Raise It</title>
 
     <link rel="stylesheet" href="css/login.css">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
 </head>
 
 <body>
@@ -22,13 +28,13 @@
 
         <div class="login-card">
 
-            
-
             <h2>Government Official Login</h2>
 
             <p class="subtitle">
                 Login to access the Raise It Official Portal
             </p>
+
+            <!-- LOGIN FORM -->
 
             <form id="loginForm">
 
@@ -36,7 +42,9 @@
 
                 <div class="input-group">
 
-                    <label>Official Email</label>
+                    <label for="email">
+                        Official Email
+                    </label>
 
                     <div class="input-box">
 
@@ -46,17 +54,21 @@
                             type="email"
                             id="email"
                             placeholder="Enter Official Email"
-                            required>
+                            required
+                        >
 
                     </div>
 
                 </div>
 
+
                 <!-- Password -->
 
                 <div class="input-group">
 
-                    <label>Password</label>
+                    <label for="password">
+                        Password
+                    </label>
 
                     <div class="input-box">
 
@@ -66,13 +78,17 @@
                             type="password"
                             id="password"
                             placeholder="Enter Password"
-                            required>
+                            required
+                        >
 
-                        <i class="fa-solid fa-eye toggle-password"></i>
+                        <i
+                            class="fa-solid fa-eye toggle-password"
+                        ></i>
 
                     </div>
 
                 </div>
+
 
                 <!-- Forgot Password -->
 
@@ -84,17 +100,20 @@
 
                 </div>
 
+
                 <!-- Login Button -->
 
                 <button
                     type="submit"
-                    class="login-btn">
+                    class="login-btn"
+                >
 
                     <i class="fa-solid fa-right-to-bracket"></i>
 
                     Login
 
                 </button>
+
 
                 <!-- Register -->
 
@@ -103,9 +122,7 @@
                     Don't have an account?
 
                     <a href="official-signup.html">
-
                         Register Here
-
                     </a>
 
                 </p>
@@ -115,6 +132,9 @@
         </div>
 
     </div>
+
+
+    <!-- LOGIN JAVASCRIPT -->
 
     <script src="js/login.js"></script>
 

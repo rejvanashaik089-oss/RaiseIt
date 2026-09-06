@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
@@ -14,6 +15,7 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
 </head>
 
 <body>
@@ -79,9 +81,63 @@
                         autocomplete="email"
                         required>
 
+                    <!-- EMAIL VERIFY BUTTON -->
+
+                    <button
+                        type="button"
+                        id="verifyEmailBtn"
+                        class="verify-btn">
+
+                        Verify
+
+                    </button>
+
                 </div>
 
             </div>
+
+
+            <!-- ================= OTP SECTION ================= -->
+
+            <div class="input-group hidden" id="otpGroup">
+
+                <label for="otp">
+                    Enter OTP
+                </label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-key"></i>
+
+                    <input
+                        type="text"
+                        id="otp"
+                        maxlength="6"
+                        inputmode="numeric"
+                        placeholder="Enter 6-digit OTP">
+
+                    <!-- OTP CONFIRM BUTTON -->
+
+                    <button
+                        type="button"
+                        id="verifyOtpBtn"
+                        class="verify-btn">
+
+                        Confirm
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- VERIFICATION MESSAGE -->
+
+            <p
+                id="verificationMessage"
+                class="verification-message">
+            </p>
 
 
             <!-- ================= MOBILE ================= -->
@@ -442,7 +498,6 @@
     </div>
 
 </div>
-
 
 <script src="js/signup.js"></script>
 

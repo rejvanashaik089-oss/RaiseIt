@@ -1,157 +1,360 @@
-document.addEventListener("DOMContentLoaded", function () {
+const API_URL = "http://localhost:5000/api";
 
-    console.log("Government registration page loaded");
+let emailVerified = false;
 
+// ========================================
+// EMAIL OTP ELEMENTS
+// ========================================
 
-    /* =====================================================
-       ELEMENTS
-    ===================================================== */
-
-    const form =
-        document.getElementById("signupForm");
-
-    const department =
-        document.getElementById("department");
-
-    const designation =
-        document.getElementById("designation");
-
-    const district =
-        document.getElementById("district");
-
-    const otherDesignationGroup =
-        document.getElementById("otherDesignationGroup");
-
-    const otherDistrictGroup =
-        document.getElementById("otherDistrictGroup");
-
-    const otherDesignation =
-        document.getElementById("otherDesignation");
-
-    const otherDistrict =
-        document.getElementById("otherDistrict");
-
-    const signupBtn =
-        document.getElementById("signupBtn");
+const emailInput = document.getElementById("email");
+const verifyEmailBtn = document.getElementById("verifyEmailBtn");
+const otpGroup = document.getElementById("otpGroup");
+const otpInput = document.getElementById("otp");
+const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+const verificationMessage = document.getElementById("verificationMessage");
 
 
-    /* =====================================================
-       DESIGNATION - OTHER
-    ===================================================== */
+// ========================================
+// SHOW MESSAGE
+// ========================================
 
-    if (designation) {
+function showMessage(message, type) {
 
-        designation.addEventListener(
-            "change",
-            function () {
+    verificationMessage.textContent = message;
 
-                if (this.value === "Other") {
+    verificationMessage.className =
+        "verification-message " + type;
+}
 
-                    otherDesignationGroup
-                        .classList
-                        .remove("hidden");
 
-                    otherDesignation.required = true;
+// ========================================
+// SEND OTP
+// ========================================
 
-                } else {
+verifyEmailBtn.addEventListener("click", async function () {
 
-                    otherDesignationGroup
-                        .classList
-                        .add("hidden");
+    const email = emailInput.value.trim();
 
-                    otherDesignation.required = false;
 
-                    otherDesignation.value = "";
-                }
+    if (!email || !emailInput.checkValidity()) {
 
-            }
+        showMessage(
+            "Please enter a valid email address",
+            "error-message"
         );
+
+        return;
     }
 
 
-    /* =====================================================
-       DISTRICT - OTHER
-    ===================================================== */
+    verifyEmailBtn.disabled = true;
+    verifyEmailBtn.textContent = "Sending...";
 
-    if (district) {
 
-        district.addEventListener(
-            "change",
-            function () {
+    try {
 
-                if (this.value === "Other") {
+        const response = await fetch(
+            `${API_URL}/send-otp`,
+            {
+                method: "POST",
 
-                    otherDistrictGroup
-                        .classList
-                        .remove("hidden");
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-                    otherDistrict.required = true;
-
-                } else {
-
-                    otherDistrictGroup
-                        .classList
-                        .add("hidden");
-
-                    otherDistrict.required = false;
-
-                    otherDistrict.value = "";
-                }
-
+                body: JSON.stringify({
+                    email: email
+                })
             }
         );
+
+
+        const data = await response.json();
+
+
+        if (data.success) {
+
+            otpGroup.classList.remove("hidden");
+
+            showMessage(
+                "OTP sent to your email successfully",
+                "success-message"
+            );
+
+            verifyEmailBtn.textContent = "Resend";
+
+        }
+
+        else {
+
+            showMessage(
+                data.message || "Failed to send OTP",
+                "error-message"
+            );
+
+            verifyEmailBtn.textContent = "Verify";
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("OTP Error:", error);
+
+        showMessage(
+            "Cannot connect to server",
+            "error-message"
+        );
+
+        verifyEmailBtn.textContent = "Verify";
     }
 
 
-    /* =====================================================
-       SHOW / HIDE PASSWORD
-    ===================================================== */
+    verifyEmailBtn.disabled = false;
 
-    const toggleIcons =
-        document.querySelectorAll(
-            ".toggle-password"
+});
+
+
+// ========================================
+// VERIFY OTP
+// ========================================
+
+verifyOtpBtn.addEventListener("click", async function () {
+
+    const email = emailInput.value.trim();
+
+    const otp = otpInput.value.trim();
+
+
+    if (!/^\d{6}$/.test(otp)) {
+
+        showMessage(
+            "Please enter a valid 6-digit OTP",
+            "error-message"
+        );
+
+        return;
+    }
+
+
+    verifyOtpBtn.disabled = true;
+
+    verifyOtpBtn.textContent = "Checking...";
+
+
+    try {
+
+        const response = await fetch(
+    `       ${API_URL}/verify-otp`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    otp: otp
+                })
+            }
         );
 
 
-    toggleIcons.forEach(function (icon) {
+        const data = await response.json();
+
+
+        if (data.success) {
+
+            emailVerified = true;
+
+
+            emailInput.readOnly = true;
+
+            otpInput.readOnly = true;
+
+
+            verifyEmailBtn.style.display = "none";
+
+            verifyOtpBtn.style.display = "none";
+
+
+            showMessage(
+                "✓ Email verified successfully",
+                "success-message"
+            );
+
+        }
+
+        else {
+
+            showMessage(
+                data.message || "Invalid OTP",
+                "error-message"
+            );
+
+            verifyOtpBtn.textContent = "Confirm";
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("Verification Error:", error);
+
+        showMessage(
+            "Cannot connect to server",
+            "error-message"
+        );
+
+        verifyOtpBtn.textContent = "Confirm";
+    }
+
+
+    verifyOtpBtn.disabled = false;
+
+});
+
+
+// ========================================
+// RESET OTP IF EMAIL CHANGES
+// ========================================
+
+emailInput.addEventListener("input", function () {
+
+    if (emailInput.readOnly) {
+        return;
+    }
+
+    emailVerified = false;
+
+    otpGroup.classList.add("hidden");
+
+    otpInput.value = "";
+
+    verificationMessage.textContent = "";
+
+});
+
+
+// ========================================
+// OTHER DESIGNATION
+// ========================================
+
+const designation =
+    document.getElementById("designation");
+
+const otherDesignationGroup =
+    document.getElementById("otherDesignationGroup");
+
+
+if (designation && otherDesignationGroup) {
+
+    designation.addEventListener(
+        "change",
+        function () {
+
+            if (designation.value === "Other") {
+
+                otherDesignationGroup
+                    .classList
+                    .remove("hidden");
+
+            }
+
+            else {
+
+                otherDesignationGroup
+                    .classList
+                    .add("hidden");
+
+            }
+
+        }
+    );
+
+}
+
+
+// ========================================
+// OTHER DISTRICT
+// ========================================
+
+const district =
+    document.getElementById("district");
+
+const otherDistrictGroup =
+    document.getElementById("otherDistrictGroup");
+
+
+if (district && otherDistrictGroup) {
+
+    district.addEventListener(
+        "change",
+        function () {
+
+            if (district.value === "Other") {
+
+                otherDistrictGroup
+                    .classList
+                    .remove("hidden");
+
+            }
+
+            else {
+
+                otherDistrictGroup
+                    .classList
+                    .add("hidden");
+
+            }
+
+        }
+    );
+
+}
+
+
+// ========================================
+// SHOW / HIDE PASSWORD
+// ========================================
+
+document
+    .querySelectorAll(".toggle-password")
+    .forEach(function (icon) {
 
         icon.addEventListener(
             "click",
             function () {
 
                 const input =
-                    this
-                    .parentElement
-                    .querySelector("input");
-
-                if (!input) {
-                    return;
-                }
+                    icon.previousElementSibling;
 
 
                 if (input.type === "password") {
 
                     input.type = "text";
 
-                    this.classList.remove(
-                        "fa-eye"
-                    );
+                    icon.classList.remove("fa-eye");
 
-                    this.classList.add(
+                    icon.classList.add(
                         "fa-eye-slash"
                     );
 
-                } else {
+                }
+
+                else {
 
                     input.type = "password";
 
-                    this.classList.remove(
+                    icon.classList.remove(
                         "fa-eye-slash"
                     );
 
-                    this.classList.add(
+                    icon.classList.add(
                         "fa-eye"
                     );
+
                 }
 
             }
@@ -160,425 +363,277 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =====================================================
-       REGISTRATION
-    ===================================================== */
+// ========================================
+// CREATE ACCOUNT
+// ========================================
 
-    if (!form) {
-
-        console.error(
-            "signupForm not found"
-        );
-
-        return;
-    }
+const signupForm =
+    document.getElementById("signupForm");
 
 
-    form.addEventListener(
-        "submit",
-        async function (event) {
+signupForm.addEventListener(
+    "submit",
 
-            event.preventDefault();
+    async function (event) {
 
-
-            /* =============================================
-               GET VALUES
-            ============================================= */
-
-            const fullname =
-                document
-                .getElementById("fullname")
-                .value
-                .trim();
+        event.preventDefault();
 
 
-            const email =
-                document
-                .getElementById("email")
-                .value
-                .trim();
+        // CHECK EMAIL VERIFICATION
+
+        if (!emailVerified) {
+
+            alert(
+                "Please verify your email first"
+            );
+
+            return;
+        }
 
 
-            const mobile =
-                document
-                .getElementById("mobile")
-                .value
-                .trim();
+        // CHECK PASSWORD
 
-
-            let departmentValue =
-                department.value;
-
-
-            let designationValue =
-                designation.value;
-
-
-            let districtValue =
-                district.value;
-
-
-            const mandal =
-                document
-                .getElementById("mandal")
-                .value
-                .trim();
-
-
-            const village =
-                document
-                .getElementById("village")
-                .value
-                .trim();
-
-
-            const password =
-                document
+        const password =
+            document
                 .getElementById("password")
                 .value;
 
 
-            const confirmPassword =
-                document
+        const confirmPassword =
+            document
                 .getElementById("confirmPassword")
                 .value;
 
 
-            const agree =
+        if (password !== confirmPassword) {
+
+            alert(
+                "Passwords do not match"
+            );
+
+            return;
+        }
+
+
+        // ========================================
+        // HANDLE OTHER DESIGNATION
+        // ========================================
+
+        let finalDesignation =
+            designation.value;
+
+
+        if (designation.value === "Other") {
+
+            finalDesignation =
                 document
-                .getElementById("agree")
-                .checked;
+                    .getElementById(
+                        "otherDesignation"
+                    )
+                    .value
+                    .trim();
 
 
-            /* =============================================
-               OTHER VALUES
-            ============================================= */
-
-            if (
-                designationValue === "Other"
-            ) {
-
-                designationValue =
-                    otherDesignation.value.trim();
-            }
-
-
-            if (
-                districtValue === "Other"
-            ) {
-
-                districtValue =
-                    otherDistrict.value.trim();
-            }
-
-
-            /* =============================================
-               VALIDATION
-            ============================================= */
-
-            if (!fullname) {
+            if (!finalDesignation) {
 
                 alert(
-                    "Please enter your full name."
+                    "Please enter your designation"
                 );
 
                 return;
             }
 
-
-            const emailPattern =
-                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        }
 
 
-            if (
-                !emailPattern.test(email)
-            ) {
+        // ========================================
+        // HANDLE OTHER DISTRICT
+        // ========================================
+
+        let finalDistrict =
+            district.value;
+
+
+        if (district.value === "Other") {
+
+            finalDistrict =
+                document
+                    .getElementById(
+                        "otherDistrict"
+                    )
+                    .value
+                    .trim();
+
+
+            if (!finalDistrict) {
 
                 alert(
-                    "Please enter a valid official email."
+                    "Please enter your district"
                 );
 
                 return;
             }
 
-
-            if (
-                !/^[6-9]\d{9}$/.test(mobile)
-            ) {
-
-                alert(
-                    "Enter a valid 10-digit mobile number."
-                );
-
-                return;
-            }
+        }
 
 
-            if (!departmentValue) {
+        // ========================================
+        // COLLECT FORM DATA
+        // ========================================
 
-                alert(
-                    "Please select your department."
-                );
+        const userData = {
 
-                return;
-            }
+            fullname:
+                document
+                    .getElementById("fullname")
+                    .value
+                    .trim(),
 
+            email:
+                emailInput.value
+                    .trim(),
 
-            if (!designationValue) {
+            mobile:
+                document
+                    .getElementById("mobile")
+                    .value
+                    .trim(),
 
-                alert(
-                    "Please select your designation."
-                );
+            department:
+                document
+                    .getElementById("department")
+                    .value,
 
-                return;
-            }
+            designation:
+                finalDesignation,
 
+            district:
+                finalDistrict,
 
-            if (!districtValue) {
+            mandal:
+                document
+                    .getElementById("mandal")
+                    .value
+                    .trim(),
 
-                alert(
-                    "Please select your district."
-                );
+            village:
+                document
+                    .getElementById("village")
+                    .value
+                    .trim(),
 
-                return;
-            }
+            password:
+                password
 
-
-            if (!mandal) {
-
-                alert(
-                    "Please enter your mandal."
-                );
-
-                return;
-            }
-
-
-            if (!village) {
-
-                alert(
-                    "Please enter your village / gram panchayat."
-                );
-
-                return;
-            }
-
-
-            if (password.length < 8) {
-
-                alert(
-                    "Password must contain at least 8 characters."
-                );
-
-                return;
-            }
+        };
 
 
-            if (
-                password !== confirmPassword
-            ) {
+        // ========================================
+        // SEND DATA TO BACKEND
+        // ========================================
 
-                alert(
-                    "Passwords do not match."
-                );
+        try {
 
-                return;
-            }
-
-
-            if (!agree) {
-
-                alert(
-                    "Please accept the declaration."
-                );
-
-                return;
-            }
+            const signupBtn =
+                document
+                    .getElementById("signupBtn");
 
 
-            /* =============================================
-               DISABLE BUTTON
-            ============================================= */
+            signupBtn.disabled = true;
 
-            if (signupBtn) {
-
-                signupBtn.disabled = true;
-
-                signupBtn.innerHTML =
-                    '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
-            }
+            signupBtn.innerHTML =
+                "Creating Account...";
 
 
-            /* =============================================
-               DATA TO BACKEND
-            ============================================= */
+            const response = await fetch(
+                `${API_URL}/register-official`, 
 
-            const officialData = {
+                {
 
-                fullname: fullname,
+                    method: "POST",
 
-                email: email,
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
 
-                mobile: mobile,
+                    body:
+                        JSON.stringify(userData)
 
-                department: departmentValue,
+                }
 
-                designation: designationValue,
-
-                district: districtValue,
-
-                mandal: mandal,
-
-                village: village,
-
-                password: password
-            };
-
-
-            console.log(
-                "Sending registration data..."
             );
 
 
-            /* =============================================
-               SEND TO BACKEND
-            ============================================= */
-
-            try {
-
-                const response =
-                    await fetch(
-                        "http://localhost:5000/api/officials/register",
-                        {
-
-                            method: "POST",
-
-                            headers: {
-
-                                "Content-Type":
-                                    "application/json"
-
-                            },
-
-                            body:
-                                JSON.stringify(
-                                    officialData
-                                )
-                        }
-                    );
+            const data =
+                await response.json();
 
 
-                const data =
-                    await response.json();
-
-
-                console.log(
-                    "Registration response:",
-                    data
-                );
-
-
-                /* =========================================
-                   SUCCESS
-                ========================================= */
-
-                if (
-                    response.ok &&
-                    data.success
-                ) {
-
-                    /*
-                       Save official information
-                       temporarily for profile page.
-                    */
-
-                    if (data.official) {
-
-                        localStorage.setItem(
-                            "official_profile",
-                            JSON.stringify(
-                                data.official
-                            )
-                        );
-
-                    }
-
-
-                    if (data.token) {
-
-                        localStorage.setItem(
-                            "official_token",
-                            data.token
-                        );
-
-                    }
-
-
-                    alert(
-                        "Registration successful!"
-                    );
-
-
-                    /*
-                       OPEN PROFILE PAGE
-                    */
-
-                    window.location.href =
-                        "profile.html";
-
-
-                    return;
-                }
-
-
-                /* =========================================
-                   BACKEND ERROR
-                ========================================= */
+            if (data.success) {
 
                 alert(
-                    data.message ||
-                    "Registration failed."
+                    "Registration successful!"
                 );
 
 
-                if (signupBtn) {
+                // SAVE OFFICIAL DATA
 
-                    signupBtn.disabled = false;
+                localStorage.setItem(
+                    "official",
+                    JSON.stringify(data.official)
+                );
 
-                    signupBtn.innerHTML =
-                        '<i class="fa-solid fa-user-plus"></i> Create Account';
 
-                }
+                // GO TO PROFILE PAGE
+
+                window.location.href =
+                    "profile.html";
 
             }
 
-
-            catch (error) {
-
-                console.error(
-                    "Registration error:",
-                    error
-                );
-
+            else {
 
                 alert(
-                    "Unable to connect to RaiseIt server. " +
-                    "Please make sure the backend is running."
+                    data.message ||
+                    "Registration failed"
                 );
 
 
-                if (signupBtn) {
+                signupBtn.disabled = false;
 
-                    signupBtn.disabled = false;
-
-                    signupBtn.innerHTML =
-                        '<i class="fa-solid fa-user-plus"></i> Create Account';
-
-                }
+                signupBtn.innerHTML =
+                    '<i class="fa-solid fa-user-plus"></i> Create Account';
 
             }
 
         }
-    );
 
-});
+        catch (error) {
+
+            console.error(
+                "Registration Error:",
+                error
+            );
+
+
+            alert(
+                "Cannot connect to server"
+            );
+
+
+            const signupBtn =
+                document
+                    .getElementById("signupBtn");
+
+
+            signupBtn.disabled = false;
+
+
+            signupBtn.innerHTML =
+                '<i class="fa-solid fa-user-plus"></i> Create Account';
+
+        }
+
+    }
+
+);
