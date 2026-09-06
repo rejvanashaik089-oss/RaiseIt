@@ -25,6 +25,8 @@ const locationRoutes =
     require("./routes/locationRoutes");
 const officialRoutes =
     require("./routes/officialRoutes");
+const officialAuthRoutes=
+    require("./routes/officialAuthRoutes");
 
 app.use(
     "/api/complaints",
@@ -44,6 +46,12 @@ app.use(
 app.use(
     "/api/officials",
     officialRoutes
+);
+
+
+app.use(
+    "/api",
+    officialAuthRoutes
 );
 app.get("/", (req, res) => {
     res.json({
