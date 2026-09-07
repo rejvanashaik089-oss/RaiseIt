@@ -4,8 +4,12 @@ const router = express.Router();
 
 const {
     registerOfficial,
-    loginOfficial
+    loginOfficial,
+    logoutOfficial,
+    checkOfficialSession
 } = require("../controllers/officialController");
+
+const requireOfficial = require("../middleware/authMiddleware");
 
 
 // =====================================================
@@ -25,6 +29,49 @@ router.post(
 router.post(
     "/login",
     loginOfficial
+);
+
+
+// =====================================================
+// CHECK OFFICIAL SESSION
+// =====================================================
+
+router.get(
+    "/session",
+    checkOfficialSession
+);
+
+
+// =====================================================
+// OFFICIAL LOGOUT
+// =====================================================
+
+router.post(
+    "/logout",
+    logoutOfficial
+);
+
+
+// =====================================================
+// EXAMPLE PROTECTED ROUTE
+// =====================================================
+
+// Any route placed after requireOfficial
+// will require a valid official session.
+
+router.get(
+    "/protected",
+    requireOfficial,
+    (req, res) => {
+
+        res.status(200).json({
+            success: true,
+            message: "You are authenticated",
+            officialId: req.session.officialId,
+            role: req.session.role
+        });
+
+    }
 );
 
 

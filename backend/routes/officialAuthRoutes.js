@@ -668,8 +668,13 @@ router.post(
 
                         });
 
-                    }
 
+                    }
+req.session.official = {
+    id: official.id,
+    email: official.email,
+    fullname: official.fullname
+};
 
                     // Remove password before sending response
 
@@ -916,5 +921,57 @@ router.post(
     }
 );
 
+// ========================================
+// CHECK OFFICIAL SESSION
+// GET: /api/officials/session
+// ========================================
+
+router.get("/officials/session", (req, res) => {
+
+    if (!req.session.official) {
+        return res.status(401).json({
+            loggedIn: false,
+            message: "Not logged in"
+        });
+    }
+
+    res.json({
+        loggedIn: true,
+        official: req.session.official
+    });
+});
+
+
+// ========================================
+// LOGOUT OFFICIAL
+// POST: /api/officials/logout
+// ========================================
+
+router.post("/officials/logout", (req, res) => {
+
+    req.session.destroy((err) => {
+
+        if (err) {
+            console.error("Logout error:", err);
+
+            return res.status(500).json({
+                success: false,
+                message: "Logout failed"
+            });
+        }
+
+        res.clearCookie("connect.sid");
+
+        res.json({
+            success: true,
+            message: "Logout successful"
+        });
+    });
+});
+
+
+// ========================================
+// EXPORT ROUTER
+// ========================================
 
 module.exports = router;

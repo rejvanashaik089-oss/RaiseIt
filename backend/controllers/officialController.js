@@ -416,6 +416,17 @@ const loginOfficial = async (req, res) => {
                 // LOGIN SUCCESS
                 // =========================================
 
+                // CREATE SESSION
+                req.session.officialId = official.id;
+
+                // STORE USER ROLE
+                req.session.role = "official";
+
+
+                // =========================================
+                // RETURN SUCCESS
+                // =========================================
+
                 return res.status(200).json({
 
                     success: true,
@@ -486,12 +497,99 @@ const loginOfficial = async (req, res) => {
 
 
 // =====================================================
+// LOGOUT OFFICIAL
+// =====================================================
+
+const logoutOfficial = (req, res) => {
+
+    req.session.destroy((error) => {
+
+        if (error) {
+
+            console.error(
+                "Logout error:",
+                error
+            );
+
+            return res.status(500).json({
+
+                success: false,
+
+                message: "Failed to logout"
+
+            });
+
+        }
+
+
+        // Clear session cookie
+        res.clearCookie("connect.sid");
+
+
+        return res.status(200).json({
+
+            success: true,
+
+            message: "Official logged out successfully"
+
+        });
+
+    });
+
+};
+
+
+// =====================================================
+// CHECK SESSION
+// =====================================================
+
+const checkOfficialSession = (req, res) => {
+
+    if (
+        req.session &&
+        req.session.officialId &&
+        req.session.role === "official"
+    ) {
+
+        return res.status(200).json({
+
+            success: true,
+
+            loggedIn: true,
+
+            officialId:
+                req.session.officialId,
+
+            role:
+                req.session.role
+
+        });
+
+    }
+
+
+    return res.status(401).json({
+
+        success: false,
+
+        loggedIn: false,
+
+        message: "Not logged in"
+
+    });
+
+};
+
+
+// =====================================================
 // EXPORT
 // =====================================================
 
 module.exports = {
 
     registerOfficial,
-    loginOfficial
+    loginOfficial,
+    logoutOfficial,
+    checkOfficialSession
 
 };
