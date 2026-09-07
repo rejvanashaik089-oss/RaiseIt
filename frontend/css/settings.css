@@ -148,3 +148,348 @@
   .settings-actions { flex-direction: column-reverse; position: static; }
   .settings-actions .btn { width: 100%; }
 }
+/* ==========================================================================
+   GLOBAL SETTINGS
+   Applies Dark Mode and Font Size across all RaiseIt pages
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   DARK MODE
+   -------------------------------------------------------------------------- */
+
+body.dark-mode {
+  --color-white: #ffffff;
+  --color-surface: #1e1e1e;
+  --color-background: #121212;
+  --color-text: #f5f5f5;
+  --color-text-muted: #bdbdbd;
+  --color-border: #3a3a3a;
+
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+
+/* Main page background */
+
+body.dark-mode,
+body.dark-mode main,
+body.dark-mode .main,
+body.dark-mode .main-content,
+body.dark-mode .page-content {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+
+/* --------------------------------------------------------------------------
+   COMMON CARDS / SECTIONS
+   -------------------------------------------------------------------------- */
+
+body.dark-mode .card,
+body.dark-mode .settings-section,
+body.dark-mode .profile-card,
+body.dark-mode .dashboard-card,
+body.dark-mode .complaint-card,
+body.dark-mode .notification-card,
+body.dark-mode .info-card {
+  background-color: #1e1e1e;
+  color: #f5f5f5;
+  border-color: #3a3a3a;
+}
+
+
+/* --------------------------------------------------------------------------
+   HEADINGS AND TEXT
+   -------------------------------------------------------------------------- */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+  color: #ffffff;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+  color: #dddddd;
+}
+
+
+/* Settings title */
+
+body.dark-mode .settings-section__title {
+  color: #7bd67b;
+  border-color: #3a3a3a;
+}
+
+
+/* Settings labels */
+
+body.dark-mode .settings-row__label {
+  color: #ffffff;
+}
+
+body.dark-mode .settings-row__desc {
+  color: #aaaaaa;
+}
+
+
+/* --------------------------------------------------------------------------
+   SIDEBAR
+   -------------------------------------------------------------------------- */
+
+body.dark-mode .sidebar {
+  background-color: #181818;
+  color: #ffffff;
+}
+
+body.dark-mode .sidebar a {
+  color: #dddddd;
+}
+
+body.dark-mode .sidebar a:hover,
+body.dark-mode .sidebar a.active {
+  background-color: #292929;
+  color: #ffffff;
+}
+
+
+/* --------------------------------------------------------------------------
+   TOPBAR / HEADER
+   -------------------------------------------------------------------------- */
+
+body.dark-mode .topbar,
+body.dark-mode header,
+body.dark-mode .header {
+  background-color: #181818;
+  color: #ffffff;
+  border-color: #333333;
+}
+
+body.dark-mode .topbar a,
+body.dark-mode header a,
+body.dark-mode .header a {
+  color: #ffffff;
+}
+
+
+/* --------------------------------------------------------------------------
+   INPUTS / SELECT
+   -------------------------------------------------------------------------- */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #252525;
+  color: #ffffff;
+  border-color: #444444;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #999999;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   BUTTONS
+   -------------------------------------------------------------------------- */
+
+body.dark-mode button {
+  color: #ffffff;
+}
+
+body.dark-mode .font-size-btn {
+  background-color: #252525;
+  color: #dddddd;
+  border-color: #444444;
+}
+
+body.dark-mode .font-size-btn:hover {
+  border-color: var(--color-primary);
+}
+
+body.dark-mode .font-size-btn.active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+
+/* --------------------------------------------------------------------------
+   SETTINGS ROWS
+   -------------------------------------------------------------------------- */
+
+body.dark-mode .settings-row {
+  border-color: #3a3a3a;
+}
+
+
+/* --------------------------------------------------------------------------
+   LEGAL LINKS
+   -------------------------------------------------------------------------- */
+
+body.dark-mode .settings-link {
+  color: #dddddd;
+  border-color: #3a3a3a;
+}
+
+body.dark-mode .settings-link:hover {
+  color: #7bd67b;
+}
+
+
+/* --------------------------------------------------------------------------
+   ACTIONS
+   -------------------------------------------------------------------------- */
+
+body.dark-mode .settings-actions {
+  background-color: #1e1e1e;
+  border-color: #3a3a3a;
+}
+
+
+/* --------------------------------------------------------------------------
+   POPUP
+   -------------------------------------------------------------------------- */
+
+body.dark-mode .popup {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+body.dark-mode .popup h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .popup p {
+  color: #bbbbbb;
+}
+
+
+/* --------------------------------------------------------------------------
+   TABLES
+   -------------------------------------------------------------------------- */
+
+body.dark-mode table {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+body.dark-mode th {
+  background-color: #252525;
+  color: #ffffff;
+}
+
+body.dark-mode td {
+  color: #dddddd;
+  border-color: #3a3a3a;
+}
+
+
+/* --------------------------------------------------------------------------
+   MODALS
+   -------------------------------------------------------------------------- */
+
+body.dark-mode .modal-overlay,
+body.dark-mode .modal {
+  color: #ffffff;
+}
+
+body.dark-mode .modal-content {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border-color: #3a3a3a;
+}
+
+
+/* --------------------------------------------------------------------------
+   LINKS
+   -------------------------------------------------------------------------- */
+
+body.dark-mode a {
+  color: #75d675;
+}
+
+body.dark-mode a:hover {
+  color: #9be89b;
+}
+
+
+/* --------------------------------------------------------------------------
+   HR
+   -------------------------------------------------------------------------- */
+
+body.dark-mode hr {
+  border-color: #3a3a3a;
+}
+
+
+/* ==========================================================================
+   FONT SIZE
+   ========================================================================== */
+
+body[data-font-size="small"] {
+  font-size: 14px;
+}
+
+body[data-font-size="medium"] {
+  font-size: 16px;
+}
+
+body[data-font-size="large"] {
+  font-size: 18px;
+}
+
+
+/* Scale common text */
+
+body[data-font-size="small"] p,
+body[data-font-size="small"] label,
+body[data-font-size="small"] span {
+  font-size: 0.9em;
+}
+
+body[data-font-size="medium"] p,
+body[data-font-size="medium"] label,
+body[data-font-size="medium"] span {
+  font-size: 1em;
+}
+
+body[data-font-size="large"] p,
+body[data-font-size="large"] label,
+body[data-font-size="large"] span {
+  font-size: 1.15em;
+}
+
+
+/* ==========================================================================
+   MOBILE
+   ========================================================================== */
+
+@media (max-width: 560px) {
+
+  body[data-font-size="small"] {
+    font-size: 13px;
+  }
+
+  body[data-font-size="medium"] {
+    font-size: 15px;
+  }
+
+  body[data-font-size="large"] {
+    font-size: 17px;
+  }
+
+}

@@ -15,11 +15,6 @@ loginForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-
-    // ========================================
-    // GET EMAIL AND PASSWORD
-    // ========================================
-
     const email = document
         .getElementById("email")
         .value
@@ -53,25 +48,25 @@ loginForm.addEventListener("submit", async function (event) {
 
     try {
 
-        // Disable button while logging in
-
         if (loginBtn) {
 
             loginBtn.disabled = true;
-
             loginBtn.textContent = "Logging in...";
 
         }
 
 
         // ========================================
-        // SEND LOGIN REQUEST TO BACKEND
+        // LOGIN REQUEST
         // ========================================
 
         const response = await fetch(
             `${API_URL}/officials/login`,
             {
                 method: "POST",
+
+                // IMPORTANT FOR SESSION
+                credentials: "include",
 
                 headers: {
                     "Content-Type": "application/json"
@@ -86,6 +81,9 @@ loginForm.addEventListener("submit", async function (event) {
 
 
         const data = await response.json();
+
+
+        console.log("Login response:", data);
 
 
         // ========================================
@@ -104,9 +102,14 @@ loginForm.addEventListener("submit", async function (event) {
 
         // ========================================
         // LOGIN SUCCESS
-        // SAVE OFFICIAL INFORMATION
+        // SESSION IS CREATED BY BACKEND
         // ========================================
 
+        console.log("Login successful");
+        console.log("Official:", data.official);
+
+
+        // Keep this if your existing dashboard uses it
         localStorage.setItem(
             "official",
             JSON.stringify(data.official)
@@ -117,7 +120,7 @@ loginForm.addEventListener("submit", async function (event) {
 
 
         // ========================================
-        // REDIRECT TO PROFILE PAGE
+        // GO TO DASHBOARD
         // ========================================
 
         window.location.href = "dashboard.html";
@@ -139,12 +142,9 @@ loginForm.addEventListener("submit", async function (event) {
 
     finally {
 
-        // Enable login button again if still on page
-
         if (loginBtn) {
 
             loginBtn.disabled = false;
-
             loginBtn.textContent = "Login";
 
         }
