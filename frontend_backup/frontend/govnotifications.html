@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications | Raise It</title>
+<meta name="description" content="View and manage complaint notifications on the Raise It officer portal.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/govnotifications.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <img src="images/gov-logo.svg" alt="Government of India emblem">
+      <div class="sidebar__brand-text">
+        <span class="sidebar__brand-name">Raise It</span>
+        <span class="sidebar__brand-tag">Village Grievance Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="sidebar__link" href="dashboard.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+        </a>
+    <a class="sidebar__link" href="profile.html">
+    <i class="fa-solid fa-id-badge"></i><span>My Profile</span>
+  </a>
+
+
+  <a class="sidebar__link" href="complaint-details.html">
+    <i class="fa fa-clipboard-list"></i><span>All Complaints</span>
+  </a>
+
+
+  <a class="sidebar__link" href="govnotifications.html">
+    <i class="fa-solid fa-bell"></i><span>Notifications</span>
+  </a>
+
+  <a class="sidebar__link" href="settings.html">
+    <i class="fa-solid fa-gear"></i><span>Settings</span>
+  </a>
+
+  <a class="sidebar__link" href="help.html">
+    <i class="fa-solid fa-circle-info"></i><span>Help / About</span>
+  </a>
+
+  <a class="sidebar__link" href="logout.html">
+    <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+  </a>
+</nav>
+
+      
+    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
+  </aside>
+  <div class="sidebar__overlay"></div>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <div class="topbar__title">Notifications</div>
+        <div class="topbar__subtitle">Stay updated on complaint activity</div>
+      </div>
+    </div>
+    <div class="topbar__right">
+      <a class="icon-btn" href="govnotifications.html" aria-label="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="icon-btn__badge" data-role="notif-count">0</span>
+      </a>
+      <img class="topbar__avatar" src="images/officer-avatar.svg" alt="Officer profile picture">
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main-content">
+
+    <div class="page-header fade-in notif-header">
+      <div>
+        <h1>Notifications <span class="notif-total-pill" id="notifTotalPill">0</span></h1>
+        <p>New complaint activity and system alerts appear here.</p>
+      </div>
+      <div class="notif-header__actions">
+        <button class="btn btn-outline btn-sm" id="markAllReadBtn"><i class="fa-solid fa-check-double"></i> Mark all read</button>
+        <button class="btn btn-danger btn-sm" id="clearAllBtn"><i class="fa-solid fa-trash"></i> Clear all</button>
+      </div>
+    </div>
+
+    <!-- Search + filters -->
+    <div class="notif-toolbar card fade-in">
+      <div class="notif-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="notifSearch" placeholder="Search notifications..." aria-label="Search notifications">
+      </div>
+      <div class="notif-filters" role="tablist" aria-label="Filter notifications">
+        <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-chip" data-filter="unread" role="tab" aria-selected="false">Unread</button>
+        <button class="filter-chip" data-filter="resolved" role="tab" aria-selected="false">Resolved</button>
+        <button class="filter-chip" data-filter="escalated" role="tab" aria-selected="false">Escalated</button>
+      </div>
+    </div>
+
+    <!-- Notification list -->
+    <section class="notif-list stagger" id="notifList" aria-live="polite"></section>
+
+    <!-- Empty state (shown/hidden via JS) -->
+    <div class="empty-state" id="notifEmptyState" hidden>
+      <i class="fa-solid fa-bell-slash"></i>
+      <h3>No notifications</h3>
+      <p>You're all caught up. New complaint activity will show up here as it happens.</p>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
+  </footer>
+</div>
+
+<!-- Notification card template -->
+<template id="notifCardTemplate">
+  <article class="notif-card" tabindex="0">
+    <span class="notif-card__icon"><i class="fa-solid"></i></span>
+    <div class="notif-card__body">
+      <div class="notif-card__top">
+        <h3 class="notif-card__title"></h3>
+        <span class="notif-card__unread-dot" title="Unread"></span>
+      </div>
+      <p class="notif-card__desc"></p>
+      <div class="notif-card__meta">
+        <span class="notif-card__date"><i class="fa-regular fa-calendar"></i> <span></span></span>
+        <span class="notif-card__time"><i class="fa-regular fa-clock"></i> <span></span></span>
+        <span class="badge notif-card__status"></span>
+      </div>
+    </div>
+    <div class="notif-card__actions">
+      <button class="btn btn-sm btn-outline notif-card__read-btn"><i class="fa-solid fa-envelope-open"></i> Mark as read</button>
+      <button class="icon-btn notif-card__delete-btn" aria-label="Delete notification"><i class="fa-solid fa-trash"></i></button>
+    </div>
+  </article>
+</template>
+
+<script src="js/main.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

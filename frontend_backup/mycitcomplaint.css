@@ -1,0 +1,554 @@
+
+/* =========================================================
+   MY COMPLAINTS
+   Complete Responsive CSS
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   PAGE
+   --------------------------------------------------------- */
+
+.my-complaint-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+
+/* ---------------------------------------------------------
+   PAGE HEADER
+   --------------------------------------------------------- */
+
+.my-complaint-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f5e9;
+    color: #228b22;
+
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.my-complaint-header h1 {
+    margin: 0;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    color: #1b5e20;
+}
+
+.my-complaint-header p {
+    margin: 4px 0 0;
+
+    font-size: 14px;
+    color: #6b756d;
+}
+
+
+/* ---------------------------------------------------------
+   COMPLAINT CARD
+   --------------------------------------------------------- */
+
+.complaint-card {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe8df;
+    border-radius: 18px;
+
+    padding: 20px;
+    margin-bottom: 22px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+
+    overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   TOP PART
+   --------------------------------------------------------- */
+
+.complaint-top {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.complaint-top > div {
+    min-width: 0;
+}
+
+.complaint-id {
+    display: inline-block;
+
+    max-width: 100%;
+
+    padding: 5px 9px;
+
+    border-radius: 7px;
+
+    background: #e8f5e9;
+    color: #228b22;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    word-break: break-all;
+}
+
+.complaint-top h2 {
+    margin: 8px 0 0;
+
+    font-size: 21px;
+    line-height: 1.35;
+
+    color: #263229;
+
+    word-break: break-word;
+}
+
+
+/* ---------------------------------------------------------
+   STATUS
+   --------------------------------------------------------- */
+
+.complaint-status {
+    flex-shrink: 0;
+
+    padding: 7px 13px;
+
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.complaint-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.complaint-status.progress {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.complaint-status.resolved {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.complaint-status.rejected {
+    background: #ffebee;
+    color: #c62828;
+}
+
+
+/* ---------------------------------------------------------
+   PHOTO + INFORMATION
+   --------------------------------------------------------- */
+
+.complaint-info {
+    width: 100%;
+
+    display: grid;
+
+    /*
+       Desktop:
+       photo = 280px
+       information = remaining space
+    */
+
+    grid-template-columns: 280px minmax(0, 1fr);
+
+    gap: 25px;
+
+    align-items: stretch;
+}
+
+
+/* ---------------------------------------------------------
+   COMPLAINT PHOTO
+   --------------------------------------------------------- */
+
+/*
+   IMPORTANT:
+   Your JS puts the <img> directly inside .complaint-info.
+*/
+
+.complaint-info > img {
+    width: 100%;
+    height: 210px;
+
+    display: block;
+
+    border-radius: 14px;
+
+    object-fit: cover;
+
+    background: #f4f7f4;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   NO PHOTO
+   --------------------------------------------------------- */
+
+.complaint-info > .no-photo {
+    width: 100%;
+    height: 210px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #f4f7f4;
+    border: 1px dashed #ccd8cd;
+
+    color: #7a857b;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+
+/* ---------------------------------------------------------
+   DETAILS
+   --------------------------------------------------------- */
+
+.complaint-details {
+    min-width: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+/* ---------------------------------------------------------
+   EACH INFORMATION BLOCK
+   --------------------------------------------------------- */
+
+.complaint-details > div {
+    min-width: 0;
+}
+
+
+/* LABEL */
+
+.complaint-details label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #718073;
+
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+
+/* TEXT */
+
+.complaint-details p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.55;
+
+    color: #263229;
+
+    /*
+       Prevent long location/description from
+       breaking the card.
+    */
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* DESCRIPTION */
+
+.complaint-details .description p {
+    color: #526057;
+}
+
+
+/* ---------------------------------------------------------
+   NO COMPLAINTS / LOADING
+   --------------------------------------------------------- */
+
+.no-complaints {
+    width: 100%;
+
+    padding: 30px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    color: #69756c;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe8df;
+
+    border-radius: 15px;
+}
+
+
+/* =========================================================
+   LARGE TABLETS
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .my-complaint-page {
+        padding: 20px;
+    }
+
+    .complaint-info {
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .complaint-info > img,
+    .complaint-info > .no-photo {
+        height: 190px;
+    }
+}
+
+
+/* =========================================================
+   TABLETS
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .my-complaint-page {
+        padding: 18px;
+    }
+
+    .complaint-card {
+        padding: 18px;
+    }
+
+    .complaint-info {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .complaint-info > img,
+    .complaint-info > .no-photo {
+        height: 175px;
+    }
+
+    .complaint-top h2 {
+        font-size: 19px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .my-complaint-page {
+        padding: 14px;
+    }
+
+    .my-complaint-header {
+        margin-bottom: 18px;
+    }
+
+    .my-complaint-header h1 {
+        font-size: 23px;
+    }
+
+    .my-complaint-header p {
+        font-size: 13px;
+    }
+
+    .header-icon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+
+        font-size: 19px;
+    }
+
+
+    /* Card */
+
+    .complaint-card {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+
+    /*
+       TOP:
+       ID/category on top
+       status below
+    */
+
+    .complaint-top {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .complaint-status {
+        align-self: flex-start;
+    }
+
+
+    /*
+       PHOTO ABOVE INFORMATION
+    */
+
+    .complaint-info {
+        display: flex;
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+
+    .complaint-info > img,
+    .complaint-info > .no-photo {
+        width: 100%;
+        height: 220px;
+    }
+
+
+    .complaint-details {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 450px) {
+
+    .my-complaint-page {
+        padding: 10px;
+    }
+
+    .complaint-card {
+        padding: 13px;
+        margin-bottom: 15px;
+    }
+
+    .my-complaint-header {
+        gap: 10px;
+    }
+
+    .header-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        font-size: 17px;
+    }
+
+    .my-complaint-header h1 {
+        font-size: 20px;
+    }
+
+    .my-complaint-header p {
+        font-size: 12px;
+    }
+
+
+    .complaint-top h2 {
+        font-size: 18px;
+    }
+
+
+    .complaint-info > img,
+    .complaint-info > .no-photo {
+        height: 200px;
+    }
+
+
+    .complaint-details {
+        gap: 13px;
+    }
+
+
+    .complaint-details label {
+        font-size: 11px;
+    }
+
+
+    .complaint-details p {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONE
+   ========================================================= */
+
+@media (max-width: 350px) {
+
+    .my-complaint-page {
+        padding: 8px;
+    }
+
+    .complaint-card {
+        padding: 11px;
+    }
+
+    .complaint-info > img,
+    .complaint-info > .no-photo {
+        height: 180px;
+    }
+}

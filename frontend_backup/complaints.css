@@ -1,0 +1,295 @@
+/* ==============================
+   COMPLAINTS PAGE
+   ============================== */
+
+.complaints-content {
+    margin-left: 40px;
+    padding: 20px;
+    max-width: 950px;
+    box-sizing: border-box;
+}
+
+
+/* Heading */
+
+.complaints-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.complaints-heading h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #1f4d2b;
+}
+
+.complaints-heading p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #777;
+}
+
+
+/* Total */
+
+.total-complaints {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.total-complaints strong {
+    display: block;
+    font-size: 18px;
+    color: #228b22;
+}
+
+.total-complaints span {
+    font-size: 11px;
+    color: #777;
+}
+
+
+/* Card */
+
+.complaint-card {
+    background: white;
+    padding: 5px;
+    margin-bottom: 13px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+
+/* Top */
+
+.complaint-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.complaint-id {
+    color: #228b22;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.complaint-top h2 {
+    margin: 3px 0;
+    font-size: 17px;
+}
+
+
+/* Status */
+
+.complaint-status {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.progress {
+    background: #dceeff;
+    color: #1769aa;
+}
+
+.resolved {
+    background: #dff3e3;
+    color: #26733b;
+}
+
+
+/* Information */
+
+.complaint-info {
+    display: flex;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.complaint-info img {
+    width: 140px;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+
+.complaint-details {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+}
+
+.complaint-details label {
+    font-size: 10px;
+    color: #888;
+}
+
+.complaint-details p {
+    margin: 2px 0;
+    font-size: 12px;
+    color: #444;
+}
+
+.description {
+    grid-column: 1 / -1;
+}
+
+
+/* Status Update */
+
+.status-update {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border-top: 1px solid #eee;
+
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+.status-update label {
+    font-size: 12px;
+    color: #555;
+}
+
+.status-update select {
+    padding: 5px 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 11px;
+    background: white;
+}
+
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 700px) {
+
+    .complaints-content {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .complaint-info {
+        flex-direction: column;
+    }
+
+    .complaint-info img {
+        width: 100%;
+        height: 140px;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .complaints-heading h1 {
+        font-size: 20px;
+    }
+
+    .complaint-top h2 {
+        font-size: 15px;
+    }
+
+    .complaint-details {
+        grid-template-columns: 1fr;
+    }
+
+    .description {
+        grid-column: auto;
+    }
+
+    .status-update {
+        flex-wrap: wrap;
+    }
+}
+/* Resolution Photo */
+
+.resolution-upload {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.resolution-upload label {
+    font-size: 11px;
+    color: #555;
+}
+
+.resolution-upload input {
+    font-size: 10px;
+    width: 170px;
+}
+
+
+/* Preview */
+
+.resolution-preview {
+    display: none;
+
+    width: 45px;
+    height: 45px;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+
+    border: 1px solid #ddd;
+}
+
+
+/* Update Button */
+
+.update-btn {
+    border: none;
+
+    background: #228b22;
+
+    color: white;
+
+    padding: 6px 12px;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+.update-btn:hover {
+    background: #1b701b;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .status-update {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resolution-upload {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+}
