@@ -6,7 +6,247 @@ document.addEventListener("DOMContentLoaded", function () {
     // FORM
     // ========================================
 
-    const form = document.getElementById("forgotPasswordForm");
+   const form = document.getElementById("forgotPasswordForm");
+    
+    //const API_URL = "http://localhost:5000/api";
+
+let emailVerified = false;
+
+// ========================================
+// EMAIL OTP ELEMENTS
+// ========================================
+
+const emailInput = document.getElementById("email");
+const verifyEmailBtn = document.getElementById("verifyEmailBtn");
+const otpGroup = document.getElementById("otpGroup");
+const otpInput = document.getElementById("otp");
+const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+const verificationMessage = document.getElementById("verificationMessage");
+
+
+// ========================================
+// SHOW MESSAGE
+// ========================================
+
+function showMessage(message, type) {
+
+    verificationMessage.textContent = message;
+
+    verificationMessage.className =
+        "verification-message " + type;
+}
+
+
+// ========================================
+// SEND OTP
+// ========================================
+
+verifyEmailBtn.addEventListener("click", async function () {
+
+    const email = emailInput.value.trim();
+
+
+    if (!email || !emailInput.checkValidity()) {
+
+        showMessage(
+            "Please enter a valid email address",
+            "error-message"
+        );
+
+        return;
+    }
+
+
+    verifyEmailBtn.disabled = true;
+    verifyEmailBtn.textContent = "Sending...";
+
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/send-otp`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (data.success) {
+
+            otpGroup.classList.remove("hidden");
+
+            showMessage(
+                "OTP sent to your email successfully",
+                "success-message"
+            );
+
+            verifyEmailBtn.textContent = "Resend";
+
+        }
+
+        else {
+
+            showMessage(
+                data.message || "Failed to send OTP",
+                "error-message"
+            );
+
+            verifyEmailBtn.textContent = "Verify";
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("OTP Error:", error);
+
+        showMessage(
+            "Cannot connect to server",
+            "error-message"
+        );
+
+        verifyEmailBtn.textContent = "Verify";
+    }
+
+
+    verifyEmailBtn.disabled = false;
+
+});
+
+
+// ========================================
+// VERIFY OTP
+// ========================================
+
+verifyOtpBtn.addEventListener("click", async function () {
+
+    const email = emailInput.value.trim();
+
+    const otp = otpInput.value.trim();
+
+
+    if (!/^\d{6}$/.test(otp)) {
+
+        showMessage(
+            "Please enter a valid 6-digit OTP",
+            "error-message"
+        );
+
+        return;
+    }
+
+
+    verifyOtpBtn.disabled = true;
+
+    verifyOtpBtn.textContent = "Checking...";
+
+
+    try {
+
+        const response = await fetch(
+    `       ${API_URL}/verify-otp`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    otp: otp
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (data.success) {
+
+            emailVerified = true;
+
+
+            emailInput.readOnly = true;
+
+            otpInput.readOnly = true;
+
+
+            verifyEmailBtn.style.display = "none";
+
+            verifyOtpBtn.style.display = "none";
+
+
+            showMessage(
+                "✓ Email verified successfully",
+                "success-message"
+            );
+
+        }
+
+        else {
+
+            showMessage(
+                data.message || "Invalid OTP",
+                "error-message"
+            );
+
+            verifyOtpBtn.textContent = "Confirm";
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("Verification Error:", error);
+
+        showMessage(
+            "Cannot connect to server",
+            "error-message"
+        );
+
+        verifyOtpBtn.textContent = "Confirm";
+    }
+
+
+    verifyOtpBtn.disabled = false;
+
+});
+
+
+// ========================================
+// RESET OTP IF EMAIL CHANGES
+// ========================================
+
+emailInput.addEventListener("input", function () {
+
+    if (emailInput.readOnly) {
+        return;
+    }
+
+    emailVerified = false;
+
+    otpGroup.classList.add("hidden");
+
+    otpInput.value = "";
+
+    verificationMessage.textContent = "";
+
+});
+
+
 
 
     // ========================================
@@ -52,7 +292,14 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", async function (e) {
 
         e.preventDefault();
+       // ========================================
+      // EMAIL VERIFICATION CHECK
+     // ========================================
 
+    if (!emailVerified) {
+        alert("Please verify your email using the OTP before resetting your password.");
+    return;
+}
 
         // ========================================
         // GET FORM VALUES

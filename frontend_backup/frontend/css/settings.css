@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Settings Page Styles
+   ========================================================================== */
+
+.settings-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 760px;
+}
+
+.settings-section { padding: 1.6rem 1.75rem; }
+
+.settings-section__title {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 1.02rem; color: var(--color-primary-dark);
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.settings-row:last-child { border-bottom: none; padding-bottom: 0.2rem; }
+
+.settings-row--stack { align-items: flex-start; }
+
+.settings-row__label { font-weight: 600; font-size: 0.94rem; color: var(--color-text); }
+.settings-row__desc { font-size: 0.82rem; color: var(--color-text-muted); margin-top: 0.15rem; max-width: 420px; }
+
+.settings-select { max-width: 220px; }
+
+/* ---------------- Toggle switch ---------------- */
+.switch { position: relative; display: inline-block; width: 48px; height: 28px; flex-shrink: 0; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+
+.switch__track {
+  position: absolute; inset: 0;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast);
+}
+.switch__thumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  background: var(--color-white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+}
+.switch input:checked ~ .switch__track { background: var(--color-primary); }
+.switch input:checked ~ .switch__track .switch__thumb { transform: translateX(20px); }
+.switch input:focus-visible ~ .switch__track { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+/* ---------------- Font size buttons ---------------- */
+.font-size-group { display: flex; gap: 0.5rem; }
+.font-size-btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.font-size-btn:hover { border-color: var(--color-accent); }
+.font-size-btn.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
+
+/* ---------------- Legal links ---------------- */
+.settings-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.92rem;
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
+}
+.settings-link:last-child { border-bottom: none; }
+.settings-link span { display: flex; align-items: center; gap: 0.7rem; }
+.settings-link i:first-child { color: var(--color-primary); width: 18px; }
+.settings-link:hover { color: var(--color-primary-dark); padding-left: 0.4rem; }
+
+/* ---------------- Actions ---------------- */
+.settings-actions {
+  position: sticky;
+  bottom: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  background: var(--color-surface);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------------- Success popup ---------------- */
+.popup-overlay {
+  position: fixed; inset: 0;
+  background: rgba(10, 20, 10, 0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 180;
+  padding: 1rem;
+  animation: fadeIn var(--transition-base) both;
+}
+.popup-overlay[hidden] { display: none; }
+
+.popup {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: modalPop var(--transition-base) both;
+}
+
+.popup__icon {
+  width: 60px; height: 60px; margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  animation: popIn 0.4s ease both;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.popup h3 { margin-bottom: 0.4rem; color: var(--color-text); }
+.popup p { font-size: 0.86rem; color: var(--color-text-muted); margin-bottom: 1.4rem; }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 560px) {
+  .settings-row { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+  .settings-select { max-width: 100%; width: 100%; }
+  .settings-actions { flex-direction: column-reverse; position: static; }
+  .settings-actions .btn { width: 100%; }
+}

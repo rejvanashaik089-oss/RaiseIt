@@ -1535,7 +1535,7 @@ async function submitComplaint() {
 
     }
 
-
+    const photoFile = selectedPhoto;
     /* -----------------------------------------
        LOCATION CHECK
        ----------------------------------------- */
@@ -1588,7 +1588,7 @@ async function submitComplaint() {
 
     formData.append(
         "photo",
-        selectedPhoto
+        photoFile
     );
 
 

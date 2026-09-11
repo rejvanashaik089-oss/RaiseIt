@@ -1,15 +1,88 @@
-const db = require("../db");
 
+const db = require("../db");
+const path = require("path");
+
+const {
+    classifyComplaintImage
+} = require("../geminiService");
+const CATEGORY_DEPARTMENT_MAP = {
+    "Street Light Damage": "Electricity",
+    "Drainage": "Sanitation",
+    "Road Damage": "Roads and Drainage",
+    "Garbage": "Sanitation",
+    "Water Supply": "Water Supply",
+    "Other": "Other"
+};
+function findOfficer(department, locationText, callback) {
+
+    if (!locationText) {
+        return callback(null, null);
+    }
+
+    const location = locationText.toLowerCase();
+
+    const sql = `
+        SELECT
+            id,
+            fullname,
+            department,
+            district,
+            mandal,
+            village
+        FROM officials
+        WHERE LOWER(department) = ?
+        ORDER BY
+            CASE
+                WHEN LOWER(?) LIKE CONCAT('%', LOWER(village), '%')
+                    THEN 1
+                WHEN LOWER(?) LIKE CONCAT('%', LOWER(mandal), '%')
+                    THEN 2
+                WHEN LOWER(?) LIKE CONCAT('%', LOWER(district), '%')
+                    THEN 3
+                ELSE 4
+            END,
+            id ASC
+        LIMIT 1
+    `;
+
+    db.query(
+        sql,
+        [
+            department,
+            location,
+            location,
+            location
+        ],
+        (error, rows) => {
+
+            if (error) {
+                console.error(
+                    "Officer search error:",
+                    error
+                );
+
+                return callback(error);
+            }
+
+            if (rows.length === 0) {
+                return callback(null, null);
+            }
+
+            callback(null, rows[0]);
+        }
+    );
+}
 // ==================================================
 // SUBMIT COMPLAINT
-// ==================================================
+// ====================================================
+const submitComplaint = async (req, res) => {
 
-const submitComplaint = (req, res) => {
+    console.log("==========================================");
+    console.log("NEW COMPLAINT SUBMISSION");
+    console.log("==========================================");
 
     const {
         citizen_token,
-        category,
-        description,
         latitude,
         longitude,
         manual_location
@@ -26,13 +99,6 @@ const submitComplaint = (req, res) => {
         return res.status(400).json({
             success: false,
             message: "Citizen token is required"
-        });
-    }
-
-    if (!category) {
-        return res.status(400).json({
-            success: false,
-            message: "Category is required"
         });
     }
 
@@ -64,6 +130,111 @@ const submitComplaint = (req, res) => {
 
 
     // ==================================================
+    // GEMINI IMAGE CLASSIFICATION
+    // ==================================================
+
+    let detectedCategory;
+    let aiDescription;
+
+    try {
+
+        const imagePath = path.join(
+            __dirname,
+            "..",
+            "uploads",
+            photo
+        );
+
+        console.log("Reading complaint image...");
+        console.log("Sending image to Gemini...");
+
+        const aiResult =
+            await classifyComplaintImage(imagePath);
+
+        console.log(
+            "Gemini result:",
+            aiResult
+        );
+
+
+        detectedCategory =
+            aiResult.category;
+
+        aiDescription =
+            aiResult.description || null;
+
+
+        if (!detectedCategory) {
+
+            return res.status(500).json({
+                success: false,
+                message:
+                    "Gemini could not detect the complaint category"
+            });
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Gemini classification error:",
+            error
+        );
+
+        return res.status(500).json({
+            success: false,
+            message:
+                "Failed to analyze complaint image"
+        });
+    }
+
+
+    // ==================================================
+    // CATEGORY → DEPARTMENT
+    // ==================================================
+
+    const department =
+        CATEGORY_DEPARTMENT_MAP[
+            detectedCategory
+        ] || "Other";
+
+
+    console.log(
+        "Detected Category:",
+        detectedCategory
+    );
+
+    console.log(
+        "Required Department:",
+        department
+    );
+
+
+    // ==================================================
+    // CREATE LOCATION TEXT
+    // ==================================================
+
+    let locationText = "";
+
+    if (manualLocationAvailable) {
+
+        locationText =
+            manual_location;
+
+    } else {
+
+        locationText =
+            `${latitude}, ${longitude}`;
+    }
+
+
+    console.log(
+        "Complaint Location:",
+        locationText
+    );
+
+
+    // ==================================================
     // FIND CITIZEN USING TOKEN
     // ==================================================
 
@@ -80,17 +251,21 @@ const submitComplaint = (req, res) => {
 
             if (findError) {
 
-                console.error(findError);
+                console.error(
+                    "Citizen lookup error:",
+                    findError
+                );
 
                 return res.status(500).json({
                     success: false,
-                    message: "Failed to find citizen"
+                    message:
+                        "Failed to find citizen"
                 });
             }
 
 
             // ==================================================
-            // IF CITIZEN DOES NOT EXIST → CREATE
+            // CREATE CITIZEN IF NOT FOUND
             // ==================================================
 
             if (citizenRows.length === 0) {
@@ -108,11 +283,15 @@ const submitComplaint = (req, res) => {
 
                         if (insertError) {
 
-                            console.error(insertError);
+                            console.error(
+                                "Citizen creation error:",
+                                insertError
+                            );
 
                             return res.status(500).json({
                                 success: false,
-                                message: "Failed to create citizen"
+                                message:
+                                    "Failed to create citizen"
                             });
                         }
 
@@ -131,119 +310,240 @@ const submitComplaint = (req, res) => {
 
 
             // ==================================================
-            // SAVE COMPLAINT FUNCTION
+            // FIND OFFICER AND SAVE COMPLAINT
             // ==================================================
 
             function saveComplaint(citizenId) {
 
-                // Generate Complaint ID
-                const complaintId =
-                    "RI-" +
-                    new Date().getFullYear() +
-                    "-" +
-                    Date.now();
+                console.log(
+                    "Searching for matching officer..."
+                );
 
+                findOfficer(
+                    department,
+                    locationText,
+                    (officerError, officer) => {
 
-                const complaintSQL = `
-                    INSERT INTO complaints
-                    (
-                        complaint_id,
-                        citizen_id,
-                        photo,
-                        category,
-                        description,
-                        latitude,
-                        longitude,
-                        manual_location,
-                        status
-                    )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                `;
+                        if (officerError) {
 
-
-                const values = [
-
-                    complaintId,
-
-                    citizenId,
-
-                    photo,
-
-                    category,
-
-                    description || null,
-
-                    latitude || null,
-
-                    longitude || null,
-
-                    manual_location || null,
-
-                    "Pending"
-                ];
-
-
-                db.query(
-                    complaintSQL,
-                    values,
-                    (complaintError) => {
-
-                        if (complaintError) {
-
-                            console.error(complaintError);
+                            console.error(
+                                "Officer search error:",
+                                officerError
+                            );
 
                             return res.status(500).json({
                                 success: false,
-                                message: "Failed to save complaint"
+                                message:
+                                    "Failed to find officer"
                             });
                         }
 
 
+                        if (officer) {
+
+                            console.log(
+                                "Officer assigned:",
+                                officer.fullname
+                            );
+
+                            console.log(
+                                "Officer ID:",
+                                officer.id
+                            );
+
+                        } else {
+
+                            console.log(
+                                "No matching officer found"
+                            );
+                        }
+
+
                         // ==================================================
-                        // SUCCESS
+                        // GENERATE COMPLAINT ID
                         // ==================================================
 
-                        return res.status(201).json({
+                        const complaintId =
+                            "RI-" +
+                            new Date().getFullYear() +
+                            "-" +
+                            Date.now();
 
-                            success: true,
 
-                            message:
-                                "Complaint submitted successfully",
+                        // ==================================================
+                        // SAVE COMPLAINT
+                        // ==================================================
 
-                            complaint: {
+                        const complaintSQL = `
+                            INSERT INTO complaints
+                            (
+                                complaint_id,
+                                citizen_id,
+                                photo,
+                                category,
+                                description,
+                                latitude,
+                                longitude,
+                                manual_location,
+                                assigned_officer_id,
+                                status
+                            )
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        `;
 
-                                complaint_id:
-                                    complaintId,
 
-                                photo:
-                                    photo,
+                        const values = [
 
-                                category:
-                                    category,
+                            complaintId,
 
-                                description:
-                                    description || null,
+                            citizenId,
 
-                                latitude:
-                                    latitude || null,
+                            photo,
 
-                                longitude:
-                                    longitude || null,
+                            detectedCategory,
 
-                                manual_location:
-                                    manual_location || null,
+                            aiDescription,
 
-                                status:
-                                    "Pending"
+                            latitude || null,
+
+                            longitude || null,
+
+                            manual_location || null,
+
+                            officer
+                                ? officer.id
+                                : null,
+
+                            "Pending"
+                        ];
+
+
+                        db.query(
+                            complaintSQL,
+                            values,
+                            (complaintError) => {
+
+                                if (complaintError) {
+
+                                    console.error(
+                                        "Complaint save error:",
+                                        complaintError
+                                    );
+
+                                    return res.status(500).json({
+                                        success: false,
+                                        message:
+                                            "Failed to save complaint"
+                                    });
+                                }
+
+
+                                // ==================================================
+                                // SUCCESS
+                                // ==================================================
+
+                                console.log(
+                                    "Complaint saved successfully"
+                                );
+
+                                console.log(
+                                    "Complaint ID:",
+                                    complaintId
+                                );
+
+                                console.log(
+                                    "Category:",
+                                    detectedCategory
+                                );
+
+                                console.log(
+                                    "Department:",
+                                    department
+                                );
+
+                                console.log(
+                                    "Assigned Officer:",
+                                    officer
+                                        ? officer.fullname
+                                        : "Not assigned"
+                                );
+
+
+                                return res.status(201).json({
+
+                                    success: true,
+
+                                    message:
+                                        officer
+                                            ? "Complaint submitted and assigned successfully"
+                                            : "Complaint submitted successfully, but no matching officer was found",
+
+                                    complaint: {
+
+                                        complaint_id:
+                                            complaintId,
+
+                                        photo:
+                                            photo,
+
+                                        category:
+                                            detectedCategory,
+
+                                        department:
+                                            department,
+
+                                        description:
+                                            aiDescription,
+
+                                        latitude:
+                                            latitude || null,
+
+                                        longitude:
+                                            longitude || null,
+
+                                        manual_location:
+                                            manual_location || null,
+
+                                        assigned_officer_id:
+                                            officer
+                                                ? officer.id
+                                                : null,
+
+                                        assigned_officer:
+                                            officer
+                                                ? {
+                                                    id:
+                                                        officer.id,
+
+                                                    fullname:
+                                                        officer.fullname,
+
+                                                    department:
+                                                        officer.department,
+
+                                                    district:
+                                                        officer.district,
+
+                                                    mandal:
+                                                        officer.mandal,
+
+                                                    village:
+                                                        officer.village
+                                                }
+                                                : null,
+
+                                        status:
+                                            "Pending"
+                                    }
+                                });
                             }
-                        });
+                        );
                     }
                 );
             }
         }
     );
 };
-
 
 // ==================================================
 // EXPORT
