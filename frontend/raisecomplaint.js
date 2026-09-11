@@ -1,4 +1,3 @@
-
 /* =========================================================
    RAISE IT - COMPLAINT JAVASCRIPT
    Camera + Upload + GPS + Gemini AI + Complaint Submit
@@ -83,13 +82,13 @@ document.addEventListener("DOMContentLoaded", function () {
         cameraButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             console.log("Camera button clicked.");
 
             openCamera();
 
-        });
+        }, false);
 
     }
 
@@ -103,13 +102,13 @@ document.addEventListener("DOMContentLoaded", function () {
         uploadButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             console.log("Upload button clicked.");
 
             openUpload();
 
-        });
+        }, false);
 
     }
 
@@ -123,11 +122,11 @@ document.addEventListener("DOMContentLoaded", function () {
         captureButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             takeCameraPhoto();
 
-        });
+        }, false);
 
     }
 
@@ -141,11 +140,11 @@ document.addEventListener("DOMContentLoaded", function () {
         cancelCameraButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             closeCamera();
 
-        });
+        }, false);
 
     }
 
@@ -159,11 +158,11 @@ document.addEventListener("DOMContentLoaded", function () {
         removePhotoButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             removePhoto();
 
-        });
+        }, false);
 
     }
 
@@ -177,11 +176,11 @@ document.addEventListener("DOMContentLoaded", function () {
         enterLocationButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             showManualLocation();
 
-        });
+        }, false);
 
     }
 
@@ -195,11 +194,11 @@ document.addEventListener("DOMContentLoaded", function () {
         saveManualLocationButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             saveManualLocation();
 
-        });
+        }, false);
 
     }
 
@@ -213,11 +212,11 @@ document.addEventListener("DOMContentLoaded", function () {
         cancelManualLocationButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             closeManualLocation();
 
-        });
+        }, false);
 
     }
 
@@ -231,11 +230,11 @@ document.addEventListener("DOMContentLoaded", function () {
         submitComplaintButton.addEventListener("click", function (event) {
 
             event.preventDefault();
-            event.stopPropagation();
+            event.stopImmediatePropagation();
 
             submitComplaint();
 
-        });
+        }, false);
 
     }
 
@@ -248,63 +247,93 @@ document.addEventListener("DOMContentLoaded", function () {
 
         uploadInput.addEventListener("change", function (event) {
 
-            event.preventDefault();
-            event.stopPropagation();
+            console.log("====================================");
+            console.log("UPLOAD CHANGE EVENT");
+            console.log("====================================");
 
-            console.log("Upload input changed.");
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            const input = event.target;
 
             if (
-                this.files &&
-                this.files.length > 0
+                !input.files ||
+                input.files.length === 0
             ) {
 
-                const file = this.files[0];
+                console.log("No file selected.");
 
-                console.log(
-                    "Uploaded file:",
-                    file.name
-                );
-
-                handlePhoto(file);
+                return;
 
             }
 
-        });
+
+            const file =
+                input.files[0];
+
+
+            console.log(
+                "Selected file:",
+                file.name
+            );
+
+            console.log(
+                "File size:",
+                file.size
+            );
+
+            console.log(
+                "File type:",
+                file.type
+            );
+
+
+            handlePhoto(file);
+
+        }, false);
 
     }
 
 
     /* =====================================================
        CAMERA INPUT
-       Kept only as fallback for mobile devices
+       Fallback for devices where native camera is needed
     ===================================================== */
 
     if (cameraInput) {
 
         cameraInput.addEventListener("change", function (event) {
 
-            event.preventDefault();
-            event.stopPropagation();
-
             console.log("Camera input changed.");
 
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            const input = event.target;
+
             if (
-                this.files &&
-                this.files.length > 0
+                !input.files ||
+                input.files.length === 0
             ) {
 
-                const file = this.files[0];
-
-                console.log(
-                    "Camera input file:",
-                    file.name
-                );
-
-                handlePhoto(file);
+                return;
 
             }
 
-        });
+
+            const file =
+                input.files[0];
+
+
+            console.log(
+                "Camera input file:",
+                file.name
+            );
+
+
+            handlePhoto(file);
+
+        }, false);
 
     }
 
@@ -323,7 +352,7 @@ document.addEventListener("DOMContentLoaded", function () {
 async function openCamera() {
 
     console.log("====================================");
-    console.log("Opening camera...");
+    console.log("OPENING CAMERA");
     console.log("====================================");
 
 
@@ -350,7 +379,7 @@ async function openCamera() {
 
 
     /* =====================================================
-       CLOSE OLD CAMERA FIRST
+       CLOSE OLD CAMERA
     ===================================================== */
 
     closeCamera();
@@ -365,54 +394,94 @@ async function openCamera() {
         !navigator.mediaDevices.getUserMedia
     ) {
 
-        console.warn(
-            "getUserMedia is not available."
+        console.error(
+            "getUserMedia is not supported."
         );
 
-        /*
-         * IMPORTANT:
-         * Do NOT use cameraInput.click() here.
-         *
-         * Use the normal upload input instead.
-         */
-
-        openUpload();
+        alert(
+            "Camera is not supported by this browser."
+        );
 
         return;
 
     }
 
 
-    /* =====================================================
-       REQUEST CAMERA
-    ===================================================== */
-
     try {
+
+        /* =================================================
+           CHECK AVAILABLE DEVICES
+        ================================================= */
+
+        console.log(
+            "Checking camera devices..."
+        );
+
+
+        const devices =
+            await navigator.mediaDevices.enumerateDevices();
+
+
+        const cameras =
+            devices.filter(function (device) {
+
+                return device.kind === "videoinput";
+
+            });
+
+
+        console.log(
+            "Camera devices found:",
+            cameras.length
+        );
+
+
+        console.log(
+            "Camera devices:",
+            cameras
+        );
+
+
+        /* =================================================
+           NO CAMERA
+        ================================================= */
+
+        if (cameras.length === 0) {
+
+            console.error(
+                "Browser reports ZERO camera devices."
+            );
+
+
+            alert(
+                "No camera is currently detected by the browser.\n\n" +
+                "Please check your camera and browser permissions."
+            );
+
+
+            return;
+
+        }
+
+
+        /* =================================================
+           REQUEST CAMERA
+        ================================================= */
 
         console.log(
             "Requesting camera permission..."
         );
 
 
-        /*
-         * SIMPLE CAMERA REQUEST
-         *
-         * This is intentionally simpler than:
-         *
-         * video: {
-         *     facingMode: {
-         *         ideal: "environment"
-         *     }
-         * }
-         *
-         * because the previous constraint can fail
-         * on some computers/browsers.
-         */
-
         cameraStream =
             await navigator.mediaDevices.getUserMedia({
 
-                video: true,
+                video: {
+                    deviceId: {
+                        exact:
+                            cameras[0].deviceId
+                    }
+                },
 
                 audio: false
 
@@ -425,7 +494,7 @@ async function openCamera() {
 
 
         /* =================================================
-           PUT CAMERA STREAM INTO VIDEO
+           CONNECT STREAM TO VIDEO
         ================================================= */
 
         cameraVideo.srcObject =
@@ -440,7 +509,7 @@ async function openCamera() {
 
 
         /* =================================================
-           SHOW CAMERA BOX
+           SHOW CAMERA
         ================================================= */
 
         cameraBox.style.display =
@@ -448,7 +517,7 @@ async function openCamera() {
 
 
         /* =================================================
-           START VIDEO
+           PLAY VIDEO
         ================================================= */
 
         try {
@@ -484,12 +553,12 @@ async function openCamera() {
         );
 
         console.error(
-            "Name:",
+            "Error name:",
             error.name
         );
 
         console.error(
-            "Message:",
+            "Error message:",
             error.message
         );
 
@@ -502,11 +571,9 @@ async function openCamera() {
         );
 
 
-        /*
-         * VERY IMPORTANT
-         *
-         * Stop any partially-created stream.
-         */
+        /* =================================================
+           STOP PARTIAL STREAM
+        ================================================= */
 
         if (cameraStream) {
 
@@ -533,7 +600,7 @@ async function openCamera() {
 
 
         /* =================================================
-           NO CAMERA FOUND
+           CAMERA NOT FOUND
         ================================================= */
 
         if (
@@ -541,34 +608,10 @@ async function openCamera() {
             error.name === "DevicesNotFoundError"
         ) {
 
-            console.warn(
-                "Camera device not found."
-            );
-
-
-            /*
-             * IMPORTANT FIX:
-             *
-             * Do NOT call:
-             *
-             * cameraInput.click()
-             *
-             * because cameraInput may contain:
-             *
-             * capture="environment"
-             *
-             * which can cause unwanted browser behaviour.
-             *
-             * Open the normal upload picker instead.
-             */
-
             alert(
-                "Camera could not be opened.\n\n" +
-                "Please select the photo using Upload Photo."
+                "The browser cannot find a usable camera.\n\n" +
+                "Please check your camera connection and browser permissions."
             );
-
-
-            openUpload();
 
             return;
 
@@ -586,8 +629,7 @@ async function openCamera() {
 
             alert(
                 "Camera permission was denied.\n\n" +
-                "Please allow camera permission in the browser, " +
-                "or use Upload Photo."
+                "Please allow camera permission in the browser."
             );
 
             return;
@@ -604,9 +646,8 @@ async function openCamera() {
         ) {
 
             alert(
-                "The camera is being used by another application.\n\n" +
-                "Close other applications using the camera " +
-                "and try again."
+                "The camera is already being used by another application.\n\n" +
+                "Close other applications using the camera and try again."
             );
 
             return;
@@ -633,12 +674,12 @@ async function openCamera() {
 
 
         /* =================================================
-           OTHER CAMERA ERROR
+           OTHER ERROR
         ================================================= */
 
         alert(
             "Unable to open the camera.\n\n" +
-            "Please use Upload Photo instead."
+            error.message
         );
 
     }
@@ -658,10 +699,14 @@ function takeCameraPhoto() {
 
 
     const video =
-        document.getElementById("cameraVideo");
+        document.getElementById(
+            "cameraVideo"
+        );
 
     const canvas =
-        document.getElementById("cameraCanvas");
+        document.getElementById(
+            "cameraCanvas"
+        );
 
 
     if (!video || !canvas) {
@@ -676,7 +721,7 @@ function takeCameraPhoto() {
 
 
     /* =====================================================
-       CHECK CAMERA READY
+       CAMERA READY CHECK
     ===================================================== */
 
     if (
@@ -695,7 +740,7 @@ function takeCameraPhoto() {
 
 
     /* =====================================================
-       SET CANVAS SIZE
+       CANVAS SIZE
     ===================================================== */
 
     canvas.width =
@@ -721,7 +766,7 @@ function takeCameraPhoto() {
 
 
     /* =====================================================
-       DRAW CAMERA FRAME
+       DRAW VIDEO FRAME
     ===================================================== */
 
     context.drawImage(
@@ -754,9 +799,7 @@ function takeCameraPhoto() {
 
             const file =
                 new File(
-                    [
-                        blob
-                    ],
+                    [blob],
                     "complaint-" +
                     Date.now() +
                     ".jpg",
@@ -773,16 +816,7 @@ function takeCameraPhoto() {
             );
 
 
-            /* =================================================
-               PROCESS PHOTO
-            ================================================= */
-
             handlePhoto(file);
-
-
-            /* =================================================
-               CLOSE CAMERA
-            ================================================= */
 
             closeCamera();
 
@@ -808,10 +842,6 @@ function closeCamera() {
     );
 
 
-    /* =====================================================
-       STOP CAMERA STREAM
-    ===================================================== */
-
     if (cameraStream) {
 
         cameraStream
@@ -829,12 +859,10 @@ function closeCamera() {
     }
 
 
-    /* =====================================================
-       CLEAR VIDEO
-    ===================================================== */
-
     const video =
-        document.getElementById("cameraVideo");
+        document.getElementById(
+            "cameraVideo"
+        );
 
 
     if (video) {
@@ -847,12 +875,10 @@ function closeCamera() {
     }
 
 
-    /* =====================================================
-       HIDE CAMERA BOX
-    ===================================================== */
-
     const cameraBox =
-        document.getElementById("cameraBox");
+        document.getElementById(
+            "cameraBox"
+        );
 
 
     if (cameraBox) {
@@ -871,21 +897,15 @@ function closeCamera() {
 
 function openUpload() {
 
-    console.log(
-        "===================================="
-    );
-
-    console.log(
-        "Opening photo upload..."
-    );
-
-    console.log(
-        "===================================="
-    );
+    console.log("====================================");
+    console.log("Opening photo upload...");
+    console.log("====================================");
 
 
     const uploadInput =
-        document.getElementById("uploadInput");
+        document.getElementById(
+            "uploadInput"
+        );
 
 
     if (!uploadInput) {
@@ -904,10 +924,9 @@ function openUpload() {
 
 
     /*
-     * Reset previous selection.
+     * Clear previous selection.
      *
-     * This allows the user to select the
-     * SAME PHOTO again.
+     * This allows the same image to be selected again.
      */
 
     uploadInput.value =
@@ -915,32 +934,30 @@ function openUpload() {
 
 
     /*
-     * Small timeout makes the file picker
-     * open after the click event safely.
+     * IMPORTANT:
+     *
+     * Do NOT submit a form.
+     * Do NOT use cameraInput.
      */
 
-    setTimeout(function () {
+    try {
 
-        try {
+        uploadInput.click();
 
-            uploadInput.click();
+    }
 
-        }
+    catch (error) {
 
-        catch (error) {
+        console.error(
+            "Unable to open file picker:",
+            error
+        );
 
-            console.error(
-                "Unable to open file picker:",
-                error
-            );
+        alert(
+            "Unable to open photo picker."
+        );
 
-            alert(
-                "Unable to open photo picker."
-            );
-
-        }
-
-    }, 50);
+    }
 
 }
 
@@ -1083,10 +1100,6 @@ function showSelectedPhoto(file) {
 
     if (preview) {
 
-        /* =================================================
-           REMOVE OLD OBJECT URL
-        ================================================= */
-
         if (
             preview.dataset.objectUrl
         ) {
@@ -1097,10 +1110,6 @@ function showSelectedPhoto(file) {
 
         }
 
-
-        /* =================================================
-           CREATE NEW URL
-        ================================================= */
 
         const imageURL =
             URL.createObjectURL(file);
@@ -1116,10 +1125,6 @@ function showSelectedPhoto(file) {
     }
 
 
-    /* =====================================================
-       SHOW PREVIEW
-    ===================================================== */
-
     if (photoPreview) {
 
         photoPreview.style.display =
@@ -1127,10 +1132,6 @@ function showSelectedPhoto(file) {
 
     }
 
-
-    /* =====================================================
-       SHOW DETAILS
-    ===================================================== */
 
     if (complaintDetails) {
 
@@ -1195,10 +1196,6 @@ function removePhoto() {
         );
 
 
-    /* =====================================================
-       CLEAR PREVIEW
-    ===================================================== */
-
     if (preview) {
 
         if (
@@ -1221,10 +1218,6 @@ function removePhoto() {
     }
 
 
-    /* =====================================================
-       HIDE PREVIEW
-    ===================================================== */
-
     if (photoPreview) {
 
         photoPreview.style.display =
@@ -1233,10 +1226,6 @@ function removePhoto() {
     }
 
 
-    /* =====================================================
-       HIDE DETAILS
-    ===================================================== */
-
     if (complaintDetails) {
 
         complaintDetails.style.display =
@@ -1244,10 +1233,6 @@ function removePhoto() {
 
     }
 
-
-    /* =====================================================
-       RESET INPUTS
-    ===================================================== */
 
     if (uploadInput) {
 
@@ -1265,10 +1250,6 @@ function removePhoto() {
     }
 
 
-    /* =====================================================
-       CLOSE CAMERA
-    ===================================================== */
-
     closeCamera();
 
 }
@@ -1280,22 +1261,10 @@ function removePhoto() {
 
 async function startAIProcessing(file) {
 
-    console.log(
-        "===================================="
-    );
-
-    console.log(
-        "Sending photo to Gemini..."
-    );
-
-    console.log(
-        "File:",
-        file.name
-    );
-
-    console.log(
-        "===================================="
-    );
+    console.log("====================================");
+    console.log("Sending photo to Gemini...");
+    console.log("File:", file.name);
+    console.log("====================================");
 
 
     const problemType =
@@ -1618,12 +1587,10 @@ function startAutomaticLocation() {
                 latitude
             );
 
-
             console.log(
                 "GPS longitude:",
                 longitude
             );
-
 
             console.log(
                 "GPS accuracy:",
@@ -1631,10 +1598,6 @@ function startAutomaticLocation() {
                 "meters"
             );
 
-
-            /* =================================================
-               CHECK ACCURACY
-            ================================================= */
 
             if (accuracy > 1000) {
 
@@ -1670,10 +1633,6 @@ function startAutomaticLocation() {
 
             }
 
-
-            /* =================================================
-               SAVE GPS
-            ================================================= */
 
             selectedLocation = {
 
@@ -2105,10 +2064,6 @@ function saveManualLocation() {
     };
 
 
-    /* =====================================================
-       CLEAR GPS
-    ===================================================== */
-
     const latitudeInput =
         document.getElementById(
             "latitude"
@@ -2136,10 +2091,6 @@ function saveManualLocation() {
     }
 
 
-    /* =====================================================
-       SAVE MANUAL LOCATION INPUT
-    ===================================================== */
-
     const manualLocationInput =
         document.getElementById(
             "manualLocation"
@@ -2153,10 +2104,6 @@ function saveManualLocation() {
 
     }
 
-
-    /* =====================================================
-       DISPLAY LOCATION
-    ===================================================== */
 
     const locationName =
         document.getElementById(
@@ -2272,10 +2219,6 @@ async function getCitizenTokenForComplaint() {
 
     }
 
-
-    /* =====================================================
-       CREATE CITIZEN
-    ===================================================== */
 
     try {
 
@@ -2417,10 +2360,6 @@ async function submitComplaint() {
     );
 
 
-    /* =====================================================
-       CHECK PHOTO
-    ===================================================== */
-
     if (!selectedPhoto) {
 
         alert(
@@ -2431,10 +2370,6 @@ async function submitComplaint() {
 
     }
 
-
-    /* =====================================================
-       CHECK AI
-    ===================================================== */
 
     if (aiProcessing) {
 
@@ -2459,10 +2394,6 @@ async function submitComplaint() {
     }
 
 
-    /* =====================================================
-       CHECK LOCATION
-    ===================================================== */
-
     if (!selectedLocation) {
 
         alert(
@@ -2475,10 +2406,6 @@ async function submitComplaint() {
 
     }
 
-
-    /* =====================================================
-       CITIZEN TOKEN
-    ===================================================== */
 
     const citizenToken =
         await getCitizenTokenForComplaint();
@@ -2495,10 +2422,6 @@ async function submitComplaint() {
 
     }
 
-
-    /* =====================================================
-       DESCRIPTION
-    ===================================================== */
 
     const extraDescription =
         getDescription();
@@ -2517,10 +2440,6 @@ async function submitComplaint() {
 
     }
 
-
-    /* =====================================================
-       FORM DATA
-    ===================================================== */
 
     const formData =
         new FormData();
@@ -2549,10 +2468,6 @@ async function submitComplaint() {
         finalDescription
     );
 
-
-    /* =====================================================
-       LOCATION
-    ===================================================== */
 
     if (
         selectedLocation.type ===
@@ -2620,10 +2535,6 @@ async function submitComplaint() {
     );
 
 
-    /* =====================================================
-       SUBMIT BUTTON
-    ===================================================== */
-
     const submitButton =
         document.getElementById(
             "submitComplaintBtn"
@@ -2642,10 +2553,6 @@ async function submitComplaint() {
 
 
     try {
-
-        /* =================================================
-           SEND TO BACKEND
-        ================================================= */
 
         const response =
             await fetch(
@@ -2702,10 +2609,6 @@ async function submitComplaint() {
             data
         );
 
-
-        /* =================================================
-           SUCCESS
-        ================================================= */
 
         if (
             response.ok &&
@@ -2778,10 +2681,6 @@ async function submitComplaint() {
 
         }
 
-
-        /* =================================================
-           BACKEND ERROR
-        ================================================= */
 
         const errorMessage =
             data.message ||

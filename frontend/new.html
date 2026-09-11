@@ -256,17 +256,22 @@
                  HIDDEN FILE INPUTS
             ================================================== -->
 
+            <!--
+                IMPORTANT:
+                Using display:none instead of the hidden attribute.
+                Do not add capture="environment".
+            -->
+
             <input type="file"
                    id="cameraInput"
                    accept="image/*"
-                
-                   hidden>
+                   style="display:none;">
 
 
             <input type="file"
                    id="uploadInput"
                    accept="image/*"
-                   hidden>
+                   style="display:none;">
 
 
             <!-- =================================================
@@ -284,7 +289,7 @@
 
 
                 <canvas id="cameraCanvas"
-                        hidden>
+                        style="display:none;">
                 </canvas>
 
 
@@ -555,7 +560,7 @@
 
             <!-- =================================================
                  SUBMIT
-            ================================================== -->
+            ================================================= -->
 
             <button type="button"
                     id="submitComplaintBtn"
