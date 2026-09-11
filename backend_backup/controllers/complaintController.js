@@ -1,22 +1,21 @@
+
 const db = require("../db");
+const { analyzeComplaintImage } = require("../ai/gemini");
 
 // ==================================================
 // SUBMIT COMPLAINT
 // ==================================================
 
-const submitComplaint = (req, res) => {
+const submitComplaint = async (req, res) => {
 
     const {
         citizen_token,
-        category,
-        description,
         latitude,
         longitude,
         manual_location
     } = req.body;
 
     const photo = req.file ? req.file.filename : null;
-
 
     // ==================================================
     // VALIDATION
@@ -29,12 +28,8 @@ const submitComplaint = (req, res) => {
         });
     }
 
-    if (!category) {
-        return res.status(400).json({
-            success: false,
-            message: "Category is required"
-        });
-    }
+    // Category is NOT required anymore.
+    // Gemini AI will detect the problem type.
 
     if (!req.file) {
         return res.status(400).json({
@@ -42,7 +37,6 @@ const submitComplaint = (req, res) => {
             message: "Complaint photo is required"
         });
     }
-
 
     const gpsAvailable =
         latitude !== undefined &&
@@ -54,7 +48,6 @@ const submitComplaint = (req, res) => {
         manual_location !== undefined &&
         manual_location.trim() !== "";
 
-
     if (!gpsAvailable && !manualLocationAvailable) {
         return res.status(400).json({
             success: false,
@@ -62,6 +55,47 @@ const submitComplaint = (req, res) => {
         });
     }
 
+    // ==================================================
+    // GEMINI AI ANALYSIS
+    // ==================================================
+
+    let category;
+    let description;
+
+    try {
+
+        console.log("====================================");
+        console.log("Analyzing complaint image with Gemini...");
+        console.log("====================================");
+
+        // req.file.path points to the uploaded image
+        const imagePath = req.file.path;
+
+        const aiResult =
+            await analyzeComplaintImage(imagePath);
+
+        category =
+            aiResult.problem_type || "Other";
+
+        description =
+            aiResult.description ||
+            "Problem detected in the uploaded image.";
+
+        console.log("AI Problem Type:", category);
+        console.log("AI Description:", description);
+
+    } catch (error) {
+
+        console.error(
+            "Gemini analysis failed:",
+            error
+        );
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to analyze complaint image"
+        });
+    }
 
     // ==================================================
     // FIND CITIZEN USING TOKEN
@@ -88,7 +122,6 @@ const submitComplaint = (req, res) => {
                 });
             }
 
-
             // ==================================================
             // IF CITIZEN DOES NOT EXIST → CREATE
             // ==================================================
@@ -108,7 +141,9 @@ const submitComplaint = (req, res) => {
 
                         if (insertError) {
 
-                            console.error(insertError);
+                            console.error(
+                                insertError
+                            );
 
                             return res.status(500).json({
                                 success: false,
@@ -129,7 +164,6 @@ const submitComplaint = (req, res) => {
                 );
             }
 
-
             // ==================================================
             // SAVE COMPLAINT FUNCTION
             // ==================================================
@@ -143,6 +177,9 @@ const submitComplaint = (req, res) => {
                     "-" +
                     Date.now();
 
+                // ==================================================
+                // INSERT COMPLAINT
+                // ==================================================
 
                 const complaintSQL = `
                     INSERT INTO complaints
@@ -160,7 +197,6 @@ const submitComplaint = (req, res) => {
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 `;
 
-
                 const values = [
 
                     complaintId,
@@ -169,9 +205,11 @@ const submitComplaint = (req, res) => {
 
                     photo,
 
+                    // Gemini detected category
                     category,
 
-                    description || null,
+                    // Gemini generated description
+                    description,
 
                     latitude || null,
 
@@ -182,7 +220,6 @@ const submitComplaint = (req, res) => {
                     "Pending"
                 ];
 
-
                 db.query(
                     complaintSQL,
                     values,
@@ -190,7 +227,9 @@ const submitComplaint = (req, res) => {
 
                         if (complaintError) {
 
-                            console.error(complaintError);
+                            console.error(
+                                complaintError
+                            );
 
                             return res.status(500).json({
                                 success: false,
@@ -198,9 +237,8 @@ const submitComplaint = (req, res) => {
                             });
                         }
 
-
                         // ==================================================
-                        // SUCCESS
+                        // SUCCESS RESPONSE
                         // ==================================================
 
                         return res.status(201).json({
@@ -218,11 +256,13 @@ const submitComplaint = (req, res) => {
                                 photo:
                                     photo,
 
+                                // AI detected
                                 category:
                                     category,
 
+                                // AI generated
                                 description:
-                                    description || null,
+                                    description,
 
                                 latitude:
                                     latitude || null,
@@ -246,29 +286,26 @@ const submitComplaint = (req, res) => {
 
 
 // ==================================================
-// EXPORT
-// ==================================================
-
-
-
-
-//module.exports = {
-  //  submitComplaint
-//};
-// ==================================================
 // GET MY COMPLAINTS
 // ==================================================
 
 const getMyComplaints = (req, res) => {
 
-    const { citizen_token } = req.query;
+    const {
+        citizen_token
+    } = req.query;
 
     if (!citizen_token) {
+
         return res.status(400).json({
             success: false,
             message: "Citizen token is required"
         });
     }
+
+    // ==================================================
+    // FIND CITIZEN
+    // ==================================================
 
     const findCitizenSQL = `
         SELECT id
@@ -282,6 +319,7 @@ const getMyComplaints = (req, res) => {
         (citizenError, citizenRows) => {
 
             if (citizenError) {
+
                 console.error(citizenError);
 
                 return res.status(500).json({
@@ -291,13 +329,19 @@ const getMyComplaints = (req, res) => {
             }
 
             if (citizenRows.length === 0) {
+
                 return res.json({
                     success: true,
                     complaints: []
                 });
             }
 
-            const citizenId = citizenRows[0].id;
+            const citizenId =
+                citizenRows[0].id;
+
+            // ==================================================
+            // GET COMPLAINTS
+            // ==================================================
 
             const complaintsSQL = `
                 SELECT
@@ -321,7 +365,10 @@ const getMyComplaints = (req, res) => {
                 (complaintError, complaintRows) => {
 
                     if (complaintError) {
-                        console.error(complaintError);
+
+                        console.error(
+                            complaintError
+                        );
 
                         return res.status(500).json({
                             success: false,
@@ -339,6 +386,7 @@ const getMyComplaints = (req, res) => {
     );
 };
 
+
 // ==================================================
 // UPDATE COMPLAINT STATUS
 // ==================================================
@@ -350,16 +398,23 @@ const updateComplaintStatus = (req, res) => {
         status
     } = req.body;
 
-    // Validate input
+    // ==================================================
+    // VALIDATE INPUT
+    // ==================================================
+
     if (!complaint_id || !status) {
 
         return res.status(400).json({
             success: false,
-            message: "Complaint ID and status are required"
+            message:
+                "Complaint ID and status are required"
         });
     }
 
-    // Allow only valid statuses
+    // ==================================================
+    // ALLOWED STATUSES
+    // ==================================================
+
     const allowedStatuses = [
         "Pending",
         "In Progress",
@@ -373,6 +428,10 @@ const updateComplaintStatus = (req, res) => {
             message: "Invalid complaint status"
         });
     }
+
+    // ==================================================
+    // UPDATE DATABASE
+    // ==================================================
 
     const sql = `
         UPDATE complaints
@@ -394,7 +453,8 @@ const updateComplaintStatus = (req, res) => {
 
                 return res.status(500).json({
                     success: false,
-                    message: "Failed to update complaint status"
+                    message:
+                        "Failed to update complaint status"
                 });
             }
 
@@ -407,14 +467,22 @@ const updateComplaintStatus = (req, res) => {
             }
 
             return res.json({
+
                 success: true,
-                message: "Complaint status updated successfully",
-                complaint_id: complaint_id,
-                status: status
+
+                message:
+                    "Complaint status updated successfully",
+
+                complaint_id:
+                    complaint_id,
+
+                status:
+                    status
             });
         }
     );
 };
+
 
 // ==================================================
 // GET ALL COMPLAINTS - OFFICIAL
@@ -450,7 +518,8 @@ const getAllComplaints = (req, res) => {
 
                 return res.status(500).json({
                     success: false,
-                    message: "Failed to fetch complaints"
+                    message:
+                        "Failed to fetch complaints"
                 });
             }
 
@@ -461,15 +530,20 @@ const getAllComplaints = (req, res) => {
         }
     );
 };
+
+
 // ==================================================
 // EXPORT
 // ==================================================
 
 module.exports = {
+
     submitComplaint,
+
     getMyComplaints,
+
     getAllComplaints,
+
     updateComplaintStatus
-    
 
 };
