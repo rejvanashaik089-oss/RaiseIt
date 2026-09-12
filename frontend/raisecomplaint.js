@@ -39,27 +39,19 @@ document.addEventListener("DOMContentLoaded", function () {
     /* -----------------------------------------
        UPLOAD PHOTO
        ----------------------------------------- */
+if (uploadInput) {
+    uploadInput.addEventListener("change", function (event) {
 
-    if (uploadInput) {
+        event.preventDefault();
+        event.stopPropagation();
 
-        uploadInput.addEventListener(
-            "change",
-            function () {
+        if (this.files && this.files.length > 0) {
+            console.log("Photo selected:", this.files[0].name);
+            handlePhoto(this.files[0]);
+        }
 
-                if (
-                    this.files &&
-                    this.files.length > 0
-                ) {
-
-                    handlePhoto(this.files[0]);
-
-                }
-
-            }
-        );
-
-    }
-
+    });
+}
 
     /* -----------------------------------------
        CAMERA INPUT
@@ -467,13 +459,47 @@ function handlePhoto(file) {
     startAIProcessing(file);
 
 }
+function showSelectedPhoto(file) {
+
+    const preview =
+        document.getElementById("previewImage");
+
+    const photoPreview =
+        document.getElementById("photoPreview");
+
+    const complaintDetails =
+        document.getElementById("complaintDetails");
+
+    if (preview) {
+
+        const imageURL =
+            URL.createObjectURL(file);
+
+        preview.src = imageURL;
+
+        preview.style.display = "block";
+    }
+
+    if (photoPreview) {
+
+        photoPreview.style.display =
+            "block";
+    }
+
+    if (complaintDetails) {
+
+        complaintDetails.style.display =
+            "flex";
+    }
+
+}
 
 
 /* =========================================================
    SHOW PHOTO
    ========================================================= */
 
-function showSelectedPhoto(file) {
+/*function showSelectedPhoto(file) {
 
     const preview =
         document.getElementById("previewImage");
@@ -514,7 +540,7 @@ function showSelectedPhoto(file) {
 
 }
 
-
+*/
 /* =========================================================
    REMOVE PHOTO
    ========================================================= */
@@ -2109,12 +2135,12 @@ window.closeCamera =
 window.openUpload =
     openUpload;
 
-window.handlePhoto =
+/*window.handlePhoto =
     handlePhoto;
 
 window.showSelectedPhoto =
     showSelectedPhoto;
-
+*/
 window.removePhoto =
     removePhoto;
 
