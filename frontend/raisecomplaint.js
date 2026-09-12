@@ -1,70 +1,33 @@
 /* =========================================================
    RAISE IT - COMPLAINT JAVASCRIPT
-   Camera + Upload + GPS + Gemini AI + Complaint Submit
+   Matches new.html + current Node.js/MariaDB backend
    ========================================================= */
 
 
 /* =========================================================
-   BACKEND
-========================================================= */
-
-const RAISE_IT_API_URL = "http://localhost:5000";
-
-
-/* =========================================================
    GLOBAL VARIABLES
-========================================================= */
+   ========================================================= */
 
 let cameraStream = null;
 let selectedPhoto = null;
 let selectedLocation = null;
 
-let aiProblemType = null;
-let aiDescription = null;
-let aiProcessing = false;
+let geminiAnalysis = {
+    problem_type: "Other",
+    description: ""
+};
+
+let aiAnalysisCompleted = false;
+let aiAnalysisRunning = false;
 
 
 /* =========================================================
    PAGE LOAD
-========================================================= */
+   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    console.log("====================================");
     console.log("RaiseIt complaint page loaded");
-    console.log("====================================");
-
-
-    /* =====================================================
-       GET ELEMENTS
-    ===================================================== */
-
-    const cameraButton =
-        document.getElementById("cameraButton");
-
-    const uploadButton =
-        document.getElementById("uploadButton");
-
-    const captureButton =
-        document.getElementById("captureButton");
-
-    const cancelCameraButton =
-        document.getElementById("cancelCameraButton");
-
-    const removePhotoButton =
-        document.getElementById("removePhotoButton");
-
-    const enterLocationButton =
-        document.getElementById("enterLocationBtn");
-
-    const saveManualLocationButton =
-        document.getElementById("saveManualLocationBtn");
-
-    const cancelManualLocationButton =
-        document.getElementById("cancelManualLocationBtn");
-
-    const submitComplaintButton =
-        document.getElementById("submitComplaintBtn");
 
     const uploadInput =
         document.getElementById("uploadInput");
@@ -73,413 +36,108 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("cameraInput");
 
 
-    /* =====================================================
-       CAMERA BUTTON
-    ===================================================== */
-
-    if (cameraButton) {
-
-        cameraButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            console.log("Camera button clicked.");
-
-            openCamera();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       UPLOAD BUTTON
-    ===================================================== */
-
-    if (uploadButton) {
-
-        uploadButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            console.log("Upload button clicked.");
-
-            openUpload();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       CAMERA CAPTURE
-    ===================================================== */
-
-    if (captureButton) {
-
-        captureButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            takeCameraPhoto();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       CAMERA CANCEL
-    ===================================================== */
-
-    if (cancelCameraButton) {
-
-        cancelCameraButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            closeCamera();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       REMOVE PHOTO
-    ===================================================== */
-
-    if (removePhotoButton) {
-
-        removePhotoButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            removePhoto();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       MANUAL LOCATION
-    ===================================================== */
-
-    if (enterLocationButton) {
-
-        enterLocationButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            showManualLocation();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       SAVE MANUAL LOCATION
-    ===================================================== */
-
-    if (saveManualLocationButton) {
-
-        saveManualLocationButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            saveManualLocation();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       CANCEL MANUAL LOCATION
-    ===================================================== */
-
-    if (cancelManualLocationButton) {
-
-        cancelManualLocationButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            closeManualLocation();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       SUBMIT
-    ===================================================== */
-
-    if (submitComplaintButton) {
-
-        submitComplaintButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            submitComplaint();
-
-        }, false);
-
-    }
-
-
-    /* =====================================================
-       UPLOAD INPUT
-    ===================================================== */
+    /* -----------------------------------------
+       UPLOAD PHOTO
+       ----------------------------------------- */
 
     if (uploadInput) {
 
-        uploadInput.addEventListener("change", function (event) {
+        uploadInput.addEventListener(
+            "change",
+            function () {
 
-            console.log("====================================");
-            console.log("UPLOAD CHANGE EVENT");
-            console.log("====================================");
+                if (
+                    this.files &&
+                    this.files.length > 0
+                ) {
 
-            event.preventDefault();
-            event.stopImmediatePropagation();
+                    handlePhoto(this.files[0]);
 
-            const input = event.target;
-
-            if (
-                !input.files ||
-                input.files.length === 0
-            ) {
-
-                console.log("No file selected.");
-
-                return;
+                }
 
             }
-
-
-            const file =
-                input.files[0];
-
-
-            console.log(
-                "Selected file:",
-                file.name
-            );
-
-            console.log(
-                "File size:",
-                file.size
-            );
-
-            console.log(
-                "File type:",
-                file.type
-            );
-
-
-            handlePhoto(file);
-
-        }, false);
+        );
 
     }
 
 
-    /* =====================================================
+    /* -----------------------------------------
        CAMERA INPUT
-       Fallback for devices where native camera is needed
-    ===================================================== */
+       Mobile camera fallback
+       ----------------------------------------- */
 
     if (cameraInput) {
 
-        cameraInput.addEventListener("change", function (event) {
+        cameraInput.addEventListener(
+            "change",
+            function () {
 
-            console.log("Camera input changed.");
+                if (
+                    this.files &&
+                    this.files.length > 0
+                ) {
 
-            event.preventDefault();
-            event.stopImmediatePropagation();
+                    handlePhoto(this.files[0]);
 
-            const input = event.target;
-
-            if (
-                !input.files ||
-                input.files.length === 0
-            ) {
-
-                return;
+                }
 
             }
-
-
-            const file =
-                input.files[0];
-
-
-            console.log(
-                "Camera input file:",
-                file.name
-            );
-
-
-            handlePhoto(file);
-
-        }, false);
+        );
 
     }
-
-
-    console.log(
-        "RaiseIt complaint JavaScript initialized."
-    );
 
 });
 
 
 /* =========================================================
    OPEN CAMERA
-========================================================= */
+   ========================================================= */
 
 async function openCamera() {
-
-    console.log("====================================");
-    console.log("OPENING CAMERA");
-    console.log("====================================");
-
 
     const cameraBox =
         document.getElementById("cameraBox");
 
-    const cameraVideo =
+    const video =
         document.getElementById("cameraVideo");
 
 
-    if (!cameraBox || !cameraVideo) {
+    if (!cameraBox || !video) {
 
-        console.error(
-            "Camera elements are missing."
-        );
-
-        alert(
-            "Camera section is not available."
-        );
+        alert("Camera section is not available.");
 
         return;
 
     }
 
 
-    /* =====================================================
-       CLOSE OLD CAMERA
-    ===================================================== */
+    /* Stop previous stream */
 
     closeCamera();
 
 
-    /* =====================================================
-       CHECK CAMERA API
-    ===================================================== */
-
-    if (
-        !navigator.mediaDevices ||
-        !navigator.mediaDevices.getUserMedia
-    ) {
-
-        console.error(
-            "getUserMedia is not supported."
-        );
-
-        alert(
-            "Camera is not supported by this browser."
-        );
-
-        return;
-
-    }
-
-
     try {
 
-        /* =================================================
-           CHECK AVAILABLE DEVICES
-        ================================================= */
-
-        console.log(
-            "Checking camera devices..."
-        );
-
-
-        const devices =
-            await navigator.mediaDevices.enumerateDevices();
-
-
-        const cameras =
-            devices.filter(function (device) {
-
-                return device.kind === "videoinput";
-
-            });
-
-
-        console.log(
-            "Camera devices found:",
-            cameras.length
-        );
-
-
-        console.log(
-            "Camera devices:",
-            cameras
-        );
-
-
-        /* =================================================
-           NO CAMERA
-        ================================================= */
-
-        if (cameras.length === 0) {
-
-            console.error(
-                "Browser reports ZERO camera devices."
-            );
-
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
 
             alert(
-                "No camera is currently detected by the browser.\n\n" +
-                "Please check your camera and browser permissions."
+                "Camera is not supported by this browser."
             );
-
 
             return;
 
         }
 
 
-        /* =================================================
-           REQUEST CAMERA
-        ================================================= */
-
-        console.log(
-            "Requesting camera permission..."
-        );
-
-
         cameraStream =
             await navigator.mediaDevices.getUserMedia({
 
                 video: {
-                    deviceId: {
-                        exact:
-                            cameras[0].deviceId
+                    facingMode: {
+                        ideal: "environment"
                     }
                 },
 
@@ -488,56 +146,19 @@ async function openCamera() {
             });
 
 
-        console.log(
-            "Camera permission granted."
-        );
-
-
-        /* =================================================
-           CONNECT STREAM TO VIDEO
-        ================================================= */
-
-        cameraVideo.srcObject =
+        video.srcObject =
             cameraStream;
 
-
-        cameraVideo.autoplay =
-            true;
-
-        cameraVideo.playsInline =
-            true;
-
-
-        /* =================================================
-           SHOW CAMERA
-        ================================================= */
 
         cameraBox.style.display =
             "block";
 
 
-        /* =================================================
-           PLAY VIDEO
-        ================================================= */
-
-        try {
-
-            await cameraVideo.play();
-
-        }
-
-        catch (playError) {
-
-            console.warn(
-                "Video play warning:",
-                playError
-            );
-
-        }
+        await video.play();
 
 
         console.log(
-            "Camera opened successfully."
+            "Camera opened successfully"
         );
 
     }
@@ -545,142 +166,39 @@ async function openCamera() {
     catch (error) {
 
         console.error(
-            "===================================="
-        );
-
-        console.error(
-            "CAMERA ERROR"
-        );
-
-        console.error(
-            "Error name:",
-            error.name
-        );
-
-        console.error(
-            "Error message:",
-            error.message
-        );
-
-        console.error(
+            "Camera error:",
             error
         );
 
-        console.error(
-            "===================================="
-        );
-
-
-        /* =================================================
-           STOP PARTIAL STREAM
-        ================================================= */
-
-        if (cameraStream) {
-
-            cameraStream
-                .getTracks()
-                .forEach(function (track) {
-
-                    track.stop();
-
-                });
-
-            cameraStream =
-                null;
-
-        }
-
-
-        cameraVideo.srcObject =
-            null;
-
-
-        cameraBox.style.display =
-            "none";
-
-
-        /* =================================================
-           CAMERA NOT FOUND
-        ================================================= */
 
         if (
-            error.name === "NotFoundError" ||
-            error.name === "DevicesNotFoundError"
+            error.name === "NotAllowedError"
         ) {
 
             alert(
-                "The browser cannot find a usable camera.\n\n" +
-                "Please check your camera connection and browser permissions."
+                "Camera permission was denied. " +
+                "Please allow camera permission."
             );
-
-            return;
 
         }
 
-
-        /* =================================================
-           PERMISSION DENIED
-        ================================================= */
-
-        if (
-            error.name === "NotAllowedError" ||
-            error.name === "PermissionDeniedError"
+        else if (
+            error.name === "NotFoundError"
         ) {
 
             alert(
-                "Camera permission was denied.\n\n" +
-                "Please allow camera permission in the browser."
+                "No camera was found."
             );
-
-            return;
 
         }
 
-
-        /* =================================================
-           CAMERA BUSY
-        ================================================= */
-
-        if (
-            error.name === "NotReadableError"
-        ) {
+        else {
 
             alert(
-                "The camera is already being used by another application.\n\n" +
-                "Close other applications using the camera and try again."
+                "Unable to open camera."
             );
 
-            return;
-
         }
-
-
-        /* =================================================
-           SECURITY ERROR
-        ================================================= */
-
-        if (
-            error.name === "SecurityError"
-        ) {
-
-            alert(
-                "The browser blocked camera access.\n\n" +
-                "Please use localhost or HTTPS and allow camera permission."
-            );
-
-            return;
-
-        }
-
-
-        /* =================================================
-           OTHER ERROR
-        ================================================= */
-
-        alert(
-            "Unable to open the camera.\n\n" +
-            error.message
-        );
 
     }
 
@@ -688,25 +206,16 @@ async function openCamera() {
 
 
 /* =========================================================
-   TAKE CAMERA PHOTO
-========================================================= */
+   CAPTURE CAMERA PHOTO
+   ========================================================= */
 
 function takeCameraPhoto() {
 
-    console.log(
-        "Capturing camera photo..."
-    );
-
-
     const video =
-        document.getElementById(
-            "cameraVideo"
-        );
+        document.getElementById("cameraVideo");
 
     const canvas =
-        document.getElementById(
-            "cameraCanvas"
-        );
+        document.getElementById("cameraCanvas");
 
 
     if (!video || !canvas) {
@@ -720,28 +229,19 @@ function takeCameraPhoto() {
     }
 
 
-    /* =====================================================
-       CAMERA READY CHECK
-    ===================================================== */
-
     if (
         !video.videoWidth ||
         !video.videoHeight
     ) {
 
         alert(
-            "Camera is not ready yet.\n\n" +
-            "Please wait a moment and try again."
+            "Camera is not ready. Please wait."
         );
 
         return;
 
     }
 
-
-    /* =====================================================
-       CANVAS SIZE
-    ===================================================== */
 
     canvas.width =
         video.videoWidth;
@@ -754,21 +254,6 @@ function takeCameraPhoto() {
         canvas.getContext("2d");
 
 
-    if (!context) {
-
-        alert(
-            "Unable to capture photo."
-        );
-
-        return;
-
-    }
-
-
-    /* =====================================================
-       DRAW VIDEO FRAME
-    ===================================================== */
-
     context.drawImage(
         video,
         0,
@@ -778,12 +263,7 @@ function takeCameraPhoto() {
     );
 
 
-    /* =====================================================
-       CONVERT TO IMAGE
-    ===================================================== */
-
     canvas.toBlob(
-
         function (blob) {
 
             if (!blob) {
@@ -804,16 +284,9 @@ function takeCameraPhoto() {
                     Date.now() +
                     ".jpg",
                     {
-                        type:
-                            "image/jpeg"
+                        type: "image/jpeg"
                     }
                 );
-
-
-            console.log(
-                "Camera photo created:",
-                file.name
-            );
 
 
             handlePhoto(file);
@@ -821,11 +294,8 @@ function takeCameraPhoto() {
             closeCamera();
 
         },
-
         "image/jpeg",
-
         0.90
-
     );
 
 }
@@ -833,14 +303,9 @@ function takeCameraPhoto() {
 
 /* =========================================================
    CLOSE CAMERA
-========================================================= */
+   ========================================================= */
 
 function closeCamera() {
-
-    console.log(
-        "Closing camera..."
-    );
-
 
     if (cameraStream) {
 
@@ -860,14 +325,10 @@ function closeCamera() {
 
 
     const video =
-        document.getElementById(
-            "cameraVideo"
-        );
+        document.getElementById("cameraVideo");
 
 
     if (video) {
-
-        video.pause();
 
         video.srcObject =
             null;
@@ -876,9 +337,7 @@ function closeCamera() {
 
 
     const cameraBox =
-        document.getElementById(
-            "cameraBox"
-        );
+        document.getElementById("cameraBox");
 
 
     if (cameraBox) {
@@ -893,26 +352,15 @@ function closeCamera() {
 
 /* =========================================================
    OPEN UPLOAD
-========================================================= */
+   ========================================================= */
 
 function openUpload() {
 
-    console.log("====================================");
-    console.log("Opening photo upload...");
-    console.log("====================================");
-
-
     const uploadInput =
-        document.getElementById(
-            "uploadInput"
-        );
+        document.getElementById("uploadInput");
 
 
     if (!uploadInput) {
-
-        console.error(
-            "uploadInput was not found."
-        );
 
         alert(
             "Upload input was not found."
@@ -923,48 +371,14 @@ function openUpload() {
     }
 
 
-    /*
-     * Clear previous selection.
-     *
-     * This allows the same image to be selected again.
-     */
-
-    uploadInput.value =
-        "";
-
-
-    /*
-     * IMPORTANT:
-     *
-     * Do NOT submit a form.
-     * Do NOT use cameraInput.
-     */
-
-    try {
-
-        uploadInput.click();
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "Unable to open file picker:",
-            error
-        );
-
-        alert(
-            "Unable to open photo picker."
-        );
-
-    }
+    uploadInput.click();
 
 }
 
 
 /* =========================================================
    HANDLE PHOTO
-========================================================= */
+   ========================================================= */
 
 function handlePhoto(file) {
 
@@ -975,29 +389,9 @@ function handlePhoto(file) {
     }
 
 
-    console.log("====================================");
-
-    console.log(
-        "Photo selected:",
-        file.name
-    );
-
-    console.log(
-        "Photo size:",
-        file.size
-    );
-
-    console.log(
-        "Photo type:",
-        file.type
-    );
-
-    console.log("====================================");
-
-
-    /* =====================================================
-       IMAGE CHECK
-    ===================================================== */
+    /* -----------------------------------------
+       Check file type
+       ----------------------------------------- */
 
     if (
         !file.type ||
@@ -1013,13 +407,12 @@ function handlePhoto(file) {
     }
 
 
-    /* =====================================================
-       SIZE CHECK
-    ===================================================== */
+    /* -----------------------------------------
+       Maximum 5 MB
+       ----------------------------------------- */
 
     if (
-        file.size >
-        5 * 1024 * 1024
+        file.size > 5 * 1024 * 1024
     ) {
 
         alert(
@@ -1031,45 +424,45 @@ function handlePhoto(file) {
     }
 
 
-    /* =====================================================
-       SAVE PHOTO
-    ===================================================== */
-
     selectedPhoto =
         file;
 
 
-    /* =====================================================
-       RESET AI
-    ===================================================== */
+    /* Reset old AI result */
 
-    aiProblemType =
-        null;
+    geminiAnalysis = {
+        problem_type: "Other",
+        description: ""
+    };
 
-    aiDescription =
-        null;
+    aiAnalysisCompleted =
+        false;
 
-    aiProcessing =
-        true;
+    aiAnalysisRunning =
+        false;
 
 
-    /* =====================================================
-       SHOW PHOTO
-    ===================================================== */
+    console.log(
+        "Photo selected:",
+        file.name
+    );
+
+
+    /* Show preview */
 
     showSelectedPhoto(file);
 
 
-    /* =====================================================
-       START GPS
-    ===================================================== */
+    /* -----------------------------------------
+       Start GPS automatically
+       ----------------------------------------- */
 
     startAutomaticLocation();
 
 
-    /* =====================================================
-       START GEMINI
-    ===================================================== */
+    /* -----------------------------------------
+       Start AI processing
+       ----------------------------------------- */
 
     startAIProcessing(file);
 
@@ -1077,49 +470,28 @@ function handlePhoto(file) {
 
 
 /* =========================================================
-   SHOW SELECTED PHOTO
-========================================================= */
+   SHOW PHOTO
+   ========================================================= */
 
 function showSelectedPhoto(file) {
 
     const preview =
-        document.getElementById(
-            "previewImage"
-        );
+        document.getElementById("previewImage");
 
     const photoPreview =
-        document.getElementById(
-            "photoPreview"
-        );
+        document.getElementById("photoPreview");
 
     const complaintDetails =
-        document.getElementById(
-            "complaintDetails"
-        );
+        document.getElementById("complaintDetails");
 
 
     if (preview) {
-
-        if (
-            preview.dataset.objectUrl
-        ) {
-
-            URL.revokeObjectURL(
-                preview.dataset.objectUrl
-            );
-
-        }
-
 
         const imageURL =
             URL.createObjectURL(file);
 
 
         preview.src =
-            imageURL;
-
-
-        preview.dataset.objectUrl =
             imageURL;
 
     }
@@ -1145,14 +517,9 @@ function showSelectedPhoto(file) {
 
 /* =========================================================
    REMOVE PHOTO
-========================================================= */
+   ========================================================= */
 
 function removePhoto() {
-
-    console.log(
-        "Removing photo..."
-    );
-
 
     selectedPhoto =
         null;
@@ -1160,57 +527,36 @@ function removePhoto() {
     selectedLocation =
         null;
 
-    aiProblemType =
-        null;
 
-    aiDescription =
-        null;
+    geminiAnalysis = {
+        problem_type: "Other",
+        description: ""
+    };
 
-    aiProcessing =
+    aiAnalysisCompleted =
+        false;
+
+    aiAnalysisRunning =
         false;
 
 
     const preview =
-        document.getElementById(
-            "previewImage"
-        );
+        document.getElementById("previewImage");
 
     const photoPreview =
-        document.getElementById(
-            "photoPreview"
-        );
+        document.getElementById("photoPreview");
 
     const complaintDetails =
-        document.getElementById(
-            "complaintDetails"
-        );
+        document.getElementById("complaintDetails");
 
     const uploadInput =
-        document.getElementById(
-            "uploadInput"
-        );
+        document.getElementById("uploadInput");
 
     const cameraInput =
-        document.getElementById(
-            "cameraInput"
-        );
+        document.getElementById("cameraInput");
 
 
     if (preview) {
-
-        if (
-            preview.dataset.objectUrl
-        ) {
-
-            URL.revokeObjectURL(
-                preview.dataset.objectUrl
-            );
-
-            preview.dataset.objectUrl =
-                "";
-
-        }
-
 
         preview.src =
             "";
@@ -1250,43 +596,60 @@ function removePhoto() {
     }
 
 
-    closeCamera();
+    console.log(
+        "Photo removed"
+    );
 
 }
 
 
 /* =========================================================
-   GEMINI AI
-========================================================= */
+   AI PROCESSING
+   ========================================================= */
 
 async function startAIProcessing(file) {
 
-    console.log("====================================");
-    console.log("Sending photo to Gemini...");
-    console.log("File:", file.name);
-    console.log("====================================");
+    if (!file) {
+
+        return;
+
+    }
+
+
+    /* Prevent duplicate AI requests */
+
+    if (aiAnalysisRunning) {
+
+        console.log(
+            "AI analysis is already running."
+        );
+
+        return;
+
+    }
+
+
+    aiAnalysisRunning =
+        true;
+
+    aiAnalysisCompleted =
+        false;
 
 
     const problemType =
-        document.getElementById(
-            "aiProblemType"
-        );
+        document.getElementById("aiProblemType");
 
     const problemStatus =
-        document.getElementById(
-            "aiProblemStatus"
-        );
+        document.getElementById("aiProblemStatus");
 
-    const descriptionElement =
-        document.getElementById(
-            "aiDescription"
-        );
+    const aiDescription =
+        document.getElementById("aiDescription");
 
 
     if (problemType) {
 
         problemType.textContent =
-            "Analyzing...";
+            "Analyzing photo...";
 
     }
 
@@ -1294,78 +657,49 @@ async function startAIProcessing(file) {
     if (problemStatus) {
 
         problemStatus.textContent =
-            "Gemini AI is analyzing the photo";
+            "Gemini AI is analyzing the uploaded image";
 
     }
 
 
-    if (descriptionElement) {
+    if (aiDescription) {
 
-        descriptionElement.textContent =
-            "Please wait while AI identifies the problem.";
+        aiDescription.textContent =
+            "Please wait while Gemini analyzes the problem...";
 
     }
-
-
-    const formData =
-        new FormData();
-
-
-    formData.append(
-        "photo",
-        file
-    );
 
 
     try {
 
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "photo",
+            file
+        );
+
+
         const response =
             await fetch(
-                RAISE_IT_API_URL +
-                "/api/complaints/analyze",
+                "http://localhost:5000/api/ai/analyze-photo",
                 {
-                    method:
-                        "POST",
-
-                    body:
-                        formData
+                    method: "POST",
+                    body: formData
                 }
             );
 
 
-        console.log(
-            "Gemini endpoint status:",
-            response.status
-        );
-
-
-        const text =
-            await response.text();
+        const data =
+            await response.json();
 
 
         console.log(
-            "Gemini raw response:",
-            text
+            "FULL GEMINI BACKEND RESPONSE:",
+            data
         );
-
-
-        let data;
-
-
-        try {
-
-            data =
-                JSON.parse(text);
-
-        }
-
-        catch (error) {
-
-            throw new Error(
-                "Backend returned invalid JSON."
-            );
-
-        }
 
 
         if (
@@ -1375,102 +709,127 @@ async function startAIProcessing(file) {
 
             throw new Error(
                 data.message ||
-                data.error ||
-                "Gemini analysis failed."
+                "Gemini analysis failed"
             );
 
         }
 
 
-        aiProblemType =
-            data.problem_type ||
-            "Other";
+        /*
+           Backend response should be:
+
+           {
+             success: true,
+             analysis: {
+               problem_type: "Drainage",
+               description: "..."
+             }
+           }
+        */
+
+        const analysis =
+            data.analysis || {};
 
 
-        aiDescription =
-            data.description ||
-            "Problem detected from uploaded photo.";
+        /* -----------------------------------------
+           SAVE AI RESULT
+           ----------------------------------------- */
+
+        geminiAnalysis = {
+
+            problem_type:
+                analysis.problem_type ||
+                "Other",
+
+            description:
+                analysis.description ||
+                ""
+
+        };
+
+
+        aiAnalysisCompleted =
+            true;
 
 
         console.log(
-            "AI Problem Type:",
-            aiProblemType
+            "Gemini analysis result:",
+            geminiAnalysis
         );
 
 
-        console.log(
-            "AI Description:",
-            aiDescription
-        );
-
+        /* -----------------------------------------
+           DISPLAY AI PROBLEM TYPE
+           ----------------------------------------- */
 
         if (problemType) {
 
             problemType.textContent =
-                aiProblemType;
+                geminiAnalysis.problem_type;
 
         }
 
+
+        /* -----------------------------------------
+           DISPLAY AI STATUS
+           ----------------------------------------- */
 
         if (problemStatus) {
 
             problemStatus.textContent =
-                "AI detection completed";
+                "AI analysis completed";
 
         }
 
 
-        if (descriptionElement) {
+        /* -----------------------------------------
+           DISPLAY AI DESCRIPTION
+           ----------------------------------------- */
 
-            descriptionElement.textContent =
-                aiDescription;
+        if (aiDescription) {
+
+            aiDescription.textContent =
+                geminiAnalysis.description ||
+                "No description was generated.";
 
         }
-
-
-        aiProcessing =
-            false;
-
-
-        console.log(
-            "Gemini AI analysis completed successfully."
-        );
 
     }
 
     catch (error) {
 
         console.error(
-            "===================================="
-        );
-
-        console.error(
-            "AI PROCESSING ERROR"
-        );
-
-        console.error(
+            "Gemini photo analysis error:",
             error
         );
 
-        console.error(
-            "===================================="
-        );
+
+        /*
+           Fallback result
+
+           The complaint can still be submitted,
+           but category becomes Other.
+        */
+
+        geminiAnalysis = {
+
+            problem_type:
+                "Other",
+
+            description:
+                ""
+
+        };
 
 
-        aiProblemType =
-            null;
-
-        aiDescription =
-            null;
-
-        aiProcessing =
-            false;
+        aiAnalysisCompleted =
+            true;
 
 
         if (problemType) {
 
             problemType.textContent =
-                "Unable to detect";
+                "Other";
 
         }
 
@@ -1478,23 +837,25 @@ async function startAIProcessing(file) {
         if (problemStatus) {
 
             problemStatus.textContent =
-                "AI detection failed";
+                "AI analysis unavailable";
 
         }
 
 
-        if (descriptionElement) {
+        if (aiDescription) {
 
-            descriptionElement.textContent =
-                "Unable to analyze this photo.";
+            aiDescription.textContent =
+                "AI analysis could not be completed. " +
+                "You can continue with a manual description.";
 
         }
 
+    }
 
-        alert(
-            "AI could not analyze this photo.\n\n" +
-            error.message
-        );
+    finally {
+
+        aiAnalysisRunning =
+            false;
 
     }
 
@@ -1502,40 +863,25 @@ async function startAIProcessing(file) {
 
 
 /* =========================================================
-   GPS
-========================================================= */
+   GPS LOCATION
+   ========================================================= */
 
 function startAutomaticLocation() {
 
-    console.log(
-        "Starting GPS..."
-    );
-
-
     const locationName =
-        document.getElementById(
-            "locationName"
-        );
+        document.getElementById("locationName");
 
     const locationDetails =
-        document.getElementById(
-            "locationDetails"
-        );
+        document.getElementById("locationDetails");
 
-    const enterLocationButton =
-        document.getElementById(
-            "enterLocationBtn"
-        );
+    const enterLocationBtn =
+        document.getElementById("enterLocationBtn");
 
     const latitudeInput =
-        document.getElementById(
-            "latitude"
-        );
+        document.getElementById("latitude");
 
     const longitudeInput =
-        document.getElementById(
-            "longitude"
-        );
+        document.getElementById("longitude");
 
 
     if (locationName) {
@@ -1556,12 +902,29 @@ function startAutomaticLocation() {
 
     if (!navigator.geolocation) {
 
-        console.warn(
-            "Geolocation is not supported."
-        );
+        if (locationName) {
+
+            locationName.textContent =
+                "GPS not supported";
+
+        }
 
 
-        showManualLocationButton();
+        if (locationDetails) {
+
+            locationDetails.textContent =
+                "Please enter location manually.";
+
+        }
+
+
+        if (enterLocationBtn) {
+
+            enterLocationBtn.style.display =
+                "inline-block";
+
+        }
+
 
         return;
 
@@ -1582,34 +945,7 @@ function startAutomaticLocation() {
                 position.coords.accuracy;
 
 
-            console.log(
-                "GPS latitude:",
-                latitude
-            );
-
-            console.log(
-                "GPS longitude:",
-                longitude
-            );
-
-            console.log(
-                "GPS accuracy:",
-                accuracy,
-                "meters"
-            );
-
-
             if (accuracy > 1000) {
-
-                console.warn(
-                    "GPS accuracy too low:",
-                    accuracy
-                );
-
-
-                selectedLocation =
-                    null;
-
 
                 if (locationName) {
 
@@ -1627,12 +963,39 @@ function startAutomaticLocation() {
                 }
 
 
-                showManualLocationButton();
+                if (enterLocationBtn) {
+
+                    enterLocationBtn.style.display =
+                        "inline-block";
+
+                }
+
 
                 return;
 
             }
 
+
+            console.log(
+                "GPS latitude:",
+                latitude
+            );
+
+            console.log(
+                "GPS longitude:",
+                longitude
+            );
+
+            console.log(
+                "GPS accuracy:",
+                accuracy,
+                "meters"
+            );
+
+
+            /* -----------------------------------------
+               SAVE GPS LOCATION
+               ----------------------------------------- */
 
             selectedLocation = {
 
@@ -1654,6 +1017,10 @@ function startAutomaticLocation() {
             };
 
 
+            /* -----------------------------------------
+               Hidden inputs
+               ----------------------------------------- */
+
             if (latitudeInput) {
 
                 latitudeInput.value =
@@ -1669,6 +1036,10 @@ function startAutomaticLocation() {
 
             }
 
+
+            /* -----------------------------------------
+               Display GPS
+               ----------------------------------------- */
 
             if (locationName) {
 
@@ -1686,23 +1057,22 @@ function startAutomaticLocation() {
             }
 
 
-            if (enterLocationButton) {
+            if (enterLocationBtn) {
 
-                enterLocationButton.style.display =
+                enterLocationBtn.style.display =
                     "none";
 
             }
 
 
-            /* =================================================
-               REVERSE LOCATION
-            ================================================= */
+            /* -----------------------------------------
+               Reverse geocoding
+               ----------------------------------------- */
 
             try {
 
                 const url =
-                    RAISE_IT_API_URL +
-                    "/api/location/reverse" +
+                    "http://localhost:5000/api/location/reverse" +
                     "?lat=" +
                     encodeURIComponent(latitude) +
                     "&lon=" +
@@ -1716,7 +1086,7 @@ function startAutomaticLocation() {
                 if (!response.ok) {
 
                     throw new Error(
-                        "Location lookup failed."
+                        "Location lookup failed"
                     );
 
                 }
@@ -1804,9 +1174,7 @@ function startAutomaticLocation() {
                     }
 
 
-                    if (
-                        !readableLocation
-                    ) {
+                    if (!readableLocation) {
 
                         readableLocation =
                             data.display_name ||
@@ -1831,6 +1199,45 @@ function startAutomaticLocation() {
 
                         locationDetails.textContent =
                             "GPS location detected automatically";
+
+                    }
+
+                }
+
+
+                console.log(
+                    "Address:",
+                    data
+                );
+
+
+                if (
+                    data &&
+                    data.display_name
+                ) {
+
+                    selectedLocation.address =
+                        data.display_name;
+
+
+                    if (locationName) {
+
+                        locationName.textContent =
+                            data.display_name;
+
+                    }
+
+
+                    if (locationDetails) {
+
+                        locationDetails.textContent =
+                            "GPS: " +
+                            latitude.toFixed(6) +
+                            ", " +
+                            longitude.toFixed(6) +
+                            " | Accuracy: " +
+                            Math.round(accuracy) +
+                            " m";
 
                     }
 
@@ -1875,21 +1282,21 @@ function startAutomaticLocation() {
                 if (error.code === 1) {
 
                     locationDetails.textContent =
-                        "Location permission denied.";
+                        "Location permission denied. Please allow GPS.";
 
                 }
 
                 else if (error.code === 2) {
 
                     locationDetails.textContent =
-                        "Location unavailable.";
+                        "Location unavailable. Please turn on GPS.";
 
                 }
 
                 else if (error.code === 3) {
 
                     locationDetails.textContent =
-                        "Location request timed out.";
+                        "Location request timed out. Please try again.";
 
                 }
 
@@ -1903,12 +1310,18 @@ function startAutomaticLocation() {
             }
 
 
-            showManualLocationButton();
+            if (enterLocationBtn) {
+
+                enterLocationBtn.style.display =
+                    "inline-block";
+
+            }
 
         },
 
 
         {
+
             enableHighAccuracy:
                 true,
 
@@ -1917,6 +1330,7 @@ function startAutomaticLocation() {
 
             maximumAge:
                 0
+
         }
 
     );
@@ -1925,37 +1339,24 @@ function startAutomaticLocation() {
 
 
 /* =========================================================
-   SHOW MANUAL LOCATION BUTTON
-========================================================= */
+   GET LOCATION
+   ========================================================= */
 
-function showManualLocationButton() {
+function getLocation() {
 
-    const button =
-        document.getElementById(
-            "enterLocationBtn"
-        );
-
-
-    if (button) {
-
-        button.style.display =
-            "inline-block";
-
-    }
+    startAutomaticLocation();
 
 }
 
 
 /* =========================================================
    SHOW MANUAL LOCATION
-========================================================= */
+   ========================================================= */
 
 function showManualLocation() {
 
     const box =
-        document.getElementById(
-            "manualLocationBox"
-        );
+        document.getElementById("manualLocationBox");
 
 
     if (box) {
@@ -1969,47 +1370,19 @@ function showManualLocation() {
 
 
 /* =========================================================
-   CLOSE MANUAL LOCATION
-========================================================= */
-
-function closeManualLocation() {
-
-    const box =
-        document.getElementById(
-            "manualLocationBox"
-        );
-
-
-    if (box) {
-
-        box.style.display =
-            "none";
-
-    }
-
-}
-
-
-/* =========================================================
    SAVE MANUAL LOCATION
-========================================================= */
+   ========================================================= */
 
 function saveManualLocation() {
 
     const area =
-        document.getElementById(
-            "manualArea"
-        );
+        document.getElementById("manualArea");
 
     const district =
-        document.getElementById(
-            "manualDistrict"
-        );
+        document.getElementById("manualDistrict");
 
     const state =
-        document.getElementById(
-            "manualState"
-        );
+        document.getElementById("manualState");
 
 
     const areaValue =
@@ -2064,15 +1437,13 @@ function saveManualLocation() {
     };
 
 
+    /* Clear GPS values */
+
     const latitudeInput =
-        document.getElementById(
-            "latitude"
-        );
+        document.getElementById("latitude");
 
     const longitudeInput =
-        document.getElementById(
-            "longitude"
-        );
+        document.getElementById("longitude");
 
 
     if (latitudeInput) {
@@ -2091,29 +1462,29 @@ function saveManualLocation() {
     }
 
 
-    const manualLocationInput =
+    /* Save manual location */
+
+    const manualLocationValue =
         document.getElementById(
-            "manualLocation"
+            "manualLocationValue"
         );
 
 
-    if (manualLocationInput) {
+    if (manualLocationValue) {
 
-        manualLocationInput.value =
+        manualLocationValue.value =
             address;
 
     }
 
 
+    /* Display */
+
     const locationName =
-        document.getElementById(
-            "locationName"
-        );
+        document.getElementById("locationName");
 
     const locationDetails =
-        document.getElementById(
-            "locationDetails"
-        );
+        document.getElementById("locationDetails");
 
 
     if (locationName) {
@@ -2132,25 +1503,24 @@ function saveManualLocation() {
     }
 
 
-    const enterLocationButton =
+    /* Hide manual form */
+
+    const box =
         document.getElementById(
-            "enterLocationBtn"
+            "manualLocationBox"
         );
 
 
-    if (enterLocationButton) {
+    if (box) {
 
-        enterLocationButton.style.display =
+        box.style.display =
             "none";
 
     }
 
 
-    closeManualLocation();
-
-
     console.log(
-        "Manual location saved:",
+        "Manual location:",
         selectedLocation
     );
 
@@ -2159,14 +1529,12 @@ function saveManualLocation() {
 
 /* =========================================================
    DESCRIPTION
-========================================================= */
+   ========================================================= */
 
 function getDescription() {
 
     const description =
-        document.getElementById(
-            "optionalDescription"
-        );
+        document.getElementById("description");
 
 
     if (!description) {
@@ -2183,7 +1551,7 @@ function getDescription() {
 
 /* =========================================================
    CITIZEN TOKEN
-========================================================= */
+   ========================================================= */
 
 async function getCitizenTokenForComplaint() {
 
@@ -2203,77 +1571,56 @@ async function getCitizenTokenForComplaint() {
     catch (error) {
 
         console.warn(
-            "LocalStorage unavailable."
+            "LocalStorage unavailable"
         );
 
     }
 
 
-    if (token) {
+    /* Existing token */
 
-        console.log(
-            "Existing citizen token found."
-        );
+    if (token) {
 
         return token;
 
     }
 
 
+    /* Create new anonymous citizen */
+
     try {
-
-        console.log(
-            "Creating anonymous citizen..."
-        );
-
 
         const response =
             await fetch(
-                RAISE_IT_API_URL +
-                "/api/citizens/get-or-create",
+                "http://localhost:5000/api/citizens/get-or-create",
                 {
 
                     method:
                         "POST",
 
                     headers: {
+
                         "Content-Type":
                             "application/json"
+
                     },
 
                     body:
                         JSON.stringify({})
+
                 }
+
             );
 
 
-        const text =
-            await response.text();
+        const data =
+            await response.json();
 
 
         console.log(
-            "Citizen raw response:",
-            text
+            "Citizen API response:",
+            data
         );
-
-
-        let data;
-
-
-        try {
-
-            data =
-                JSON.parse(text);
-
-        }
-
-        catch (error) {
-
-            throw new Error(
-                "Citizen API returned invalid JSON."
-            );
-
-        }
 
 
         if (
@@ -2283,17 +1630,18 @@ async function getCitizenTokenForComplaint() {
 
             throw new Error(
                 data.message ||
-                data.error ||
-                "Unable to create citizen."
+                "Unable to create citizen"
             );
 
         }
 
 
-        if (!data.citizen_token) {
+        if (
+            !data.citizen_token
+        ) {
 
             throw new Error(
-                "Citizen token was not returned by backend."
+                "Citizen token was not returned."
             );
 
         }
@@ -2311,15 +1659,10 @@ async function getCitizenTokenForComplaint() {
         catch (error) {
 
             console.warn(
-                "Unable to save citizen token."
+                "Unable to save citizen token"
             );
 
         }
-
-
-        console.log(
-            "Citizen token created successfully."
-        );
 
 
         return data.citizen_token;
@@ -2343,22 +1686,30 @@ async function getCitizenTokenForComplaint() {
 
 /* =========================================================
    SUBMIT COMPLAINT
-========================================================= */
+   ========================================================= */
 
-async function submitComplaint() {
+async function submitComplaint(event) {
 
-    console.log(
-        "===================================="
-    );
+    /*
+       Prevent page refresh when the button
+       is inside a form.
+    */
+
+    if (event) {
+
+        event.preventDefault();
+
+    }
+
 
     console.log(
         "Starting complaint submission..."
     );
 
-    console.log(
-        "===================================="
-    );
 
+    /* -----------------------------------------
+       PHOTO CHECK
+       ----------------------------------------- */
 
     if (!selectedPhoto) {
 
@@ -2371,41 +1722,39 @@ async function submitComplaint() {
     }
 
 
-    if (aiProcessing) {
-
-        alert(
-            "Please wait for Gemini AI to finish analyzing the photo."
-        );
-
-        return;
-
-    }
-
-
-    if (!aiProblemType) {
-
-        alert(
-            "Gemini could not detect the problem.\n\n" +
-            "Please upload the photo again."
-        );
-
-        return;
-
-    }
-
+    /* -----------------------------------------
+       LOCATION CHECK
+       ----------------------------------------- */
 
     if (!selectedLocation) {
 
         alert(
-            "Please allow GPS or enter your location manually."
+            "Please wait for GPS detection or enter your location manually."
         );
-
-        showManualLocationButton();
 
         return;
 
     }
 
+
+    /* -----------------------------------------
+       AI CHECK
+       ----------------------------------------- */
+
+    if (aiAnalysisRunning) {
+
+        alert(
+            "Please wait until Gemini finishes analyzing the photo."
+        );
+
+        return;
+
+    }
+
+
+    /* -----------------------------------------
+       CITIZEN TOKEN
+       ----------------------------------------- */
 
     const citizenToken =
         await getCitizenTokenForComplaint();
@@ -2414,8 +1763,7 @@ async function submitComplaint() {
     if (!citizenToken) {
 
         alert(
-            "Unable to create citizen session.\n\n" +
-            "Please try again."
+            "Unable to create citizen session. Please try again."
         );
 
         return;
@@ -2423,23 +1771,67 @@ async function submitComplaint() {
     }
 
 
-    const extraDescription =
+    /* -----------------------------------------
+       DESCRIPTION
+       ----------------------------------------- */
+
+    const manualDescription =
         getDescription();
 
 
+    /*
+       Use AI-generated description.
+
+       If the citizen also entered a description,
+       append it below the AI description.
+    */
+
     let finalDescription =
-        aiDescription ||
-        "Problem detected from uploaded photo.";
+        "";
 
 
-    if (extraDescription) {
+    if (
+        geminiAnalysis.description &&
+        geminiAnalysis.description.trim()
+    ) {
 
-        finalDescription +=
-            " " +
-            extraDescription;
+        finalDescription =
+            geminiAnalysis.description.trim();
 
     }
 
+
+    if (
+        manualDescription &&
+        manualDescription.trim()
+    ) {
+
+        if (finalDescription) {
+
+            finalDescription +=
+                "\n\n";
+
+        }
+
+
+        finalDescription +=
+            "Citizen description: " +
+            manualDescription.trim();
+
+    }
+
+
+    if (!finalDescription) {
+
+        finalDescription =
+            "No description provided.";
+
+    }
+
+
+    /* -----------------------------------------
+       FORM DATA
+       ----------------------------------------- */
 
     const formData =
         new FormData();
@@ -2457,9 +1849,17 @@ async function submitComplaint() {
     );
 
 
+    /*
+       IMPORTANT:
+
+       Send Gemini's detected problem type
+       instead of AI_PENDING.
+    */
+
     formData.append(
         "category",
-        aiProblemType
+        geminiAnalysis.problem_type ||
+        "Other"
     );
 
 
@@ -2469,9 +1869,12 @@ async function submitComplaint() {
     );
 
 
+    /* -----------------------------------------
+       LIVE GPS
+       ----------------------------------------- */
+
     if (
-        selectedLocation.type ===
-        "live"
+        selectedLocation.type === "live"
     ) {
 
         formData.append(
@@ -2504,9 +1907,12 @@ async function submitComplaint() {
     }
 
 
+    /* -----------------------------------------
+       MANUAL LOCATION
+       ----------------------------------------- */
+
     if (
-        selectedLocation.type ===
-        "manual"
+        selectedLocation.type === "manual"
     ) {
 
         formData.append(
@@ -2517,23 +1923,9 @@ async function submitComplaint() {
     }
 
 
-    console.log(
-        "Submitting category:",
-        aiProblemType
-    );
-
-
-    console.log(
-        "Submitting description:",
-        finalDescription
-    );
-
-
-    console.log(
-        "Submitting location:",
-        selectedLocation
-    );
-
+    /* -----------------------------------------
+       SUBMIT BUTTON
+       ----------------------------------------- */
 
     const submitButton =
         document.getElementById(
@@ -2552,12 +1944,15 @@ async function submitComplaint() {
     }
 
 
+    /* -----------------------------------------
+       SEND TO BACKEND
+       ----------------------------------------- */
+
     try {
 
         const response =
             await fetch(
-                RAISE_IT_API_URL +
-                "/api/complaints/submit",
+                "http://localhost:5000/api/complaints/submit",
                 {
 
                     method:
@@ -2565,40 +1960,27 @@ async function submitComplaint() {
 
                     body:
                         formData
+
                 }
+
             );
 
 
-        console.log(
-            "Submit endpoint status:",
-            response.status
-        );
-
-
-        const text =
-            await response.text();
-
-
-        console.log(
-            "Submit raw response:",
-            text
-        );
-
-
-        let data;
+        let data =
+            {};
 
 
         try {
 
             data =
-                JSON.parse(text);
+                await response.json();
 
         }
 
         catch (error) {
 
-            throw new Error(
-                "Backend returned invalid JSON."
+            console.warn(
+                "Backend did not return JSON"
             );
 
         }
@@ -2609,6 +1991,10 @@ async function submitComplaint() {
             data
         );
 
+
+        /* -----------------------------------------
+           SUCCESS
+           ----------------------------------------- */
 
         if (
             response.ok &&
@@ -2642,30 +2028,12 @@ async function submitComplaint() {
 
             if (complaintId) {
 
-                try {
-
-                    localStorage.setItem(
-                        "last_complaint_id",
-                        complaintId
-                    );
-
-                }
-
-                catch (error) {
-
-                    console.warn(
-                        "Unable to save complaint ID."
-                    );
-
-                }
+                localStorage.setItem(
+                    "last_complaint_id",
+                    complaintId
+                );
 
             }
-
-
-            showComplaintMessage(
-                "Complaint submitted successfully!",
-                true
-            );
 
 
             alert(
@@ -2682,20 +2050,13 @@ async function submitComplaint() {
         }
 
 
-        const errorMessage =
-            data.message ||
-            data.error ||
-            "Failed to submit complaint.";
-
-
-        showComplaintMessage(
-            errorMessage,
-            false
-        );
-
+        /* -----------------------------------------
+           BACKEND ERROR
+           ----------------------------------------- */
 
         alert(
-            errorMessage
+            data.message ||
+            "Failed to submit complaint."
         );
 
     }
@@ -2703,31 +2064,14 @@ async function submitComplaint() {
     catch (error) {
 
         console.error(
-            "===================================="
-        );
-
-        console.error(
-            "SUBMISSION ERROR"
-        );
-
-        console.error(
+            "Submission error:",
             error
-        );
-
-        console.error(
-            "===================================="
-        );
-
-
-        showComplaintMessage(
-            "Unable to connect to RaiseIt server.",
-            false
         );
 
 
         alert(
             "Unable to connect to RaiseIt server.\n\n" +
-            error.message
+            "Please make sure your Node.js backend is running on port 5000."
         );
 
     }
@@ -2750,65 +2094,8 @@ async function submitComplaint() {
 
 
 /* =========================================================
-   SHOW COMPLAINT MESSAGE
-========================================================= */
-
-function showComplaintMessage(
-    message,
-    success
-) {
-
-    const element =
-        document.getElementById(
-            "complaintMessage"
-        );
-
-
-    if (!element) {
-
-        return;
-
-    }
-
-
-    element.textContent =
-        message;
-
-
-    element.style.display =
-        "block";
-
-
-    if (success) {
-
-        element.classList.add(
-            "success"
-        );
-
-        element.classList.remove(
-            "error"
-        );
-
-    }
-
-    else {
-
-        element.classList.add(
-            "error"
-        );
-
-        element.classList.remove(
-            "success"
-        );
-
-    }
-
-}
-
-
-/* =========================================================
-   GLOBAL FUNCTIONS
-========================================================= */
+   MAKE FUNCTIONS AVAILABLE TO HTML onclick=""
+   ========================================================= */
 
 window.openCamera =
     openCamera;
@@ -2835,7 +2122,7 @@ window.startAutomaticLocation =
     startAutomaticLocation;
 
 window.getLocation =
-    startAutomaticLocation;
+    getLocation;
 
 window.showManualLocation =
     showManualLocation;
@@ -2845,12 +2132,3 @@ window.saveManualLocation =
 
 window.submitComplaint =
     submitComplaint;
-
-
-/* =========================================================
-   FINAL LOG
-========================================================= */
-
-console.log(
-    "RaiseIt complaint JavaScript loaded successfully."
-);

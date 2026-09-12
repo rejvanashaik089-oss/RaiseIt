@@ -1,190 +1,331 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Raise It — Village Grievance Management System</title>
+<meta name="description" content="Raise It officer dashboard — access your profile, notifications, settings and support.">
 
-    <meta charset="UTF-8">
+<!-- Google Font: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Stylesheet -->
+<link rel="stylesheet" href="css/style.css">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>Raise Complaint | Raise It</title>
-
-    <meta name="description"
-          content="Raise It - Village Grievance Portal">
-
-    <!-- Google Font -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link rel="stylesheet" href="raise-complaint.css">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- Main CSS -->
-    <link rel="stylesheet"
-          href="css/style.css">
-
-    <!-- Raise Complaint CSS -->
-    <link rel="stylesheet"
-          href="raise-complaint.css">
-
+          
 </head>
-
-
 <body>
 
 <div class="app-shell">
 
 
-    <!-- =====================================================
-         SIDEBAR
-    ====================================================== -->
+    
+</head>
 
-    <aside class="sidebar"
-           aria-label="Primary navigation">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <img src="images/gov-logo.svg" alt="Government of India emblem">
+      <div class="sidebar__brand-text">
+        <span class="sidebar__brand-name">Raise It</span>
+        <span class="sidebar__brand-tag">Village Grievance Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="sidebar__link" href="citizenhome.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+       
 
-        <div class="sidebar__brand">
+      <a class="sidebar__link" href="new.html"><i class="fa-solid fa-id-badge"></i><span>Raise Complaint</span></a>
 
-            <img src="images/gov-logo.svg"
-                 alt="Government of India emblem">
+  <a class="sidebar__link" href="citcomplaint.html">
+    <i class="fa fa-clipboard-list"></i><span>My Complaints</span>
+  </a>
 
-            <div class="sidebar__brand-text">
 
-                <span class="sidebar__brand-name">
-                    Raise It
-                </span>
+      <a class="sidebar__link" href="citizenhelp.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
+     
+    </nav>
+    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
+  </aside>
+  <div class="sidebar__overlay"></div>
 
-                <span class="sidebar__brand-tag">
-                    Village Grievance Portal
-                </span>
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <div class="topbar__title"> Raise Complaints</div>
+        <div class="topbar__subtitle">  </div>
+      </div>
+    </div>
+   
+  </header>
 
-            </div>
+  <!-- ============ MAIN ============ -->
 
+
+<!-- RAISE COMPLAINT MAIN CONTENT ONLY -->
+
+<!-- RAISE COMPLAINT MAIN CONTENT -->
+
+<!-- ============ MAIN CONTENT ============ -->
+
+<main class="raise-content">
+
+    <!-- PAGE TITLE -->
+    <div class="raise-page-title">
+
+        <div class="title-icon">
+            <i class="fa-solid fa-bullhorn"></i>
         </div>
 
-
-        <nav class="sidebar__nav">
-
-            <a class="sidebar__link"
-               href="citizenhome.html">
-
-                <i class="fa-solid fa-gauge-high"></i>
-
-                <span>Dashboard</span>
-
-            </a>
-
-
-            <a class="sidebar__link"
-               href="new.html">
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                <span>Raise Complaint</span>
-
-            </a>
-
-
-            <a class="sidebar__link"
-               href="citcomplaint.html">
-
-                <i class="fa-solid fa-clipboard-list"></i>
-
-                <span>My Complaints</span>
-
-            </a>
-
-
-            <a class="sidebar__link"
-               href="citizenhelp.html">
-
-                <i class="fa-solid fa-circle-info"></i>
-
-                <span>Help / About</span>
-
-            </a>
-
-        </nav>
-
-
-        <div class="sidebar__footer">
-
-            Raise It v1.0
-            <span>&middot; Team CodeHexa</span>
-
+        <div>
+            <h1>Raise a Complaint</h1>
+            <p>Take a photo and we will automatically collect the details.</p>
         </div>
 
-    </aside>
+    </div>
 
 
-    <div class="sidebar__overlay"></div>
+    <!-- PHOTO SECTION -->
+    <div class="photo-card">
+
+        <h2>Report a Problem</h2>
+
+        <p class="photo-help">
+            Take a photo or upload an existing photo.
+        </p>
 
 
-    <!-- =====================================================
-         TOPBAR
-    ====================================================== -->
+        <!-- PHOTO BUTTONS -->
+        <div class="photo-buttons">
 
-    <header class="topbar">
-
-        <div class="topbar__left">
-
+            <!-- CAMERA -->
             <button type="button"
-                    class="topbar__menu-btn"
-                    aria-label="Toggle navigation"
-                    aria-expanded="false">
+                    class="photo-button"
+                    onclick="openCamera()">
 
-                <i class="fa-solid fa-bars"></i>
+                <i class="fa-solid fa-camera"></i>
+
+                <strong>Take Photo</strong>
+
+                <span>Open camera</span>
 
             </button>
 
 
-            <div>
+            <!-- UPLOAD -->
+            <button type="button"
+                    class="photo-button"
+                    onclick="openUpload()">
 
-                <div class="topbar__title">
-                    Raise Complaints
-                </div>
+                <i class="fa-solid fa-image"></i>
 
-                <div class="topbar__subtitle">
-                    Report a public problem easily
-                </div>
+                <strong>Upload Photo</strong>
+
+                <span>Choose photo</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- FILE INPUTS -->
+        <input type="file"
+               id="cameraInput"
+               accept="image/*"
+               capture="environment"
+               hidden>
+
+        <input type="file"
+               id="uploadInput"
+               accept="image/*"
+               hidden>
+
+
+        <!-- CAMERA VIEW -->
+        <div id="cameraBox"
+             class="camera-box"
+             style="display:none;">
+
+            <video id="cameraVideo"
+                   autoplay
+                   playsinline>
+            </video>
+
+            <canvas id="cameraCanvas"
+                    hidden>
+            </canvas>
+
+            <div class="camera-buttons">
+
+                <button type="button"
+                        class="capture-button"
+                        onclick="takeCameraPhoto()">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    Capture Photo
+
+                </button>
+
+
+                <button type="button"
+                        class="cancel-button"
+                        onclick="closeCamera()">
+
+                    Cancel
+
+                </button>
 
             </div>
 
         </div>
 
-    </header>
 
+        <!-- PHOTO PREVIEW -->
+        <div id="photoPreview"
+             class="photo-preview"
+             style="display:none;">
 
-    <!-- =====================================================
-         MAIN CONTENT
-    ====================================================== -->
+            <div class="preview-container">
 
-    <main class="raise-content">
+                <img id="previewImage"
+                     alt="Complaint photo">
 
+                <button type="button"
+                        class="remove-photo"
+                        onclick="removePhoto()">
 
-        <!-- PAGE TITLE -->
+                    <i class="fa-solid fa-xmark"></i>
 
-        <div class="raise-page-title">
-
-            <div class="title-icon">
-
-                <i class="fa-solid fa-bullhorn"></i>
+                </button>
 
             </div>
 
+        </div>
 
-            <div>
+    </div>
 
-                <h1>
-                    Raise a Complaint
-                </h1>
 
-                <p>
-                    Take a photo and we will automatically collect the details.
+    <!-- AUTOMATIC DETAILS -->
+    <div id="complaintDetails"
+         class="complaint-details"
+         style="display:none;">
+
+
+        <!-- PROBLEM TYPE -->
+        <div class="detail-card">
+
+            <div class="detail-icon problem-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+            <div class="detail-content">
+
+                <span>Problem Type</span>
+
+                <strong id="aiProblemType">
+                    Detecting...
+                </strong>
+
+                <small id="aiProblemStatus">
+                    AI is analyzing the photo
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOCATION -->
+        <div class="detail-card">
+
+            <div class="detail-icon location-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="detail-content">
+
+                <span>Location</span>
+
+                <strong id="locationName">
+                    Detecting location...
+                </strong>
+
+                <small id="locationDetails">
+                    Getting your current location
+                </small>
+
+
+                <!-- Only shown when GPS fails -->
+                <button type="button"
+                        id="enterLocationBtn"
+                        class="enter-location-button"
+                        onclick="showManualLocation()"
+                        style="display:inline-block;">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Enter Location
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MANUAL LOCATION -->
+        <div id="manualLocationBox"
+             class="manual-location"
+             style="display:none;">
+
+            <input type="text"
+                   id="manualArea"
+                   placeholder="Area / Village / Street">
+
+            <input type="text"
+                   id="manualDistrict"
+                   placeholder="District">
+
+            <input type="text"
+                   id="manualState"
+                   placeholder="State">
+
+            <button type="button"
+                    onclick="saveManualLocation()">
+
+                Save Location
+
+            </button>
+
+        </div>
+
+
+        <!-- AI DESCRIPTION -->
+        <div class="detail-card">
+
+            <div class="detail-icon description-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <div class="detail-content">
+
+                <span>Description</span>
+
+                <p id="aiDescription">
+                    AI-generated description will appear here.
                 </p>
 
             </div>
@@ -192,432 +333,84 @@
         </div>
 
 
-        <!-- =================================================
-             PHOTO CARD
-        ================================================== -->
+        <!-- VALUES SENT TO BACKEND -->
+        
 
-        <div class="photo-card">
+        <input type="hidden"
+               id="latitude"
+               name="latitude">
 
-            <h2>
-                Report a Problem
-            </h2>
+        <input type="hidden"
+               id="longitude"
+               name="longitude">
 
-            <p class="photo-help">
-                Take a photo or upload an existing photo.
-            </p>
-
-
-            <!-- PHOTO BUTTONS -->
-
-            <div class="photo-buttons">
+        <input type="hidden"
+               id="manualLocationValue"
+               name="manual_location">
 
 
-                <!-- CAMERA BUTTON -->
+        <!-- OPTIONAL DESCRIPTION -->
+        <div class="optional-description">
 
-                <button type="button"
-                        id="cameraButton"
-                        class="photo-button">
+            <label for="description">
 
-                    <i class="fa-solid fa-camera"></i>
+                Add anything else
 
-                    <strong>
-                        Take Photo
-                    </strong>
+                <span>(Optional)</span>
 
-                    <span>
-                        Open camera
-                    </span>
+            </label>
 
-                </button>
-
-
-                <!-- UPLOAD BUTTON -->
-
-                <button type="button"
-                        id="uploadButton"
-                        class="photo-button">
-
-                    <i class="fa-solid fa-image"></i>
-
-                    <strong>
-                        Upload Photo
-                    </strong>
-
-                    <span>
-                        Choose photo
-                    </span>
-
-                </button>
-
-            </div>
-
-
-            <!-- =================================================
-                 HIDDEN FILE INPUTS
-            ================================================== -->
-
-            <!--
-                IMPORTANT:
-                Using display:none instead of the hidden attribute.
-                Do not add capture="environment".
-            -->
-
-            <input type="file"
-                   id="cameraInput"
-                   accept="image/*"
-                   style="display:none;">
-
-
-            <input type="file"
-                   id="uploadInput"
-                   accept="image/*"
-                   style="display:none;">
-
-
-            <!-- =================================================
-                 CAMERA BOX
-            ================================================== -->
-
-            <div id="cameraBox"
-                 class="camera-box"
-                 style="display:none;">
-
-                <video id="cameraVideo"
-                       autoplay
-                       playsinline>
-                </video>
-
-
-                <canvas id="cameraCanvas"
-                        style="display:none;">
-                </canvas>
-
-
-                <div class="camera-buttons">
-
-                    <button type="button"
-                            id="captureButton"
-                            class="capture-button">
-
-                        <i class="fa-solid fa-camera"></i>
-
-                        Capture Photo
-
-                    </button>
-
-
-                    <button type="button"
-                            id="cancelCameraButton"
-                            class="cancel-button">
-
-                        Cancel
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 PHOTO PREVIEW
-            ================================================== -->
-
-            <div id="photoPreview"
-                 class="photo-preview"
-                 style="display:none;">
-
-                <div class="preview-container">
-
-                    <img id="previewImage"
-                         alt="Complaint photo">
-
-
-                    <button type="button"
-                            id="removePhotoButton"
-                            class="remove-photo"
-                            aria-label="Remove photo">
-
-                        <i class="fa-solid fa-xmark"></i>
-
-                    </button>
-
-                </div>
-
-            </div>
+            <textarea id="description"
+                      name="description"
+                      rows="3"
+                      placeholder="Add additional information if needed..."></textarea>
 
         </div>
 
 
-        <!-- =================================================
-             AUTOMATIC DETAILS
-        ================================================== -->
+        <!-- SUBMIT -->
+        <button type="button"
+                id="submitComplaintBtn"
+                class="submit-button"
+                onclick="submitComplaint()">
 
-        <div id="complaintDetails"
-             class="complaint-details"
-             style="display:none;">
+            <i class="fa-solid fa-paper-plane"></i>
 
+            Raise Complaint
 
-            <!-- =================================================
-                 AI PROBLEM TYPE
-            ================================================== -->
+        </button>
 
-            <div class="detail-card">
+    </div>
 
-                <div class="detail-icon problem-icon">
+</main>
 
-                    <i class="fa-solid fa-robot"></i>
-
-                </div>
-
-
-                <div class="detail-content">
-
-                    <span>
-                        Problem Type
-                    </span>
-
-
-                    <strong id="aiProblemType">
-                        Analyzing...
-                    </strong>
-
-
-                    <small id="aiProblemStatus">
-                        Gemini AI is analyzing the photo
-                    </small>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 LOCATION
-            ================================================== -->
-
-            <div class="detail-card">
-
-                <div class="detail-icon location-icon">
-
-                    <i class="fa-solid fa-location-dot"></i>
-
-                </div>
-
-
-                <div class="detail-content">
-
-                    <span>
-                        Location
-                    </span>
-
-
-                    <strong id="locationName">
-                        Detecting location...
-                    </strong>
-
-
-                    <small id="locationDetails">
-                        Please allow GPS/location permission.
-                    </small>
-
-
-                    <button type="button"
-                            id="enterLocationBtn"
-                            class="enter-location-button"
-                            style="display:none;">
-
-                        <i class="fa-solid fa-pen"></i>
-
-                        Enter Location
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 MANUAL LOCATION
-            ================================================== -->
-
-            <div id="manualLocationBox"
-                 class="manual-location"
-                 style="display:none;">
-
-                <input type="text"
-                       id="manualArea"
-                       placeholder="Area / Village / Street">
-
-
-                <input type="text"
-                       id="manualDistrict"
-                       placeholder="District">
-
-
-                <input type="text"
-                       id="manualState"
-                       placeholder="State">
-
-
-                <div class="manual-location-buttons">
-
-                    <button type="button"
-                            id="saveManualLocationBtn">
-
-                        Save Location
-
-                    </button>
-
-
-                    <button type="button"
-                            id="cancelManualLocationBtn">
-
-                        Cancel
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 AI DESCRIPTION
-            ================================================== -->
-
-            <div class="detail-card">
-
-                <div class="detail-icon description-icon">
-
-                    <i class="fa-solid fa-file-lines"></i>
-
-                </div>
-
-
-                <div class="detail-content">
-
-                    <span>
-                        Description
-                    </span>
-
-
-                    <p id="aiDescription">
-
-                        AI-generated description will appear here.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 HIDDEN LOCATION VALUES
-            ================================================== -->
-
-            <input type="hidden"
-                   id="latitude"
-                   name="latitude">
-
-
-            <input type="hidden"
-                   id="longitude"
-                   name="longitude">
-
-
-            <input type="hidden"
-                   id="manualLocation"
-                   name="manual_location">
-
-
-            <!-- =================================================
-                 OPTIONAL DESCRIPTION
-            ================================================== -->
-
-            <div class="optional-description">
-
-                <label for="optionalDescription">
-
-                    Add anything else
-
-                    <span>
-                        (Optional)
-                    </span>
-
-                </label>
-
-
-                <textarea id="optionalDescription"
-                          name="description"
-                          rows="3"
-                          placeholder="Add additional information if needed..."></textarea>
-
-            </div>
-
-
-            <!-- =================================================
-                 SUBMIT
-            ================================================= -->
-
-            <button type="button"
-                    id="submitComplaintBtn"
-                    class="submit-button">
-
-                <i class="fa-solid fa-paper-plane"></i>
-
-                Raise Complaint
-
-            </button>
-
-
-            <!-- MESSAGE -->
-
-            <div id="complaintMessage"
-                 style="display:none;">
-
-            </div>
-
-        </div>
-
-    </main>
-
-
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
-    <footer class="app-footer">
-
-        <span>
-
-            &copy; 2026 Raise It
-
-            <i class="fa-solid fa-leaf"></i>
-
-            Developed by Team CodeHexa
-
-        </span>
-
-    </footer>
-
-
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
+  </footer>
 </div>
 
 
-<!-- =========================================================
-     JAVASCRIPT
-========================================================== -->
-
+<style>
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+  }
+  .quick-card { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .quick-card__icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: var(--color-primary-light); color: var(--color-primary-dark);
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+    margin-bottom: 0.4rem; transition: background var(--transition-fast), color var(--transition-fast);
+  }
+  .quick-card:hover .quick-card__icon { background: var(--color-primary); color: var(--color-white); }
+  .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
+  .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
+</style>
 <script src="js/main.js"></script>
-
 <script src="js/citizen.js"></script>
-
 <script src="raisecomplaint.js"></script>
 
-
 </body>
-
 </html>

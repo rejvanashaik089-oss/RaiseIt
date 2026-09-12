@@ -2,8 +2,13 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const session = require("express-session");
+const multer = require("multer");
 
 require("dotenv").config();
+
+const {
+    analyzeComplaintImage
+} = require("./ai/gemini");
 
 const app = express();
 
@@ -54,7 +59,108 @@ app.use(
 
 
 // =====================================================
-// IMPORT ROUTES
+// AI IMAGE UPLOAD CONFIGURATION
+// =====================================================
+
+const aiUpload = multer({
+    dest: path.join(__dirname, "uploads")
+});
+
+
+// =====================================================
+// GEMINI AI IMAGE ANALYSIS ROUTE
+// =====================================================
+
+app.post(
+    "/api/ai/analyze-photo",
+    aiUpload.single("photo"),
+    async (req, res) => {
+
+        let uploadedImagePath = null;
+
+        try {
+
+            if (!req.file) {
+
+                return res.status(400).json({
+                    success: false,
+                    message: "No image uploaded"
+                });
+
+            }
+
+            uploadedImagePath = req.file.path;
+
+            console.log(
+                "Gemini analyzing:",
+                uploadedImagePath
+            );
+
+            const result =
+                await analyzeComplaintImage(
+                    uploadedImagePath
+                );
+return res.status(200).json({
+
+    success: true,
+
+    analysis: {
+        problem_type: result.problem_type || "Other",
+        description: result.description || ""
+    }
+
+});
+
+        } catch (error) {
+
+            console.error(
+                "AI analysis route error:",
+                error.message
+            );
+
+            return res.status(500).json({
+
+                success: false,
+
+                message: "Unable to analyze image",
+
+                error: error.message
+
+            });
+
+        } finally {
+
+            if (
+                uploadedImagePath &&
+                require("fs").existsSync(uploadedImagePath)
+            ) {
+
+                require("fs").unlink(
+                    uploadedImagePath,
+                    (deleteError) => {
+
+                        if (deleteError) {
+
+                            console.error(
+                                "Temporary image deletion failed:",
+                                deleteError.message
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// IMPORT EXISTING ROUTES
 // =====================================================
 
 const complaintRoutes =

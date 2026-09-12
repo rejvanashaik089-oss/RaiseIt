@@ -1,279 +1,165 @@
-const { GoogleGenAI } = require("@google/genai");
+/* =========================================================
+   RAISE IT - GEMINI AI PHOTO ANALYSIS BACKEND
+   ========================================================= */
+
 const fs = require("fs");
 const path = require("path");
 
-const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY
+const {
+  GoogleGenerativeAI,
+} = require("@google/generative-ai");
+
+/*
+  GEMINI_API_KEY must be present in backend/.env
+
+  Example:
+
+  GEMINI_API_KEY=your_api_key_here
+*/
+
+const apiKey = process.env.GEMINI_API_KEY;
+
+if (!apiKey) {
+  console.warn("⚠️ GEMINI_API_KEY is missing in backend/.env");
+}
+
+const genAI = new GoogleGenerativeAI(apiKey);
+
+/*
+  Gemini model
+*/
+const model = genAI.getGenerativeModel({
+  model: "gemini-3.6-flash",
 });
 
+/*
+  Convert image file to Gemini format
+*/
+function getImagePart(imagePath) {
+  const imageData = fs.readFileSync(imagePath);
 
+  const extension = path
+    .extname(imagePath)
+    .toLowerCase();
+
+  let mimeType = "image/jpeg";
+
+  if (extension === ".png") {
+    mimeType = "image/png";
+  } else if (extension === ".webp") {
+    mimeType = "image/webp";
+  } else if (extension === ".jpg" || extension === ".jpeg") {
+    mimeType = "image/jpeg";
+  }
+
+  return {
+    inlineData: {
+      data: imageData.toString("base64"),
+      mimeType: mimeType,
+    },
+  };
+}
+
+/*
+  Main function used by server.js
+*/
 async function analyzeComplaintImage(imagePath) {
+  console.log("Gemini analyzing:", imagePath);
 
-    try {
+  if (!fs.existsSync(imagePath)) {
+    throw new Error("Uploaded image file not found");
+  }
 
-        console.log("Gemini analyzing:", imagePath);
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is missing");
+  }
 
+  const imagePart = getImagePart(imagePath);
 
-        /* -----------------------------------------
-           READ IMAGE
-           ----------------------------------------- */
+  const prompt = `
+You are an AI assistant for Raise It, a village public grievance portal.
 
-        const absolutePath =
-            path.resolve(imagePath);
-
-        const imageData =
-            fs.readFileSync(absolutePath);
-
-        const base64Image =
-            imageData.toString("base64");
-
-
-        /* -----------------------------------------
-           DETECT IMAGE TYPE
-           ----------------------------------------- */
-
-        const extension =
-            path.extname(absolutePath)
-                .toLowerCase();
-
-        let mimeType =
-            "image/jpeg";
-
-
-        if (extension === ".png") {
-
-            mimeType =
-                "image/png";
-
-        }
-
-        else if (extension === ".webp") {
-
-            mimeType =
-                "image/webp";
-
-        }
-
-        else if (
-            extension === ".jpg" ||
-            extension === ".jpeg"
-        ) {
-
-            mimeType =
-                "image/jpeg";
-
-        }
-
-
-        /* -----------------------------------------
-           GEMINI PROMPT
-           ----------------------------------------- */
-
-        const prompt = `
-
-You are an AI assistant for a village grievance portal called Raise It.
-
-Analyze the uploaded photograph.
-
-Identify the MAIN public problem visible in the image.
-
-Return ONLY valid JSON.
+Analyze the uploaded image and return ONLY valid JSON.
 
 Use exactly this format:
 
 {
-  "problem_type": "Garbage",
-  "description": "Garbage is dumped beside the road."
+  "problem_type": "Road Damage",
+  "description": "A clear simple description of the public problem visible in the image."
 }
 
-Choose problem_type ONLY from:
-
-- Garbage
+Choose problem_type from one of these:
 - Road Damage
-- Street Light
+- Garbage
 - Drainage
-- Water Leakage
+- Street Light
 - Water Supply
 - Electricity
-- Sewage
 - Public Toilet
+- Sanitation
 - Other
 
 Rules:
-
-1. Identify only the main visible problem.
-2. Do not invent information.
-3. Do not guess information that cannot be seen.
-4. Keep the description short and simple.
-5. Describe what is visibly wrong in the photograph.
-6. Do not mention things that are not visible.
-7. Return ONLY JSON.
-8. Do not use markdown.
-9. Do not add explanations outside JSON.
-
+1. Do not include markdown.
+2. Do not include json.
+3. Return only JSON.
+4. If the image is unclear, use "Other".
+5. Describe only what is visible.
+6. Use simple English.
+7. This is a public grievance, not a medical or personal diagnosis.
 `;
 
+  const result = await model.generateContent([
+    prompt,
+    imagePart,
+  ]);
 
-        /* -----------------------------------------
-           CALL GEMINI
-           ----------------------------------------- */
+  const response = await result.response;
+  const text = response.text().trim();
 
-        const response =
-            await ai.models.generateContent({
+  console.log("Raw Gemini response:", text);
 
-                
-                  model: "gemini-3.6-flash",
+  /*
+    Remove markdown fences if Gemini adds them
+  */
+  const cleanedText = text
+    .replace(/^```json/i, "")
+    .replace(/^```/i, "")
+    .replace(/```$/i, "")
+    .trim();
 
-                contents: [
+  let analysis;
 
-                    {
-                        inlineData: {
+  try {
+    analysis = JSON.parse(cleanedText);
+  } catch (error) {
+    console.error(
+      "Could not parse Gemini JSON response:",
+      cleanedText
+    );
 
-                            mimeType:
-                                mimeType,
+    /*
+      Fallback if Gemini returns normal text
+    */
+    analysis = {
+      problem_type: "Other",
+      description: cleanedText,
+    };
+  }
 
-                            data:
-                                base64Image
+  return {
+    problem_type:
+      analysis.problem_type || "Other",
 
-                        }
-
-                    },
-
-                    {
-                        text:
-                            prompt
-                    }
-
-                ]
-
-            });
-
-
-        /* -----------------------------------------
-           GET RESPONSE
-           ----------------------------------------- */
-
-        let result =
-            response.text;
-
-
-        if (typeof result === "function") {
-
-            result =
-                result();
-
-        }
-
-
-        if (!result) {
-
-            throw new Error(
-                "Gemini returned an empty response"
-            );
-
-        }
-
-
-        result =
-            result.trim();
-
-
-        console.log(
-            "Raw Gemini response:",
-            result
-        );
-
-
-        /* -----------------------------------------
-           REMOVE MARKDOWN IF GEMINI ADDS IT
-           ----------------------------------------- */
-
-        result =
-            result
-                .replace(/^```json\s*/i, "")
-                .replace(/^```\s*/i, "")
-                .replace(/```\s*$/i, "")
-                .trim();
-
-
-        /* -----------------------------------------
-           CONVERT JSON
-           ----------------------------------------- */
-
-        const data =
-            JSON.parse(result);
-
-
-        /* -----------------------------------------
-           VALIDATE RESULT
-           ----------------------------------------- */
-
-        const allowedTypes = [
-
-            "Garbage",
-            "Road Damage",
-            "Street Light",
-            "Drainage",
-            "Water Leakage",
-            "Water Supply",
-            "Electricity",
-            "Sewage",
-            "Public Toilet",
-            "Other"
-
-        ];
-
-
-        let problemType =
-            data.problem_type;
-
-
-        if (
-            !allowedTypes.includes(
-                problemType
-            )
-        ) {
-
-            problemType =
-                "Other";
-
-        }
-
-
-        const description =
-            data.description ||
-            "Problem detected in the uploaded image.";
-
-
-        return {
-
-            problem_type:
-                problemType,
-
-            description:
-                description
-
-        };
-
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "Gemini AI error:",
-            error
-        );
-
-        throw error;
-
-    }
-
+    description:
+      analysis.description ||
+      "A public problem was detected in the uploaded image.",
+  };
 }
 
-
+/*
+  Export function for server.js
+*/
 module.exports = {
-
-    analyzeComplaintImage
-
+  analyzeComplaintImage,
 };
