@@ -1,52 +1,61 @@
-
-
-
 const express = require("express");
-
-
 const cors = require("cors");
-//const path = require("path");
 const session = require("express-session");
 const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
 
 require("dotenv").config();
+
+// =====================================================
+// IMPORT AI FUNCTION
+// =====================================================
 
 const {
     analyzeComplaintImage
 } = require("./ai/gemini");
 
+// =====================================================
+// CREATE APP
+// =====================================================
+
 const app = express();
 
-const path = require("path");
-
-app.use(express.static(path.join(__dirname, "../frontend")));
 // =====================================================
 // BASIC MIDDLEWARE
 // =====================================================
 
-
+app.use(
+    cors({
+        origin: [
+            "http://localhost:5500",
+            "http://127.0.0.1:5500",
+            "http://localhost:5501",
+            "http://127.0.0.1:5501",
+            "http://localhost:5000",
+            "http://127.0.0.1:5000"
+        ],
+        credentials: true
+    })
+);
 
 app.use(express.json());
 
+app.use(
+    express.urlencoded({
+        extended: true
+    })
+);
 
 // =====================================================
 // SESSION MANAGEMENT
 // =====================================================
 
-
-app.use(cors({
-    origin: [
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "http://localhost:5501",
-        "http://127.0.0.1:5501",
-        "http://localhost:5000"
-    ],
-    credentials: true
-}));
 app.use(
     session({
-        secret: process.env.SESSION_SECRET || "raiseit-secret-key",
+        secret:
+            process.env.SESSION_SECRET ||
+            "raiseit-secret-key",
 
         resave: false,
 
@@ -60,27 +69,47 @@ app.use(
     })
 );
 
+// =====================================================
+// FRONTEND STATIC FILES
+// =====================================================
+
+app.use(
+    express.static(
+        path.join(__dirname, "../frontend")
+    )
+);
 
 // =====================================================
-// SERVE UPLOADED COMPLAINT PHOTOS
+// UPLOADS FOLDER
+// =====================================================
+
+const uploadsFolder = path.join(
+    __dirname,
+    "uploads"
+);
+
+if (!fs.existsSync(uploadsFolder)) {
+    fs.mkdirSync(uploadsFolder, {
+        recursive: true
+    });
+}
+
+// =====================================================
+// SERVE UPLOADED PHOTOS
 // =====================================================
 
 app.use(
     "/uploads",
-    express.static(
-        path.join(__dirname, "uploads")
-    )
+    express.static(uploadsFolder)
 );
-
 
 // =====================================================
 // AI IMAGE UPLOAD CONFIGURATION
 // =====================================================
 
 const aiUpload = multer({
-    dest: path.join(__dirname, "uploads")
+    dest: uploadsFolder
 });
-
 
 // =====================================================
 // GEMINI AI IMAGE ANALYSIS ROUTE
@@ -90,92 +119,107 @@ app.post(
     "/api/ai/analyze-photo",
     aiUpload.single("photo"),
     async (req, res) => {
-
         let uploadedImagePath = null;
 
         try {
-
             if (!req.file) {
-
                 return res.status(400).json({
                     success: false,
                     message: "No image uploaded"
                 });
-
             }
 
             uploadedImagePath = req.file.path;
 
             console.log(
-                "Gemini analyzing:",
+                "===================================="
+            );
+
+            console.log(
+                "AI IMAGE ANALYSIS REQUEST"
+            );
+
+            console.log(
+                "Uploaded image:",
                 uploadedImagePath
+            );
+
+            console.log(
+                "===================================="
             );
 
             const result =
                 await analyzeComplaintImage(
                     uploadedImagePath
                 );
-return res.status(200).json({
 
-    success: true,
+            const problemType =
+                result.problem_type ||
+                result.category ||
+                "Other";
 
-    analysis: {
-        problem_type: result.problem_type || "Other",
-        description: result.description || ""
-    }
+            const description =
+                result.description || "";
 
-});
+            console.log(
+                "Detected problem:",
+                problemType
+            );
+
+            console.log(
+                "AI description:",
+                description
+            );
+
+            return res.status(200).json({
+                success: true,
+
+                analysis: {
+                    problem_type: problemType,
+                    category: problemType,
+                    description: description
+                }
+            });
 
         } catch (error) {
-
             console.error(
                 "AI analysis route error:",
                 error.message
             );
 
             return res.status(500).json({
-
                 success: false,
-
-                message: "Unable to analyze image",
-
-                error: error.message
-
+                message: "Unable to analyze image"
             });
 
         } finally {
-
+            // Delete temporary AI image
             if (
                 uploadedImagePath &&
-                require("fs").existsSync(uploadedImagePath)
+                fs.existsSync(uploadedImagePath)
             ) {
-
-                require("fs").unlink(
+                fs.unlink(
                     uploadedImagePath,
                     (deleteError) => {
-
                         if (deleteError) {
-
                             console.error(
                                 "Temporary image deletion failed:",
                                 deleteError.message
                             );
-
+                        } else {
+                            console.log(
+                                "Temporary AI image deleted"
+                            );
                         }
-
                     }
                 );
-
             }
-
         }
-
     }
 );
 
-
 // =====================================================
-// IMPORT EXISTING ROUTES
+// IMPORT ROUTES
 // =====================================================
 
 const complaintRoutes =
@@ -193,7 +237,6 @@ const officialRoutes =
 const officialAuthRoutes =
     require("./routes/officialAuthRoutes");
 
-
 // =====================================================
 // COMPLAINT ROUTES
 // =====================================================
@@ -202,7 +245,6 @@ app.use(
     "/api/complaints",
     complaintRoutes
 );
-
 
 // =====================================================
 // CITIZEN ROUTES
@@ -213,7 +255,6 @@ app.use(
     citizenRoutes
 );
 
-
 // =====================================================
 // LOCATION ROUTES
 // =====================================================
@@ -222,7 +263,6 @@ app.use(
     "/api/location",
     locationRoutes
 );
-
 
 // =====================================================
 // OFFICIAL ROUTES
@@ -233,7 +273,6 @@ app.use(
     officialRoutes
 );
 
-
 // =====================================================
 // OFFICIAL AUTH ROUTES
 // =====================================================
@@ -243,31 +282,57 @@ app.use(
     officialAuthRoutes
 );
 
-
 // =====================================================
-// HOME / SERVER TEST
+// HOME TEST ROUTE
 // =====================================================
 
 app.get("/", (req, res) => {
-
     res.json({
+        success: true,
         message: "RaiseIt Backend is running"
     });
-
 });
 
+// =====================================================
+// 404 ROUTE
+// =====================================================
+
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: "API route not found"
+    });
+});
 
 // =====================================================
-// SERVER
+// ERROR HANDLER
+// =====================================================
+
+app.use((error, req, res, next) => {
+    console.error(
+        "Global server error:",
+        error
+    );
+
+    res.status(500).json({
+        success: false,
+        message: "Internal server error"
+    });
+});
+
+// =====================================================
+// START SERVER
 // =====================================================
 
 const PORT =
     process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-
     console.log(
         `RaiseIt server running on port ${PORT}`
     );
 
+    console.log(
+        `Frontend/API available at http://localhost:${PORT}`
+    );
 });

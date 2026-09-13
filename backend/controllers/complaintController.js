@@ -1,82 +1,205 @@
-
 const db = require("../db");
 const path = require("path");
 
 const {
     classifyComplaintImage
 } = require("../geminiService");
+
+const {
+    sendComplaintEmail
+} = require("../utils/emailService");
+
+// ==================================================
+// CATEGORY TO DEPARTMENT MAP
+// ==================================================
+
 const CATEGORY_DEPARTMENT_MAP = {
     "Street Light Damage": "Electricity",
+    "Street Light": "Electricity",
+    "Streetlight Damage": "Electricity",
+
     "Drainage": "Sanitation",
-    "Road Damage": "Roads and Drainage",
+    "Drainage Problem": "Sanitation",
+
     "Garbage": "Sanitation",
+    "Garbage Problem": "Sanitation",
+
+    "Road Damage": "Roads and Drainage",
+    "Road Problem": "Roads and Drainage",
+
     "Water Supply": "Water Supply",
+    "Water Problem": "Water Supply",
+
+    "Electricity": "Electricity",
+    "Power Problem": "Electricity",
+
     "Other": "Other"
 };
-function findOfficer(department, locationText, callback) {
 
-    if (!locationText) {
-        return callback(null, null);
+// ==================================================
+// NORMALIZE TEXT
+// ==================================================
+
+function normalize(value) {
+    if (!value) {
+        return "";
     }
 
-    const location = locationText.toLowerCase();
+    return String(value)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+}
+
+// ==================================================
+// GET DEPARTMENT
+// ==================================================
+
+function getDepartment(category) {
+    const normalizedCategory = normalize(category);
+
+    for (const key of Object.keys(CATEGORY_DEPARTMENT_MAP)) {
+        if (normalize(key) === normalizedCategory) {
+            return CATEGORY_DEPARTMENT_MAP[key];
+        }
+    }
+
+    if (
+        normalizedCategory.includes("street") ||
+        normalizedCategory.includes("light") ||
+        normalizedCategory.includes("electric")
+    ) {
+        return "Electricity";
+    }
+
+    if (
+        normalizedCategory.includes("drain") ||
+        normalizedCategory.includes("garbage") ||
+        normalizedCategory.includes("sanitation")
+    ) {
+        return "Sanitation";
+    }
+
+    if (
+        normalizedCategory.includes("road")
+    ) {
+        return "Roads and Drainage";
+    }
+
+    if (
+        normalizedCategory.includes("water")
+    ) {
+        return "Water Supply";
+    }
+
+    return "Other";
+}
+
+// ==================================================
+// FIND OFFICER
+// ==================================================
+
+function findOfficer(locationData, department, callback) {
+    const village = normalize(locationData.village);
+    const mandal = normalize(locationData.mandal);
+    const district = normalize(locationData.district);
+    const locationText = normalize(locationData.locationText);
+
+    console.log("Searching officer with:");
+    console.log("Department:", department);
+    console.log("Village:", village);
+    console.log("Mandal:", mandal);
+    console.log("District:", district);
 
     const sql = `
         SELECT
             id,
             fullname,
+            email,
             department,
+            designation,
             district,
             mandal,
             village
         FROM officials
-        WHERE LOWER(department) = ?
+        WHERE LOWER(TRIM(department)) = ?
         ORDER BY
             CASE
-                WHEN LOWER(?) LIKE CONCAT('%', LOWER(village), '%')
+                WHEN ? <> ''
+                     AND LOWER(TRIM(village)) = ?
                     THEN 1
-                WHEN LOWER(?) LIKE CONCAT('%', LOWER(mandal), '%')
+
+                WHEN ? <> ''
+                     AND LOWER(TRIM(mandal)) = ?
                     THEN 2
-                WHEN LOWER(?) LIKE CONCAT('%', LOWER(district), '%')
+
+                WHEN ? <> ''
+                     AND LOWER(TRIM(district)) = ?
                     THEN 3
-                ELSE 4
+
+                WHEN ? <> ''
+                     AND LOWER(?) LIKE CONCAT('%', LOWER(TRIM(village)), '%')
+                    THEN 4
+
+                WHEN ? <> ''
+                     AND LOWER(?) LIKE CONCAT('%', LOWER(TRIM(mandal)), '%')
+                    THEN 5
+
+                WHEN ? <> ''
+                     AND LOWER(?) LIKE CONCAT('%', LOWER(TRIM(district)), '%')
+                    THEN 6
+
+                ELSE 7
             END,
             id ASC
         LIMIT 1
     `;
 
-    db.query(
-        sql,
-        [
-            department,
-            location,
-            location,
-            location
-        ],
-        (error, rows) => {
+    const values = [
+        normalize(department),
 
-            if (error) {
-                console.error(
-                    "Officer search error:",
-                    error
-                );
+        village,
+        village,
 
-                return callback(error);
-            }
+        mandal,
+        mandal,
 
-            if (rows.length === 0) {
-                return callback(null, null);
-            }
+        district,
+        district,
 
-            callback(null, rows[0]);
+        locationText,
+        locationText,
+
+        locationText,
+        locationText,
+
+        locationText,
+        locationText
+    ];
+
+    db.query(sql, values, (error, rows) => {
+        if (error) {
+            console.error(
+                "Officer search error:",
+                error
+            );
+
+            return callback(error);
         }
-    );
+
+        if (!rows || rows.length === 0) {
+            return callback(null, null);
+        }
+
+        return callback(null, rows[0]);
+    });
 }
+
 // ==================================================
 // SUBMIT COMPLAINT
-// ====================================================
-const submitComplaint = async (req, res) => {
+// ==================================================
 
+const submitComplaint = async (req, res) => {
     console.log("==========================================");
     console.log("NEW COMPLAINT SUBMISSION");
     console.log("==========================================");
@@ -85,11 +208,21 @@ const submitComplaint = async (req, res) => {
         citizen_token,
         latitude,
         longitude,
-        manual_location
+        manual_location,
+
+        location_address,
+        village,
+        mandal,
+        district,
+        state,
+
+        category,
+        description
     } = req.body;
 
-    const photo = req.file ? req.file.filename : null;
-
+    const photo = req.file
+        ? req.file.filename
+        : null;
 
     // ==================================================
     // VALIDATION
@@ -109,7 +242,6 @@ const submitComplaint = async (req, res) => {
         });
     }
 
-
     const gpsAvailable =
         latitude !== undefined &&
         longitude !== undefined &&
@@ -117,140 +249,122 @@ const submitComplaint = async (req, res) => {
         longitude !== "";
 
     const manualLocationAvailable =
-        manual_location !== undefined &&
-        manual_location.trim() !== "";
-
+        manual_location &&
+        String(manual_location).trim() !== "";
 
     if (!gpsAvailable && !manualLocationAvailable) {
         return res.status(400).json({
             success: false,
-            message: "GPS location or manual location is required"
+            message:
+                "GPS location or manual location is required"
         });
     }
 
-
     // ==================================================
-    // GEMINI IMAGE CLASSIFICATION
+    // AI CLASSIFICATION
     // ==================================================
 
-    let detectedCategory;
-    let aiDescription;
+    let detectedCategory = category || "";
+    let aiDescription = description || "";
 
-    try {
+    /*
+       If frontend already supplied category and description,
+       use them.
 
-        const imagePath = path.join(
-            __dirname,
-            "..",
-            "uploads",
-            photo
-        );
+       Otherwise, run Gemini in backend.
+    */
 
-        console.log("Reading complaint image...");
-        console.log("Sending image to Gemini...");
+    if (!detectedCategory || !aiDescription) {
+        try {
+            const imagePath = path.join(
+                __dirname,
+                "..",
+                "uploads",
+                photo
+            );
 
-        const aiResult =
-            await classifyComplaintImage(imagePath);
+            console.log(
+                "Running backend Gemini classification..."
+            );
 
-        console.log(
-            "Gemini result:",
-            aiResult
-        );
+            const aiResult =
+                await classifyComplaintImage(imagePath);
 
+            detectedCategory =
+                detectedCategory ||
+                aiResult.category ||
+                aiResult.problem_type ||
+                "Other";
 
-        detectedCategory =
-            aiResult.category;
+            aiDescription =
+                aiDescription ||
+                aiResult.description ||
+                "";
 
-        aiDescription =
-            aiResult.description || null;
-
-
-        if (!detectedCategory) {
+        } catch (error) {
+            console.error(
+                "Gemini classification error:",
+                error
+            );
 
             return res.status(500).json({
                 success: false,
                 message:
-                    "Gemini could not detect the complaint category"
+                    "Failed to analyze complaint image"
             });
         }
-
-
-    } catch (error) {
-
-        console.error(
-            "Gemini classification error:",
-            error
-        );
-
-        return res.status(500).json({
-            success: false,
-            message:
-                "Failed to analyze complaint image"
-        });
     }
 
-
-    // ==================================================
-    // CATEGORY → DEPARTMENT
-    // ==================================================
+    if (!detectedCategory) {
+        detectedCategory = "Other";
+    }
 
     const department =
-        CATEGORY_DEPARTMENT_MAP[
-            detectedCategory
-        ] || "Other";
-
-
-    console.log(
-        "Detected Category:",
-        detectedCategory
-    );
-
-    console.log(
-        "Required Department:",
-        department
-    );
-
+        getDepartment(detectedCategory);
 
     // ==================================================
-    // CREATE LOCATION TEXT
+    // LOCATION PREPARATION
     // ==================================================
 
-    let locationText = "";
+    let finalLocation = "";
 
     if (manualLocationAvailable) {
-
-        locationText =
-            manual_location;
-
+        finalLocation = String(manual_location).trim();
+    } else if (location_address) {
+        finalLocation = String(location_address).trim();
     } else {
-
-        locationText =
-            `${latitude}, ${longitude}`;
+        finalLocation =
+            [village, mandal, district, state]
+                .filter(Boolean)
+                .join(", ");
     }
 
+    const locationData = {
+        village: village || "",
+        mandal: mandal || "",
+        district: district || "",
+        state: state || "",
+        locationText: finalLocation
+    };
 
-    console.log(
-        "Complaint Location:",
-        locationText
-    );
-
+    console.log("Final readable location:", finalLocation);
 
     // ==================================================
-    // FIND CITIZEN USING TOKEN
+    // FIND OR CREATE CITIZEN
     // ==================================================
 
     const findCitizenSQL = `
         SELECT id
         FROM citizens
         WHERE citizen_token = ?
+        LIMIT 1
     `;
 
     db.query(
         findCitizenSQL,
         [citizen_token],
         (findError, citizenRows) => {
-
             if (findError) {
-
                 console.error(
                     "Citizen lookup error:",
                     findError
@@ -258,18 +372,11 @@ const submitComplaint = async (req, res) => {
 
                 return res.status(500).json({
                     success: false,
-                    message:
-                        "Failed to find citizen"
+                    message: "Failed to find citizen"
                 });
             }
 
-
-            // ==================================================
-            // CREATE CITIZEN IF NOT FOUND
-            // ==================================================
-
             if (citizenRows.length === 0) {
-
                 const insertCitizenSQL = `
                     INSERT INTO citizens
                     (citizen_token)
@@ -280,9 +387,7 @@ const submitComplaint = async (req, res) => {
                     insertCitizenSQL,
                     [citizen_token],
                     (insertError, insertResult) => {
-
                         if (insertError) {
-
                             console.error(
                                 "Citizen creation error:",
                                 insertError
@@ -300,37 +405,22 @@ const submitComplaint = async (req, res) => {
                         );
                     }
                 );
-
             } else {
-
                 saveComplaint(
                     citizenRows[0].id
                 );
             }
 
-
             // ==================================================
-            // FIND OFFICER AND SAVE COMPLAINT
+            // SAVE COMPLAINT
             // ==================================================
 
             function saveComplaint(citizenId) {
-
-                console.log(
-                    "Searching for matching officer..."
-                );
-
                 findOfficer(
+                    locationData,
                     department,
-                    locationText,
                     (officerError, officer) => {
-
                         if (officerError) {
-
-                            console.error(
-                                "Officer search error:",
-                                officerError
-                            );
-
                             return res.status(500).json({
                                 success: false,
                                 message:
@@ -338,41 +428,22 @@ const submitComplaint = async (req, res) => {
                             });
                         }
 
-
                         if (officer) {
-
                             console.log(
                                 "Officer assigned:",
                                 officer.fullname
                             );
-
-                            console.log(
-                                "Officer ID:",
-                                officer.id
-                            );
-
                         } else {
-
                             console.log(
                                 "No matching officer found"
                             );
                         }
-
-
-                        // ==================================================
-                        // GENERATE COMPLAINT ID
-                        // ==================================================
 
                         const complaintId =
                             "RI-" +
                             new Date().getFullYear() +
                             "-" +
                             Date.now();
-
-
-                        // ==================================================
-                        // SAVE COMPLAINT
-                        // ==================================================
 
                         const complaintSQL = `
                             INSERT INTO complaints
@@ -391,40 +462,32 @@ const submitComplaint = async (req, res) => {
                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         `;
 
-
                         const values = [
-
                             complaintId,
-
                             citizenId,
-
                             photo,
-
                             detectedCategory,
-
-                            aiDescription,
-
-                            latitude || null,
-
-                            longitude || null,
-
-                            manual_location || null,
-
+                            aiDescription || null,
+                            gpsAvailable
+                                ? latitude
+                                : null,
+                            gpsAvailable
+                                ? longitude
+                                : null,
+                            manualLocationAvailable
+                                ? manual_location
+                                : null,
                             officer
                                 ? officer.id
                                 : null,
-
                             "Pending"
                         ];
-
 
                         db.query(
                             complaintSQL,
                             values,
-                            (complaintError) => {
-
+                            async (complaintError) => {
                                 if (complaintError) {
-
                                     console.error(
                                         "Complaint save error:",
                                         complaintError
@@ -433,53 +496,72 @@ const submitComplaint = async (req, res) => {
                                     return res.status(500).json({
                                         success: false,
                                         message:
-                                            "Failed to save complaint"
+                                            "Failed to save complaint",
+                                        error:
+                                            complaintError.message
                                     });
                                 }
 
+                                const complaintData = {
+                                    complaint_id:
+                                        complaintId,
+
+                                    category:
+                                        detectedCategory,
+
+                                    department:
+                                        department,
+
+                                    description:
+                                        aiDescription,
+
+                                    location:
+                                        finalLocation
+                                };
 
                                 // ==================================================
-                                // SUCCESS
+                                // SEND EMAIL
                                 // ==================================================
 
-                                console.log(
-                                    "Complaint saved successfully"
-                                );
+                                let emailStatus =
+                                    "Not sent";
 
-                                console.log(
-                                    "Complaint ID:",
-                                    complaintId
-                                );
+                                if (officer && officer.email) {
+                                    try {
+                                        await sendComplaintEmail(
+                                            officer,
+                                            complaintData
+                                        );
 
-                                console.log(
-                                    "Category:",
-                                    detectedCategory
-                                );
+                                        emailStatus =
+                                            "Sent";
 
-                                console.log(
-                                    "Department:",
-                                    department
-                                );
+                                    } catch (emailError) {
+                                        console.error(
+                                            "Officer email error:",
+                                            emailError.message
+                                        );
 
-                                console.log(
-                                    "Assigned Officer:",
-                                    officer
-                                        ? officer.fullname
-                                        : "Not assigned"
-                                );
+                                        emailStatus =
+                                            "Failed";
+                                    }
+                                }
 
+                                // ==================================================
+                                // SUCCESS RESPONSE
+                                // ==================================================
 
                                 return res.status(201).json({
-
                                     success: true,
 
-                                    message:
-                                        officer
-                                            ? "Complaint submitted and assigned successfully"
-                                            : "Complaint submitted successfully, but no matching officer was found",
+                                    message: officer
+                                        ? "Complaint submitted and officer assigned"
+                                        : "Complaint submitted, but no matching officer found",
+
+                                    email_status:
+                                        emailStatus,
 
                                     complaint: {
-
                                         complaint_id:
                                             complaintId,
 
@@ -496,13 +578,34 @@ const submitComplaint = async (req, res) => {
                                             aiDescription,
 
                                         latitude:
-                                            latitude || null,
+                                            gpsAvailable
+                                                ? latitude
+                                                : null,
 
                                         longitude:
-                                            longitude || null,
+                                            gpsAvailable
+                                                ? longitude
+                                                : null,
+
+                                        location:
+                                            finalLocation,
+
+                                        village:
+                                            village || null,
+
+                                        mandal:
+                                            mandal || null,
+
+                                        district:
+                                            district || null,
+
+                                        state:
+                                            state || null,
 
                                         manual_location:
-                                            manual_location || null,
+                                            manualLocationAvailable
+                                                ? manual_location
+                                                : null,
 
                                         assigned_officer_id:
                                             officer
@@ -518,8 +621,14 @@ const submitComplaint = async (req, res) => {
                                                     fullname:
                                                         officer.fullname,
 
+                                                    email:
+                                                        officer.email,
+
                                                     department:
                                                         officer.department,
+
+                                                    designation:
+                                                        officer.designation,
 
                                                     district:
                                                         officer.district,
@@ -546,21 +655,10 @@ const submitComplaint = async (req, res) => {
 };
 
 // ==================================================
-// EXPORT
-// ==================================================
-
-
-
-
-//module.exports = {
-  //  submitComplaint
-//};
-// ==================================================
 // GET MY COMPLAINTS
 // ==================================================
 
 const getMyComplaints = (req, res) => {
-
     const { citizen_token } = req.query;
 
     if (!citizen_token) {
@@ -574,13 +672,13 @@ const getMyComplaints = (req, res) => {
         SELECT id
         FROM citizens
         WHERE citizen_token = ?
+        LIMIT 1
     `;
 
     db.query(
         findCitizenSQL,
         [citizen_token],
         (citizenError, citizenRows) => {
-
             if (citizenError) {
                 console.error(citizenError);
 
@@ -619,13 +717,13 @@ const getMyComplaints = (req, res) => {
                 complaintsSQL,
                 [citizenId],
                 (complaintError, complaintRows) => {
-
                     if (complaintError) {
                         console.error(complaintError);
 
                         return res.status(500).json({
                             success: false,
-                            message: "Failed to fetch complaints"
+                            message:
+                                "Failed to fetch complaints"
                         });
                     }
 
@@ -644,22 +742,19 @@ const getMyComplaints = (req, res) => {
 // ==================================================
 
 const updateComplaintStatus = (req, res) => {
-
     const {
         complaint_id,
         status
     } = req.body;
 
-    // Validate input
     if (!complaint_id || !status) {
-
         return res.status(400).json({
             success: false,
-            message: "Complaint ID and status are required"
+            message:
+                "Complaint ID and status are required"
         });
     }
 
-    // Allow only valid statuses
     const allowedStatuses = [
         "Pending",
         "In Progress",
@@ -667,7 +762,6 @@ const updateComplaintStatus = (req, res) => {
     ];
 
     if (!allowedStatuses.includes(status)) {
-
         return res.status(400).json({
             success: false,
             message: "Invalid complaint status"
@@ -684,9 +778,7 @@ const updateComplaintStatus = (req, res) => {
         sql,
         [status, complaint_id],
         (err, result) => {
-
             if (err) {
-
                 console.error(
                     "Status update error:",
                     err
@@ -694,12 +786,12 @@ const updateComplaintStatus = (req, res) => {
 
                 return res.status(500).json({
                     success: false,
-                    message: "Failed to update complaint status"
+                    message:
+                        "Failed to update complaint status"
                 });
             }
 
             if (result.affectedRows === 0) {
-
                 return res.status(404).json({
                     success: false,
                     message: "Complaint not found"
@@ -708,7 +800,8 @@ const updateComplaintStatus = (req, res) => {
 
             return res.json({
                 success: true,
-                message: "Complaint status updated successfully",
+                message:
+                    "Complaint status updated successfully",
                 complaint_id: complaint_id,
                 status: status
             });
@@ -717,32 +810,42 @@ const updateComplaintStatus = (req, res) => {
 };
 
 // ==================================================
-// GET ALL COMPLAINTS - OFFICIAL
+// GET ALL COMPLAINTS
 // ==================================================
 
 const getAllComplaints = (req, res) => {
-
     const sql = `
         SELECT
-            complaint_id,
-            photo,
-            category,
-            description,
-            latitude,
-            longitude,
-            manual_location,
-            status,
-            created_at
-        FROM complaints
-        ORDER BY created_at DESC
+            c.complaint_id,
+            c.photo,
+            c.category,
+            c.description,
+            c.latitude,
+            c.longitude,
+            c.manual_location,
+            c.status,
+            c.created_at,
+
+            o.id AS officer_id,
+            o.fullname AS officer_name,
+            o.email AS officer_email,
+            o.department AS officer_department,
+            o.village AS officer_village,
+            o.mandal AS officer_mandal,
+            o.district AS officer_district
+
+        FROM complaints c
+
+        LEFT JOIN officials o
+            ON c.assigned_officer_id = o.id
+
+        ORDER BY c.created_at DESC
     `;
 
     db.query(
         sql,
         (err, complaintRows) => {
-
             if (err) {
-
                 console.error(
                     "Failed to fetch complaints:",
                     err
@@ -750,7 +853,8 @@ const getAllComplaints = (req, res) => {
 
                 return res.status(500).json({
                     success: false,
-                    message: "Failed to fetch complaints"
+                    message:
+                        "Failed to fetch complaints"
                 });
             }
 
@@ -761,6 +865,7 @@ const getAllComplaints = (req, res) => {
         }
     );
 };
+
 // ==================================================
 // EXPORT
 // ==================================================
@@ -770,6 +875,4 @@ module.exports = {
     getMyComplaints,
     getAllComplaints,
     updateComplaintStatus
-    
-
 };
