@@ -2,6 +2,47 @@
    RAISE IT - COMPLAINT JAVASCRIPT
    Matches new.html + current Node.js/MariaDB backend
    ========================================================= */
+   
+   document.addEventListener("click", function (event) {
+    const link = event.target.closest("a");
+
+    if (link && link.href.includes("new.html")) {
+        console.trace("Navigation to new.html blocked");
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    }
+}, true);
+
+document.addEventListener("submit", function (event) {
+    console.trace("Unexpected form submit blocked");
+    event.preventDefault();
+    event.stopImmediatePropagation();
+}, true);
+   document.addEventListener("click", function (event) {
+    const link = event.target.closest("a");
+
+    if (link && link.href.includes("new.html")) {
+        console.trace("Navigation to new.html blocked");
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    }
+}, true);
+
+document.addEventListener("submit", function (event) {
+    console.trace("Unexpected form submit blocked");
+    event.preventDefault();
+    event.stopImmediatePropagation();
+}, true);
+document.addEventListener("submit", function (event) {
+    console.trace("UNEXPECTED FORM SUBMIT DETECTED");
+    event.preventDefault();
+    event.stopImmediatePropagation();
+}, true);
+console.log("RaiseIt JS started:", new Date().toISOString());
+let aiAnalysisRunning = false;
+let aiAnalysisCompleted = false;
+
+let selectedPhoto = null;
 
 
 /* =========================================================
@@ -9,7 +50,6 @@
    ========================================================= */
 
 let cameraStream = null;
-let selectedPhoto = null;
 let selectedLocation = null;
 
 let geminiAnalysis = {
@@ -17,70 +57,49 @@ let geminiAnalysis = {
     description: ""
 };
 
-let aiAnalysisCompleted = false;
-let aiAnalysisRunning = false;
+
+
 
 
 /* =========================================================
    PAGE LOAD
    ========================================================= */
-
 document.addEventListener("DOMContentLoaded", function () {
 
     console.log("RaiseIt complaint page loaded");
 
-    const uploadInput =
-        document.getElementById("uploadInput");
+    const uploadInput = document.getElementById("uploadInput");
+    const cameraInput = document.getElementById("cameraInput");
 
-    const cameraInput =
-        document.getElementById("cameraInput");
-
-
-    /* -----------------------------------------
-       UPLOAD PHOTO
-       ----------------------------------------- */
-if (uploadInput) {
-    uploadInput.addEventListener("change", function (event) {
-
+    function photoSelected(event) {
         event.preventDefault();
-        event.stopPropagation();
+        event.stopImmediatePropagation();
 
-        if (this.files && this.files.length > 0) {
-            console.log("Photo selected:", this.files[0].name);
-            handlePhoto(this.files[0]);
+        const input = event.currentTarget;
+        const file = input.files && input.files[0];
+
+        if (!file) {
+            return false;
         }
 
-    });
-}
+        
 
-    /* -----------------------------------------
-       CAMERA INPUT
-       Mobile camera fallback
-       ----------------------------------------- */
+        handlePhoto(file);
 
+        return false;
+    }
+
+    // Upload photo
+    if (uploadInput) {
+        uploadInput.addEventListener("change", photoSelected);
+    }
+
+    // Camera photo
     if (cameraInput) {
-
-        cameraInput.addEventListener(
-            "change",
-            function () {
-
-                if (
-                    this.files &&
-                    this.files.length > 0
-                ) {
-
-                    handlePhoto(this.files[0]);
-
-                }
-
-            }
-        );
-
+        cameraInput.addEventListener("change", photoSelected);
     }
 
 });
-
-
 /* =========================================================
    OPEN CAMERA
    ========================================================= */
@@ -370,136 +389,54 @@ function openUpload() {
 
 /* =========================================================
    HANDLE PHOTO
-   ========================================================= */
-
-function handlePhoto(file) {
-
-    if (!file) {
-
-        return;
-
+   */
+   if (event) {
+        event.preventDefault();
+        event.stopPropagation();
     }
 
-
-    /* -----------------------------------------
-       Check file type
-       ----------------------------------------- */
+ function handlePhoto(file) {
+    if (!file) {
+        return;
+    }
 
     if (
         !file.type ||
         !file.type.startsWith("image/")
     ) {
-
-        alert(
-            "Please select an image file."
-        );
-
+        alert("Please select an image file.");
         return;
-
     }
 
-
-    /* -----------------------------------------
-       Maximum 5 MB
-       ----------------------------------------- */
-
-    if (
-        file.size > 5 * 1024 * 1024
-    ) {
-
-        alert(
-            "Photo must be less than 5 MB."
-        );
-
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Photo must be less than 5 MB.");
         return;
-
     }
 
-
-    selectedPhoto =
-        file;
-
-
-    /* Reset old AI result */
+    selectedPhoto = file;
 
     geminiAnalysis = {
         problem_type: "Other",
         description: ""
     };
 
-    aiAnalysisCompleted =
-        false;
+   
 
-    aiAnalysisRunning =
-        false;
-
-
-    console.log(
-        "Photo selected:",
-        file.name
-    );
-
-
-    /* Show preview */
+    console.log("Photo selected:", file.name);
 
     showSelectedPhoto(file);
 
-
-    /* -----------------------------------------
-       Start GPS automatically
-       ----------------------------------------- */
-
     startAutomaticLocation();
 
-
-    /* -----------------------------------------
-       Start AI processing
-       ----------------------------------------- */
-
+    // Temporarily disabled
     startAIProcessing(file);
 
 }
-function showSelectedPhoto(file) {
-
-    const preview =
-        document.getElementById("previewImage");
-
-    const photoPreview =
-        document.getElementById("photoPreview");
-
-    const complaintDetails =
-        document.getElementById("complaintDetails");
-
-    if (preview) {
-
-        const imageURL =
-            URL.createObjectURL(file);
-
-        preview.src = imageURL;
-
-        preview.style.display = "block";
-    }
-
-    if (photoPreview) {
-
-        photoPreview.style.display =
-            "block";
-    }
-
-    if (complaintDetails) {
-
-        complaintDetails.style.display =
-            "flex";
-    }
-
-}
-
-
 /* =========================================================
    SHOW PHOTO
    ========================================================= */
 
-/*function showSelectedPhoto(file) {
+function showSelectedPhoto(file) {
 
     const preview =
         document.getElementById("previewImage");
@@ -540,7 +477,7 @@ function showSelectedPhoto(file) {
 
 }
 
-*/
+
 /* =========================================================
    REMOVE PHOTO
    ========================================================= */
@@ -634,260 +571,30 @@ function removePhoto() {
    ========================================================= */
 
 async function startAIProcessing(file) {
-
-    if (!file) {
-
-        return;
-
-    }
-
-
-    /* Prevent duplicate AI requests */
-
-    if (aiAnalysisRunning) {
-
-        console.log(
-            "AI analysis is already running."
-        );
-
-        return;
-
-    }
-
-
-    aiAnalysisRunning =
-        true;
-
-    aiAnalysisCompleted =
-        false;
-
-
-    const problemType =
-        document.getElementById("aiProblemType");
-
-    const problemStatus =
-        document.getElementById("aiProblemStatus");
-
-    const aiDescription =
-        document.getElementById("aiDescription");
-
-
-    if (problemType) {
-
-        problemType.textContent =
-            "Analyzing photo...";
-
-    }
-
-
-    if (problemStatus) {
-
-        problemStatus.textContent =
-            "Gemini AI is analyzing the uploaded image";
-
-    }
-
-
-    if (aiDescription) {
-
-        aiDescription.textContent =
-            "Please wait while Gemini analyzes the problem...";
-
-    }
-
-
-    try {
-
-        const formData =
-            new FormData();
-
-
-        formData.append(
-            "photo",
-            file
-        );
-
-
-        const response =
-            await fetch(
-                "http://localhost:5000/api/ai/analyze-photo",
-                {
-                    method: "POST",
-                    body: formData
-                }
-            );
-
-
-        const data =
-            await response.json();
-
-
-        console.log(
-            "FULL GEMINI BACKEND RESPONSE:",
-            data
-        );
-
-
-        if (
-            !response.ok ||
-            !data.success
-        ) {
-
-            throw new Error(
-                data.message ||
-                "Gemini analysis failed"
-            );
-
-        }
-
-
-        /*
-           Backend response should be:
-
-           {
-             success: true,
-             analysis: {
-               problem_type: "Drainage",
-               description: "..."
-             }
-           }
-        */
-
-        const analysis =
-            data.analysis || {};
-
-
-        /* -----------------------------------------
-           SAVE AI RESULT
-           ----------------------------------------- */
-
-        geminiAnalysis = {
-
-            problem_type:
-                analysis.problem_type ||
-                "Other",
-
-            description:
-                analysis.description ||
-                ""
-
-        };
-
-
-        aiAnalysisCompleted =
-            true;
-
-
-        console.log(
-            "Gemini analysis result:",
-            geminiAnalysis
-        );
-
-
-        /* -----------------------------------------
-           DISPLAY AI PROBLEM TYPE
-           ----------------------------------------- */
-
-        if (problemType) {
-
-            problemType.textContent =
-                geminiAnalysis.problem_type;
-
-        }
-
-
-        /* -----------------------------------------
-           DISPLAY AI STATUS
-           ----------------------------------------- */
-
-        if (problemStatus) {
-
-            problemStatus.textContent =
-                "AI analysis completed";
-
-        }
-
-
-        /* -----------------------------------------
-           DISPLAY AI DESCRIPTION
-           ----------------------------------------- */
-
-        if (aiDescription) {
-
-            aiDescription.textContent =
-                geminiAnalysis.description ||
-                "No description was generated.";
-
-        }
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "Gemini photo analysis error:",
-            error
-        );
-
-
-        /*
-           Fallback result
-
-           The complaint can still be submitted,
-           but category becomes Other.
-        */
-
-        geminiAnalysis = {
-
-            problem_type:
-                "Other",
-
-            description:
-                ""
-
-        };
-
-
-        aiAnalysisCompleted =
-            true;
-
-
-        if (problemType) {
-
-            problemType.textContent =
-                "Other";
-
-        }
-
-
-        if (problemStatus) {
-
-            problemStatus.textContent =
-                "AI analysis unavailable";
-
-        }
-
-
-        if (aiDescription) {
-
-            aiDescription.textContent =
-                "AI analysis could not be completed. " +
-                "You can continue with a manual description.";
-
-        }
-
-    }
-
-    finally {
-
-        aiAnalysisRunning =
-            false;
-
-    }
-
+    console.log("AI function started:", file.name);
+
+    const formData = new FormData();
+    formData.append("photo", file);
+
+    console.log("Before fetch");
+
+    fetch("http://localhost:5000/api/ai/analyze-photo", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => {
+        console.log("Fetch response received:", response.status);
+        return response.text();
+    })
+    .then(result => {
+        console.log("Backend result:", result);
+    })
+    .catch(error => {
+        console.error("Fetch error:", error);
+    });
+
+    console.log("Fetch started without await");
 }
-
-
 /* =========================================================
    GPS LOCATION
    ========================================================= */
