@@ -32,7 +32,7 @@ app.use(express.json());
 // =====================================================
 // SESSION MANAGEMENT
 // =====================================================
-const cors = require("cors");
+
 
 app.use(cors({
     origin: [
