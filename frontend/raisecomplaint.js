@@ -1,16 +1,29 @@
 console.log("Raise It complaint JavaScript loaded");
 
+console.log("Raise It complaint JavaScript loaded");
+
 let selectedPhoto = null;
 let cameraStream = null;
 let selectedLocation = null;
 let aiAnalysisRunning = false;
+let invalidPhotoDetected = false;
+
+function setSubmitButtonEnabled(enabled) {
+  const submitButton =
+    document.getElementById("submitComplaint") ||
+    document.querySelector('[onclick="submitComplaint()"]') ||
+    document.querySelector('button[type="submit"]') ||
+    document.querySelector('input[type="submit"]');
+
+  if (submitButton) {
+    submitButton.disabled = !enabled;
+  }
+}
 
 let geminiAnalysis = {
   problem_type: "Other",
   description: ""
 };
-
-
 // ==========================================
 // OPEN UPLOAD WINDOW
 // ==========================================
@@ -153,15 +166,19 @@ function handlePhoto(file) {
     alert("Photo must be less than 5 MB");
     return;
   }
+selectedPhoto = file;
 
-  selectedPhoto = file;
+aiAnalysisRunning = true;
+invalidPhotoDetected = false;
 
-  aiAnalysisRunning = true;
+// Disable submit button while Gemini is analyzing
+setSubmitButtonEnabled(false);
 
-  geminiAnalysis = {
-    problem_type: "Other",
-    description: ""
-  };
+geminiAnalysis = {
+  problem_type: "Other",
+  description: ""
+};
+  
 
   const previewBox =
     document.getElementById("photoPreview");
@@ -297,10 +314,22 @@ async function startAIProcessing(file) {
       analysis.category ||
       "Other";
 
-    geminiAnalysis.description =
-      analysis.description ||
-      "No description available";
+   geminiAnalysis.description =
+  analysis.description ||
+  "No description available";
 
+invalidPhotoDetected =
+  geminiAnalysis.problem_type.trim().toLowerCase() === "other";
+
+if (invalidPhotoDetected) {
+  alert(
+    "This photo does not show a valid public problem. Please upload another photo."
+  );
+
+  setSubmitButtonEnabled(false);
+} else {
+  setSubmitButtonEnabled(true);
+}
     if (problemType) {
       problemType.textContent =
         geminiAnalysis.problem_type;
@@ -326,7 +355,10 @@ async function startAIProcessing(file) {
   } catch (error) {
     console.error("AI error:", error);
 
-    aiAnalysisRunning = false;
+  aiAnalysisRunning = false;
+invalidPhotoDetected = true;
+
+setSubmitButtonEnabled(false);
 
     if (problemType) {
       problemType.textContent = "Other";
@@ -348,69 +380,104 @@ async function startAIProcessing(file) {
 // ==========================================
 // GPS LOCATION
 // ==========================================
-
 function getGPSLocation() {
-  console.log("Getting GPS location");
+    console.log("Getting GPS location");
 
-  const locationName =
-    document.getElementById("locationName");
+    const locationName =
+        document.getElementById("locationName");
 
-  const locationDetails =
-    document.getElementById("locationDetails");
+    const locationDetails =
+        document.getElementById("locationDetails");
 
-  if (locationName) {
-    locationName.textContent =
-      "Detecting location...";
-  }
-
-  if (locationDetails) {
-    locationDetails.textContent =
-      "Getting your current location";
-  }
-
-  if (!navigator.geolocation) {
-    showManualLocation();
-    return;
-  }
-
-  navigator.geolocation.getCurrentPosition(
-    function (position) {
-      const latitude = position.coords.latitude;
-      const longitude = position.coords.longitude;
-
-      document.getElementById("latitude").value =
-        latitude;
-
-      document.getElementById("longitude").value =
-        longitude;
-
-      reverseLocation(latitude, longitude);
-    },
-
-    function (error) {
-      console.error("GPS error:", error);
-
-      if (locationName) {
-        locationName.textContent =
-          "Location unavailable";
-      }
-
-      if (locationDetails) {
-        locationDetails.textContent =
-          "Please enter location manually";
-      }
-
-      showManualLocation();
-    },
-
-    {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 0
+    if (locationName) {
+        locationName.textContent = "Detecting exact location...";
     }
-  );
-}
 
+    if (locationDetails) {
+        locationDetails.textContent =
+            "Waiting for accurate GPS coordinates...";
+    }
+
+    if (!navigator.geolocation) {
+        console.warn("Geolocation is not supported");
+        showManualLocation();
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+            const accuracy = position.coords.accuracy;
+
+            console.log("GPS latitude:", latitude);
+            console.log("GPS longitude:", longitude);
+            console.log("GPS accuracy:", accuracy, "meters");
+
+            // Reject inaccurate location
+            if (!Number.isFinite(accuracy) || accuracy > 1000) {
+                console.warn(
+                    "GPS location is too inaccurate:",
+                    accuracy,
+                    "meters"
+                );
+
+                if (locationName) {
+                    locationName.textContent =
+                        "Exact location unavailable";
+                }
+
+                if (locationDetails) {
+                    locationDetails.textContent =
+                        "GPS accuracy is low. Please enter your location manually.";
+                }
+
+                showManualLocation();
+                return;
+            }
+
+            const latitudeInput =
+                document.getElementById("latitude");
+
+            const longitudeInput =
+                document.getElementById("longitude");
+
+            if (latitudeInput) {
+                latitudeInput.value = latitude;
+            }
+
+            if (longitudeInput) {
+                longitudeInput.value = longitude;
+            }
+
+            console.log("Accurate GPS accepted");
+
+            reverseLocation(latitude, longitude);
+        },
+
+        function (error) {
+            console.error("GPS error:", error.code, error.message);
+
+            if (locationName) {
+                locationName.textContent =
+                    "Location unavailable";
+            }
+
+            if (locationDetails) {
+                locationDetails.textContent =
+                    "Please enter your location manually.";
+            }
+
+            showManualLocation();
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 30000,
+            maximumAge: 0
+        }
+    );
+}
 
 // ==========================================
 // REVERSE LOCATION
@@ -588,7 +655,12 @@ async function submitComplaint() {
     alert("Please wait until AI analysis is completed");
     return;
   }
-
+ if (invalidPhotoDetected) {
+    alert(
+      "Complaint cannot be submitted because the photo was detected as Other. Please upload a valid problem photo."
+    );
+    return;
+  }
   if (!selectedLocation) {
     alert("Please select or enter a location");
     return;
