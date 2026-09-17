@@ -299,23 +299,29 @@
 
                     <!-- AVATAR -->
 
-                    <div class="profile-card__avatar-wrap">
-<img id="profileImage"
-     src="images/officer-avatar.svg"
-     alt="Government official"
-     class="profile-card__avatar">
+                    <div class="profile-photo">
 
-<button type="button"
-        class="profile-photo-edit"
-        id="changeProfilePhotoBtn"
-        aria-label="Change profile photo">
-    <i class="fa-solid fa-camera"></i>
-</button>
+    <!-- Profile Photo -->
+    <img id="profileImage"
+         src="images/officer-avatar.svg"
+         alt="Government official">
 
-<input type="file"
-       id="profilePhotoInput"
-       accept="image/*"
-       hidden>
+    <!-- Camera Button -->
+    <button type="button"
+            class="camera-btn"
+            id="changeProfilePhotoBtn"
+            aria-label="Change profile photo">
+        <i class="fa-solid fa-camera"></i>
+    </button>
+
+    <!-- Upload Photo -->
+    <input type="file"
+           id="profilePhotoInput"
+           accept="image/*"
+           capture="user"
+           hidden>
+
+</div>
        <div class="camera-modal" id="cameraModal" hidden>
     <div class="camera-box">
 
