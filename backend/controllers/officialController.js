@@ -421,55 +421,63 @@ const loginOfficial = async (req, res) => {
 
                 // STORE USER ROLE
                 req.session.role = "official";
-
-
                 // =========================================
                 // RETURN SUCCESS
                 // =========================================
+		req.session.save((err) => {
+			if(err){
+				console.error(
+					"session save error:",
+					err
+				);
+				return res.status(500).json({
+					success: false,
+					message:"Session error"
+				});
+			}
+        	        return res.status(200).json({
+	
+        	            success: true,
+		
+                	    message:
+                        	"Official login successful",
 
-                return res.status(200).json({
+	                    official: {
 
-                    success: true,
+        	                id:
+                	            official.id,
+		
+                	        fullname:
+                        	    official.fullname,
+	
+        	                email:
+                	            official.email,
+		
+                	        mobile:
+                        	    official.mobile,
+	
+        	                department:
+                        	    official.department,
 
-                    message:
-                        "Official login successful",
+                	        designation:
+        	                    official.designation,
+	
+                	        district:
+        	                    official.district,
+	
+                	        mandal:
+                        	    official.mandal,
+		
+                	        village:
+                        	    official.village,
 
-                    official: {
+                       		 email_verified:
+                        		 official.email_verified
+	
+        	            }
 
-                        id:
-                            official.id,
-
-                        fullname:
-                            official.fullname,
-
-                        email:
-                            official.email,
-
-                        mobile:
-                            official.mobile,
-
-                        department:
-                            official.department,
-
-                        designation:
-                            official.designation,
-
-                        district:
-                            official.district,
-
-                        mandal:
-                            official.mandal,
-
-                        village:
-                            official.village,
-
-                        email_verified:
-                            official.email_verified
-
-                    }
-
-                });
-
+	                });
+		});
             }
         );
 
@@ -544,8 +552,8 @@ const logoutOfficial = (req, res) => {
 // =====================================================
 
 const checkOfficialSession = (req, res) => {
-
-    if (
+   
+   if (
         req.session &&
         req.session.officialId &&
         req.session.role === "official"

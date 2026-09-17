@@ -22,20 +22,43 @@
   document.addEventListener("DOMContentLoaded", function () {
     const logoutBtn = document.getElementById("logoutBtn");
 
-    logoutBtn && logoutBtn.addEventListener("click", function () {
-      showState("loadingState");
+    logoutBtn && logoutBtn.addEventListener("click", async function () {
 
-      // Clear any locally stored session/preference data on logout
-      try {
-        localStorage.removeItem("raiseit_session");
-      } catch (e) { /* ignore storage errors */ }
+  showState("loadingState");
 
-      setTimeout(function () {
-        showState("successState");
-        setTimeout(function () {
-          window.location.href = LOGIN_URL;
-        }, REDIRECT_DELAY_MS);
-      }, LOADING_DURATION_MS);
-    });
-  });
+  try {
+
+    await fetch(
+      "http://localhost:5000/api/officials/logout",
+      {
+        method: "POST",
+        credentials: "include"
+      }
+    );
+
+    localStorage.removeItem("raiseit_session");
+
+  } catch (error) {
+
+    console.error(
+      "Logout API Error:",
+      error
+    );
+
+  }
+
+  setTimeout(function () {
+
+    showState("successState");
+
+    setTimeout(function () {
+
+      window.location.href = LOGIN_URL;
+
+    }, REDIRECT_DELAY_MS);
+
+  }, LOADING_DURATION_MS);
+
+});
+});
 })();

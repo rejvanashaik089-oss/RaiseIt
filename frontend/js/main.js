@@ -145,6 +145,20 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+	fetch(
+		"http://localhost:5000/api/officials/session",
+		{
+			credentials: "include"
+		}
+	)
+	.then(response => {
+		if(!response.ok){
+			window.location.href="official-login.html";
+		}
+	})
+	.catch(() => {
+		window.location.href="official-login.html";
+	});
     initSidebar();
     initActiveLink();
     syncNotificationBadge();

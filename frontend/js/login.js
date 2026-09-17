@@ -72,7 +72,7 @@ loginForm.addEventListener("submit", async function (event) {
             `${API_URL}/officials/login`,
             {
                 method: "POST",
-
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json"
                 },
