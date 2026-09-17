@@ -294,7 +294,7 @@ router.post(
 router.put(
 
     "/:complaintId/status",
-
+    upload.single("proof"),
     updateComplaintStatus
 
 );

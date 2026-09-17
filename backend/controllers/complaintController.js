@@ -707,6 +707,7 @@ const getMyComplaints = (req, res) => {
                     longitude,
                     manual_location,
                     status,
+                    official_proof_photo,
                     created_at
                 FROM complaints
                 WHERE citizen_id = ?
@@ -741,74 +742,10 @@ const getMyComplaints = (req, res) => {
 // UPDATE COMPLAINT STATUS
 // ==================================================
 
-const updateComplaintStatus = (req, res) => {
-    const {
-        complaint_id,
-        status
-    } = req.body;
+    
+           
 
-    if (!complaint_id || !status) {
-        return res.status(400).json({
-            success: false,
-            message:
-                "Complaint ID and status are required"
-        });
-    }
-
-    const allowedStatuses = [
-        "Pending",
-        "In Progress",
-        "Resolved"
-    ];
-
-    if (!allowedStatuses.includes(status)) {
-        return res.status(400).json({
-            success: false,
-            message: "Invalid complaint status"
-        });
-    }
-
-    const sql = `
-        UPDATE complaints
-        SET status = ?
-        WHERE complaint_id = ?
-    `;
-
-    db.query(
-        sql,
-        [status, complaint_id],
-        (err, result) => {
-            if (err) {
-                console.error(
-                    "Status update error:",
-                    err
-                );
-
-                return res.status(500).json({
-                    success: false,
-                    message:
-                        "Failed to update complaint status"
-                });
-            }
-
-            if (result.affectedRows === 0) {
-                return res.status(404).json({
-                    success: false,
-                    message: "Complaint not found"
-                });
-            }
-
-            return res.json({
-                success: true,
-                message:
-                    "Complaint status updated successfully",
-                complaint_id: complaint_id,
-                status: status
-            });
-        }
-    );
-};
-
+            
 // ==================================================
 // GET ALL COMPLAINTS
 // ==================================================
@@ -861,6 +798,83 @@ const getAllComplaints = (req, res) => {
             return res.json({
                 success: true,
                 complaints: complaintRows
+            });
+        }
+    );
+};
+
+// ==================================================
+// UPDATE COMPLAINT STATUS WITH OFFICIAL PROOF
+// ==================================================
+
+const updateComplaintStatus = (req, res) => {
+
+    const { complaint_id, status } = req.body;
+
+    if (!complaint_id || !status) {
+        return res.status(400).json({
+            success: false,
+            message: "Complaint ID and status are required"
+        });
+    }
+
+    const allowedStatuses = [
+        "In Progress",
+        "Resolved"
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+        return res.status(400).json({
+            success: false,
+            message: "Status must be In Progress or Resolved"
+        });
+    }
+
+    // Proof photo is mandatory
+    if (!req.file) {
+        return res.status(400).json({
+            success: false,
+            message: "Proof photo is required before updating status"
+        });
+    }
+
+    const proofPhoto = req.file.filename;
+
+    const sql = `
+        UPDATE complaints
+        SET
+            status = ?,
+            official_proof_photo = ?
+        WHERE complaint_id = ?
+    `;
+
+    db.query(
+        sql,
+        [status, proofPhoto, complaint_id],
+        (err, result) => {
+
+            if (err) {
+                console.error("Status update error:", err);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Failed to update complaint status"
+                });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Complaint not found"
+                });
+            }
+
+            return res.json({
+                success: true,
+                message: "Complaint status updated successfully",
+                complaint_id,
+                status,
+                official_proof_photo: proofPhoto
             });
         }
     );

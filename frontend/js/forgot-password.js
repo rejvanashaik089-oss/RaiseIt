@@ -155,7 +155,7 @@ verifyOtpBtn.addEventListener("click", async function () {
     try {
 
         const response = await fetch(
-    `       ${API_URL}/verify-otp`,
+           ` ${API_URL}/verify-otp`,
             {
                 method: "POST",
 
@@ -308,9 +308,6 @@ emailInput.addEventListener("input", function () {
         const email =
             document.getElementById("email").value.trim();
 
-        const employeeId =
-            document.getElementById("employeeId").value.trim();
-
         const newPassword =
             document.getElementById("newPassword").value;
 
@@ -340,19 +337,6 @@ emailInput.addEventListener("input", function () {
 
             return;
         }
-
-
-        // ========================================
-        // EMPLOYEE ID VALIDATION
-        // ========================================
-
-        if (!employeeId) {
-
-            alert("Please enter your Employee ID.");
-
-            return;
-        }
-
 
         // ========================================
         // PASSWORD VALIDATION
@@ -432,10 +416,7 @@ emailInput.addEventListener("input", function () {
 
                     body: JSON.stringify({
 
-                        email: email,
-
-                        employeeId: employeeId,
-
+                        email: email,                                  
                         newPassword: newPassword
 
                     })
