@@ -83,7 +83,7 @@
             </div>
 
             <div class="total-complaints">
-                <strong>2</strong>
+                <strong>0</strong>
                 <span>Total</span>
             </div>
         </div>
@@ -96,12 +96,140 @@
 
         </div>
        
-        
+    <!-- ==================================================
+     UPDATE STATUS MODAL
+     ================================================== -->
+
+<div id="statusModal" class="status-modal">
+
+    <div class="status-modal-content">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closeStatusModal()"
+        >
+            &times;
+        </button>
+
+        <h2>Update Complaint Status</h2>
+
+        <p id="modalComplaintId" class="modal-complaint-id">
+            Complaint
+        </p>
+
+        <!-- Proof upload -->
+
+        <div class="proof-upload-section">
+
+            <label for="proofInput">
+                Upload Proof Picture
+            </label>
+
+            <p class="proof-help">
+                Upload a picture showing the completed work.
+            </p>
+
+            <label
+                for="proofInput"
+                class="proof-upload-box"
+            >
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                <span>
+                    Click to upload proof
+                </span>
+
+                <small>
+                    Image only · Maximum 5 MB
+                </small>
+            </label>
+
+            <input
+                type="file"
+                id="proofInput"
+                accept="image/*"
+                onchange="handleProofUpload(event)"
+                hidden
+            >
+
+            <img
+                id="proofPreview"
+                class="proof-preview"
+                alt="Proof preview"
+            >
+
+        </div>
+
+        <!-- Status buttons -->
+
+        <div class="status-options">
+
+            <button
+                type="button"
+                class="status-option processing-option"
+                onclick="submitStatusUpdate('In Progress')"
+            >
+                <i class="fa-solid fa-spinner"></i>
+                Processing
+            </button>
+
+            <button
+                type="button"
+                class="status-option resolved-option"
+                onclick="submitStatusUpdate('Resolved')"
+            >
+                <i class="fa-solid fa-circle-check"></i>
+                Resolved
+            </button>
+
+        </div>
+
+        <button
+            type="button"
+            class="cancel-modal-btn"
+            onclick="closeStatusModal()"
+        >
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     PROOF VIEW MODAL
+     ================================================== -->
+
+<div id="proofModal" class="status-modal">
+
+    <div class="proof-modal-content">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closeProofModal()"
+        >
+            &times;
+        </button>
+
+        <h2>Official Proof</h2>
+
+        <img
+            id="proofModalImage"
+            src=""
+            alt="Official uploaded proof"
+        >
+
+    </div>
+
+</div>    
 
     </main>
 
 
-    <script src="complaints.js"></script>
+    <script src="official-complaints.js"></script>
 
 </body>
 </html>

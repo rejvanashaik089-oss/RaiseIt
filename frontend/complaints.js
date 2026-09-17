@@ -159,7 +159,13 @@ function createComplaintCard(complaint) {
 
     const status =
         complaint.status || "Pending";
-
+ 
+   const proofUrl =
+    complaint.official_proof_photo
+        ? `${API_URL}/uploads/${encodeURIComponent(
+            complaint.official_proof_photo
+        )}`
+        : "";
 
     const photoUrl =
         complaint.photo
@@ -306,6 +312,26 @@ function createComplaintCard(complaint) {
                         </p>
 
                     </div>
+                          ${
+    proofUrl
+        ?
+        `
+        <div class="proof-action">
+
+            <button
+                type="button"
+                class="view-proof-btn"
+                onclick="viewCitizenProof('${proofUrl}')"
+            >
+                <i class="fa-solid fa-image"></i>
+                View Proof
+            </button>
+
+        </div>
+        `
+        :
+        ""
+}
 
                 </div>
 
@@ -375,3 +401,36 @@ document.addEventListener(
 
     }
 );
+
+// ==================================================
+// CITIZEN VIEW PROOF
+// ==================================================
+
+function viewCitizenProof(imageUrl) {
+
+    const modal =
+        document.getElementById("citizenProofModal");
+
+    const image =
+        document.getElementById("citizenProofImage");
+
+    if (!modal || !image) {
+        console.error("Citizen proof modal not found");
+        return;
+    }
+
+    image.src = imageUrl;
+
+    modal.classList.add("show");
+}
+
+
+function closeCitizenProof() {
+
+    const modal =
+        document.getElementById("citizenProofModal");
+
+    if (modal) {
+        modal.classList.remove("show");
+    }
+}

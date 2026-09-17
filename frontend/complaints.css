@@ -293,3 +293,263 @@
     }
 
 }
+
+
+
+/* ==================================================
+   OFFICIAL STATUS UPDATE MODAL
+   ================================================== */
+
+.status-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.status-modal.show {
+    display: flex;
+}
+
+.status-modal-content {
+    position: relative;
+    width: min(520px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.status-modal-content h2,
+.proof-modal-content h2 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+}
+
+.modal-complaint-id {
+    margin: 0 0 22px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+}
+
+.proof-upload-section label:first-child {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.proof-help {
+    margin: 0 0 14px;
+    font-size: 0.82rem;
+    color: #777;
+}
+
+.proof-upload-box {
+    min-height: 150px;
+    border: 2px dashed #aaa;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.proof-upload-box:hover {
+    border-color: #2e7d32;
+    background: #f7fbf7;
+}
+
+.proof-upload-box i {
+    font-size: 2rem;
+}
+
+.proof-upload-box span {
+    font-weight: 600;
+}
+
+.proof-upload-box small {
+    color: #777;
+}
+
+.proof-preview {
+    display: none;
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+.status-options {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.status-option {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.processing-option {
+    background: #fff3cd;
+}
+
+.resolved-option {
+    background: #d1e7dd;
+}
+
+.cancel-modal-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.official-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.update-status-btn,
+.view-proof-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.proof-modal-content {
+    position: relative;
+    width: min(800px, 95%);
+    max-height: 90vh;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+}
+
+.proof-modal-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+/* ==================================================
+   CITIZEN VIEW PROOF
+   ================================================== */
+
+.proof-action {
+    margin-top: 15px;
+}
+
+.view-proof-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #e8f5e9;
+    color: #2e7d32;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.view-proof-btn:hover {
+    background: #c8e6c9;
+}
+
+
+/* ==================================================
+   CITIZEN PROOF MODAL
+   ================================================== */
+
+.citizen-proof-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.65);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.citizen-proof-modal.show {
+    display: flex;
+}
+
+.citizen-proof-content {
+    position: relative;
+    width: min(800px, 95%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+}
+
+.citizen-proof-content h2 {
+    margin: 0 0 6px;
+}
+
+.citizen-proof-content p {
+    margin: 0 0 18px;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.citizen-proof-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    margin: auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.citizen-proof-close {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+    color: #666;
+}
