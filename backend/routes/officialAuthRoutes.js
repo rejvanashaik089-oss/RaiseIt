@@ -52,7 +52,296 @@ transporter.verify(function (error, success) {
 
 });
 
+// ========================================
+// ASSIGN EXISTING COMPLAINTS TO NEW OFFICER
+// ========================================
 
+function assignExistingComplaintsToOfficer(officer, callback) {
+
+    const department =
+        String(officer.department || "")
+            .trim()
+            .toLowerCase();
+
+    const village =
+        String(officer.village || "")
+            .trim()
+            .toLowerCase();
+
+    const mandal =
+        String(officer.mandal || "")
+            .trim()
+            .toLowerCase();
+
+    const district =
+        String(officer.district || "")
+            .trim()
+            .toLowerCase();
+
+
+    let locationColumn;
+    let locationValue;
+
+
+    // ----------------------------------------
+    // USE MOST SPECIFIC LOCATION AVAILABLE
+    // ----------------------------------------
+
+    if (village) {
+
+        locationColumn = "village";
+        locationValue = village;
+
+    }
+
+    else if (mandal) {
+
+        locationColumn = "mandal";
+        locationValue = mandal;
+
+    }
+
+    else if (district) {
+
+        locationColumn = "district";
+        locationValue = district;
+
+    }
+
+    else {
+
+        console.log(
+            "Officer has no usable location."
+        );
+
+        return callback(null);
+    }
+
+
+    console.log(
+        "Checking existing complaints for:",
+        department,
+        locationColumn,
+        locationValue
+    );
+
+
+    // ----------------------------------------
+    // FIND UNASSIGNED MATCHING COMPLAINTS
+    // ----------------------------------------
+
+    const query = `
+
+        SELECT
+            c.*
+        FROM complaints c
+
+        WHERE c.assigned_officer_id IS NULL
+
+        AND LOWER(TRIM(c.${locationColumn})) = ?
+
+        AND LOWER(TRIM(c.department)) = ?
+
+    `;
+
+
+    db.query(
+        query,
+        [
+            locationValue,
+            department
+        ],
+        async (error, complaints) => {
+
+            if (error) {
+
+                console.error(
+                    "Existing complaint search error:",
+                    error
+                );
+
+                return callback(error);
+            }
+
+
+            if (
+                !complaints ||
+                complaints.length === 0
+            ) {
+
+                console.log(
+                    "No existing matching complaints found."
+                );
+
+                return callback(null);
+            }
+
+
+            console.log(
+                "Matching complaints found:",
+                complaints.length
+            );
+
+
+            for (const complaint of complaints) {
+
+                try {
+
+                    // --------------------------------
+                    // ASSIGN COMPLAINT
+                    // --------------------------------
+
+                    await new Promise(
+                        (resolve, reject) => {
+
+                            const updateQuery = `
+
+                                UPDATE complaints
+
+                                SET assigned_officer_id = ?
+
+                                WHERE complaint_id = ?
+
+                                  AND assigned_officer_id IS NULL
+
+                            `;
+
+
+                            db.query(
+                                updateQuery,
+
+                                [
+                                    officer.id,
+                                    complaint.complaint_id
+                                ],
+
+                                (updateError) => {
+
+                                    if (updateError) {
+                                        return reject(
+                                            updateError
+                                        );
+                                    }
+
+                                    resolve();
+                                }
+                            );
+
+                        }
+                    );
+
+
+                    console.log(
+                        "Complaint assigned:",
+                        complaint.complaint_id,
+                        "→",
+                        officer.fullname
+                    );
+
+
+                    // --------------------------------
+                    // SEND EMAIL
+                    // --------------------------------
+
+                    await transporter.sendMail({
+
+                        from:
+                            process.env.EMAIL_USER,
+
+                        to:
+                            officer.email,
+
+                        subject:
+                            `Raise It - New Complaint Assigned #${complaint.complaint_id}`,
+
+                        html: `
+
+                            <div style="
+                                font-family: Arial, sans-serif;
+                                padding: 20px;
+                            ">
+
+                                <h2>
+                                    Raise It - Complaint Assigned
+                                </h2>
+
+                                <p>
+                                    Dear ${officer.fullname},
+                                </p>
+
+                                <p>
+                                    A complaint matching your
+                                    registered department and
+                                    location has been assigned
+                                    to you.
+                                </p>
+
+                                <hr>
+
+                                <p>
+                                    <strong>
+                                        Complaint ID:
+                                    </strong>
+                                    ${complaint.complaint_id}
+                                </p>
+
+                                <p>
+                                    <strong>
+                                        Category:
+                                    </strong>
+                                    ${complaint.category || ""}
+                                </p>
+
+                                <p>
+                                    <strong>
+                                        Description:
+                                    </strong>
+                                    ${complaint.description || ""}
+                                </p>
+
+                                <p>
+                                    <strong>
+                                        Location:
+                                    </strong>
+                                    ${complaint.manual_location || ""}
+                                </p>
+
+                                <p>
+                                    Please log in to Raise It
+                                    to view and process this complaint.
+                                </p>
+
+                            </div>
+
+                        `
+
+                    });
+
+
+                    console.log(
+                        "Complaint email sent to:",
+                        officer.email
+                    );
+
+                }
+
+                catch (assignmentError) {
+
+                    console.error(
+                        "Assignment/email error for complaint:",
+                        complaint.complaint_id,
+                        assignmentError
+                    );
+
+                }
+
+            }
+
+
+            return callback(null);
+        }
+    );
+}
 // ========================================
 // SEND OTP
 // POST: /api/send-otp

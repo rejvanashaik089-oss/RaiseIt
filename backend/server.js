@@ -50,7 +50,6 @@ app.use(
 // =====================================================
 // SESSION MANAGEMENT
 // =====================================================
-
 app.use(
     session({
         secret:
@@ -61,12 +60,12 @@ app.use(
 
         saveUninitialized: false,
 
-        cookie: {
-            httpOnly: true,
-            secure: false,
-            maxAge: 1000 * 60 * 60 * 2
-        }
-    })
+       cookie: {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 60 * 2
+      } })
 );
 
 // =====================================================

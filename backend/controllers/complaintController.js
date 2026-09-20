@@ -98,87 +98,125 @@ function getDepartment(category) {
 // ==================================================
 // FIND OFFICER
 // ==================================================
-
 function findOfficer(locationData, department, callback) {
+
     const village = normalize(locationData.village);
     const mandal = normalize(locationData.mandal);
     const district = normalize(locationData.district);
-    const locationText = normalize(locationData.locationText);
+    const normalizedDepartment = normalize(department);
 
     console.log("Searching officer with:");
-    console.log("Department:", department);
+    console.log("Department:", normalizedDepartment);
     console.log("Village:", village);
     console.log("Mandal:", mandal);
     console.log("District:", district);
 
-    const sql = `
-        SELECT
-            id,
-            fullname,
-            email,
-            department,
-            designation,
-            district,
-            mandal,
+    let sql;
+    let values;
+
+    // =====================================================
+    // 1. VILLAGE IS AVAILABLE
+    // ONLY MATCH SAME VILLAGE + SAME DEPARTMENT
+    // =====================================================
+
+    if (village) {
+
+        sql = `
+            SELECT
+                id,
+                fullname,
+                email,
+                department,
+                designation,
+                district,
+                mandal,
+                village
+            FROM officials
+            WHERE LOWER(TRIM(department)) = ?
+              AND LOWER(TRIM(village)) = ?
+            ORDER BY id ASC
+            LIMIT 1
+        `;
+
+        values = [
+            normalizedDepartment,
             village
-        FROM officials
-        WHERE LOWER(TRIM(department)) = ?
-        ORDER BY
-            CASE
-                WHEN ? <> ''
-                     AND LOWER(TRIM(village)) = ?
-                    THEN 1
+        ];
 
-                WHEN ? <> ''
-                     AND LOWER(TRIM(mandal)) = ?
-                    THEN 2
+    }
 
-                WHEN ? <> ''
-                     AND LOWER(TRIM(district)) = ?
-                    THEN 3
+    // =====================================================
+    // 2. NO VILLAGE → MATCH SAME MANDAL + DEPARTMENT
+    // =====================================================
 
-                WHEN ? <> ''
-                     AND LOWER(?) LIKE CONCAT('%', LOWER(TRIM(village)), '%')
-                    THEN 4
+    else if (mandal) {
 
-                WHEN ? <> ''
-                     AND LOWER(?) LIKE CONCAT('%', LOWER(TRIM(mandal)), '%')
-                    THEN 5
+        sql = `
+            SELECT
+                id,
+                fullname,
+                email,
+                department,
+                designation,
+                district,
+                mandal,
+                village
+            FROM officials
+            WHERE LOWER(TRIM(department)) = ?
+              AND LOWER(TRIM(mandal)) = ?
+            ORDER BY id ASC
+            LIMIT 1
+        `;
 
-                WHEN ? <> ''
-                     AND LOWER(?) LIKE CONCAT('%', LOWER(TRIM(district)), '%')
-                    THEN 6
+        values = [
+            normalizedDepartment,
+            mandal
+        ];
 
-                ELSE 7
-            END,
-            id ASC
-        LIMIT 1
-    `;
+    }
 
-    const values = [
-        normalize(department),
+    // =====================================================
+    // 3. NO VILLAGE/MANDAL → MATCH SAME DISTRICT + DEPARTMENT
+    // =====================================================
 
-        village,
-        village,
+    else if (district) {
 
-        mandal,
-        mandal,
+        sql = `
+            SELECT
+                id,
+                fullname,
+                email,
+                department,
+                designation,
+                district
+            FROM officials
+            WHERE LOWER(TRIM(department)) = ?
+              AND LOWER(TRIM(district)) = ?
+            ORDER BY id ASC
+            LIMIT 1
+        `;
 
-        district,
-        district,
+        values = [
+            normalizedDepartment,
+            district
+        ];
 
-        locationText,
-        locationText,
+    }
 
-        locationText,
-        locationText,
+    // =====================================================
+    // 4. NO LOCATION → DO NOT ASSIGN ANYONE
+    // =====================================================
 
-        locationText,
-        locationText
-    ];
+    else {
+
+        console.log("No usable location. Officer NOT assigned.");
+        return callback(null, null);
+    }
 
     db.query(sql, values, (error, rows) => {
+
         if (error) {
+
             console.error(
                 "Officer search error:",
                 error
@@ -187,13 +225,34 @@ function findOfficer(locationData, department, callback) {
             return callback(error);
         }
 
+        // =================================================
+        // NO MATCH = NO OFFICER
+        // NEVER PICK SOMEONE FROM ANOTHER AREA
+        // =================================================
+
         if (!rows || rows.length === 0) {
+
+            console.log(
+                "No officer found for this exact location and department."
+            );
+
             return callback(null, null);
         }
 
-        return callback(null, rows[0]);
+        const officer = rows[0];
+
+        console.log("Matched officer:");
+        console.log("ID:", officer.id);
+        console.log("Name:", officer.fullname);
+        console.log("Department:", officer.department);
+        console.log("Village:", officer.village);
+        console.log("Mandal:", officer.mandal);
+        console.log("District:", officer.district);
+
+        return callback(null, officer);
     });
 }
+
 
 // ==================================================
 // SUBMIT COMPLAINT
@@ -750,7 +809,48 @@ const getMyComplaints = (req, res) => {
 // GET ALL COMPLAINTS
 // ==================================================
 
+// ==================================================
+// GET OFFICIAL'S ASSIGNED COMPLAINTS
+// ==================================================
+
 const getAllComplaints = (req, res) => {
+console.log("========== OFFICIAL COMPLAINT SESSION ==========");
+console.log("Session ID:", req.sessionID);
+console.log("Session:", req.session);
+console.log("Official ID:", req.session?.officialId);
+console.log("Role:", req.session?.role);
+console.log("=================================================");
+    // -----------------------------------------------
+    // CHECK OFFICIAL SESSION
+    // -----------------------------------------------
+
+    if (
+        !req.session ||
+        !req.session.officialId ||
+        req.session.role !== "official"
+    ) {
+
+        return res.status(401).json({
+            success: false,
+            message: "Official login required"
+        });
+
+    }
+
+    const officialId =
+        req.session.officialId;
+
+
+    console.log(
+        "Loading complaints for official ID:",
+        officialId
+    );
+
+
+    // -----------------------------------------------
+    // GET ONLY THIS OFFICIAL'S COMPLAINTS
+    // -----------------------------------------------
+
     const sql = `
         SELECT
             c.complaint_id,
@@ -761,12 +861,14 @@ const getAllComplaints = (req, res) => {
             c.longitude,
             c.manual_location,
             c.status,
+            c.official_proof_photo,
             c.created_at,
 
             o.id AS officer_id,
             o.fullname AS officer_name,
             o.email AS officer_email,
             o.department AS officer_department,
+            o.designation AS officer_designation,
             o.village AS officer_village,
             o.mandal AS officer_mandal,
             o.district AS officer_district
@@ -776,15 +878,21 @@ const getAllComplaints = (req, res) => {
         LEFT JOIN officials o
             ON c.assigned_officer_id = o.id
 
+        WHERE c.assigned_officer_id = ?
+
         ORDER BY c.created_at DESC
     `;
 
+
     db.query(
         sql,
+        [officialId],
         (err, complaintRows) => {
+
             if (err) {
+
                 console.error(
-                    "Failed to fetch complaints:",
+                    "Failed to fetch official complaints:",
                     err
                 );
 
@@ -793,16 +901,29 @@ const getAllComplaints = (req, res) => {
                     message:
                         "Failed to fetch complaints"
                 });
+
             }
 
+
+            console.log(
+                "Complaints returned:",
+                complaintRows.length
+            );
+
+
             return res.json({
+
                 success: true,
-                complaints: complaintRows
+
+                complaints:
+                    complaintRows
+
             });
+
         }
     );
-};
 
+};
 // ==================================================
 // UPDATE COMPLAINT STATUS WITH OFFICIAL PROOF
 // ==================================================

@@ -5,78 +5,63 @@
 const fs = require("fs");
 const path = require("path");
 
-const {
-  GoogleGenerativeAI,
-} = require("@google/generative-ai");
-
-/*
-  GEMINI_API_KEY must be present in backend/.env
-
-  Example:
-
-  GEMINI_API_KEY=your_api_key_here
-*/
+const { GoogleGenAI } = require("@google/genai");
 
 const apiKey = process.env.GEMINI_API_KEY;
 
 if (!apiKey) {
-  console.warn("⚠️ GEMINI_API_KEY is missing in backend/.env");
+    console.warn("⚠️ GEMINI_API_KEY is missing in backend/.env");
 }
 
-const genAI = new GoogleGenerativeAI(apiKey);
-
-/*
-  Gemini model
-*/
-const model = genAI.getGenerativeModel({
-  model: "gemini-3.6-flash",
+const ai = new GoogleGenAI({
+    apiKey: apiKey
 });
 
+
 /*
-  Convert image file to Gemini format
+=========================================================
+GET IMAGE DATA
+=========================================================
 */
-function getImagePart(imagePath) {
-  const imageData = fs.readFileSync(imagePath);
 
-  const extension = path
-    .extname(imagePath)
-    .toLowerCase();
+function getImageData(imagePath) {
 
-  let mimeType = "image/jpeg";
+    const imageData = fs.readFileSync(imagePath);
 
-  if (extension === ".png") {
-    mimeType = "image/png";
-  } else if (extension === ".webp") {
-    mimeType = "image/webp";
-  } else if (extension === ".jpg" || extension === ".jpeg") {
-    mimeType = "image/jpeg";
-  }
+    const extension = path
+        .extname(imagePath)
+        .toLowerCase();
 
-  return {
-    inlineData: {
-      data: imageData.toString("base64"),
-      mimeType: mimeType,
-    },
-  };
+    let mimeType = "image/jpeg";
+
+    if (extension === ".png") {
+        mimeType = "image/png";
+    }
+    else if (extension === ".webp") {
+        mimeType = "image/webp";
+    }
+    else if (
+        extension === ".jpg" ||
+        extension === ".jpeg"
+    ) {
+        mimeType = "image/jpeg";
+    }
+
+    return {
+        data: imageData.toString("base64"),
+        mime_type: mimeType
+    };
 }
 
+
 /*
-  Main function used by server.js
+=========================================================
+ANALYZE COMPLAINT IMAGE
+=========================================================
 */
+
 async function analyzeComplaintImage(imagePath) {
-  console.log("Gemini analyzing:", imagePath);
-
-  if (!fs.existsSync(imagePath)) {
-    throw new Error("Uploaded image file not found");
-  }
-
-  if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is missing");
-  }
-
-  const imagePart = getImagePart(imagePath);
-
-  const prompt = `
+const prompt = `
 You are an AI assistant for Raise It, a village public grievance portal.
 
 Analyze the uploaded image and return ONLY valid JSON.
@@ -88,7 +73,7 @@ Use exactly this format:
   "description": "A clear simple description of the public problem visible in the image."
 }
 
-Choose problem_type from one of these:
+Choose problem_type ONLY from:
 - Road Damage
 - Garbage
 - Drainage
@@ -100,66 +85,177 @@ Choose problem_type from one of these:
 - Other
 
 Rules:
-1. Do not include markdown.
-2. Do not include json.
-3. Return only JSON.
-4. If the image is unclear, use "Other".
-5. Describe only what is visible.
-6. Use simple English.
-7. This is a public grievance, not a medical or personal diagnosis.
+1. Return ONLY JSON.
+2. Do not include markdown.
+3. Do not include \`\`\`json.
+4. Describe only what is visible.
+5. Use simple English.
+6. If the image is unclear, unrelated, personal, medical,
+   or does not show a public problem, use "Other".
+7. Do not diagnose people or medical conditions.
+8. Do not invent information that is not visible.
 `;
+    console.log("Gemini analyzing:", imagePath);
 
-  const result = await model.generateContent([
-    prompt,
-    imagePart,
-  ]);
+    if (!fs.existsSync(imagePath)) {
+        throw new Error(
+            "Uploaded image file not found"
+        );
+    }
 
-  const response = await result.response;
-  const text = response.text().trim();
+    if (!apiKey) {
+        throw new Error(
+            "GEMINI_API_KEY is missing"
+        );
+    }
 
-  console.log("Raw Gemini response:", text);
+    const image = getImageData(imagePath);
 
-  /*
-    Remove markdown fences if Gemini adds them
-  */
-  const cleanedText = text
-    .replace(/^```json/i, "")
-    .replace(/^```/i, "")
-    .replace(/```$/i, "")
-    .trim();
-
-  let analysis;
-
-  try {
-    analysis = JSON.parse(cleanedText);
-  } catch (error) {
-    console.error(
-      "Could not parse Gemini JSON response:",
-      cleanedText
-    );
 
     /*
-      Fallback if Gemini returns normal text
+    =====================================================
+    PROMPT
+    =====================================================
     */
-    analysis = {
-      problem_type: "Other",
-      description: cleanedText,
+
+  
+
+
+    const interaction = await ai.interactions.create({
+
+        model: "gemini-3.8-flash",
+
+        input: [
+            {
+                type: "text",
+                text: prompt
+            },
+            {
+                type: "image",
+                data: image.data,
+                mime_type: image.mime_type
+            }
+        ]
+
+    });
+
+
+    /*
+    =====================================================
+    GET RESPONSE TEXT
+    =====================================================
+    */
+
+    const text =
+        interaction.output_text?.trim() || "";
+
+    console.log(
+        "Raw Gemini response:",
+        text
+    );
+
+
+    /*
+    =====================================================
+    CLEAN RESPONSE
+    =====================================================
+    */
+
+    const cleanedText = text
+        .replace(/^```json/i, "")
+        .replace(/^```/i, "")
+        .replace(/```$/i, "")
+        .trim();
+
+
+    /*
+    =====================================================
+    PARSE JSON
+    =====================================================
+    */
+
+    let analysis;
+
+    try {
+
+        analysis = JSON.parse(
+            cleanedText
+        );
+
+    }
+    catch (error) {
+
+        console.error(
+            "Could not parse Gemini JSON response:",
+            cleanedText
+        );
+
+        return {
+            problem_type: "Other",
+            description:
+                "The uploaded image could not be reliably analyzed."
+        };
+    }
+
+
+    /*
+    =====================================================
+    VALIDATE PROBLEM TYPE
+    =====================================================
+    */
+
+    const allowedTypes = [
+
+        "Road Damage",
+        "Garbage",
+        "Drainage",
+        "Street Light",
+        "Water Supply",
+        "Electricity",
+        "Public Toilet",
+        "Sanitation",
+        "Other"
+
+    ];
+
+
+    if (
+        !allowedTypes.includes(
+            analysis.problem_type
+        )
+    ) {
+
+        analysis.problem_type = "Other";
+
+    }
+
+
+    /*
+    =====================================================
+    RETURN RESULT
+    =====================================================
+    */
+
+    return {
+
+        problem_type:
+            analysis.problem_type || "Other",
+
+        description:
+            analysis.description ||
+            "A public problem was detected in the uploaded image."
+
     };
-  }
 
-  return {
-    problem_type:
-      analysis.problem_type || "Other",
-
-    description:
-      analysis.description ||
-      "A public problem was detected in the uploaded image.",
-  };
 }
 
+
 /*
-  Export function for server.js
+=========================================================
+EXPORT
+=========================================================
 */
+
 module.exports = {
-  analyzeComplaintImage,
+    analyzeComplaintImage
 };

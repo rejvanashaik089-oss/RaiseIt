@@ -1,5 +1,4 @@
-const API_URL = "http://localhost:5000";
-
+const API_URL = "http://127.0.0.1:5000";
 // ==================================================
 // LOAD ALL ASSIGNED COMPLAINTS
 // ==================================================
@@ -20,9 +19,12 @@ async function loadOfficialComplaints() {
     try {
 
         const response = await fetch(
-            `${API_URL}/api/complaints`
-        );
-
+    `${API_URL}/api/complaints`,
+    {
+        method: "GET",
+        credentials: "include"
+    }
+);
         if (!response.ok) {
             throw new Error(`Server returned ${response.status}`);
         }
@@ -408,14 +410,15 @@ async function submitStatusUpdate(status) {
     try {
 
         const response = await fetch(
-            `${API_URL}/api/complaints/${encodeURIComponent(
-                selectedComplaintId
-            )}/status`,
-            {
-                method: "PUT",
-                body: formData
-            }
-        );
+    `${API_URL}/api/complaints/${encodeURIComponent(
+        selectedComplaintId
+    )}/status`,
+    {
+        method: "PUT",
+        credentials: "include",
+        body: formData
+    }
+);
 
         const data = await response.json();
 

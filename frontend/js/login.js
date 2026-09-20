@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = "http://127.0.0.1:5000";
 
 // ========================================
 // LOGIN FORM
@@ -67,22 +67,20 @@ loginForm.addEventListener("submit", async function (event) {
         // ========================================
         // SEND LOGIN REQUEST TO BACKEND
         // ========================================
-
-        const response = await fetch(
-            `${API_URL}/officials/login`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    email: email,
-                    password: password
-                })
-            }
-        );
+const response = await fetch(
+    `${API_URL}/api/officials/login`,
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify({
+            email: email,
+            password: password
+        })
+    }
+);
 
 
         const data = await response.json();
