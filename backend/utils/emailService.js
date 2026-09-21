@@ -77,10 +77,10 @@ async function sendComplaintEmail(officer, complaint) {
         `
     });
 
-    console.log(
-        "Complaint email sent:",
-        info.messageId
-    );
+    console.log("EMAIL TO:", officer.email);
+console.log("EMAIL ACCEPTED:", info.accepted);
+console.log("EMAIL REJECTED:", info.rejected);
+console.log("EMAIL RESPONSE:", info.response);
 
     return info;
 }
