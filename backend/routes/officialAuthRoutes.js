@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const db = require("../db");
-const nodemailer = require("nodemailer");
+const { sendEmail } = require("../utils/emailService");
 const bcrypt = require("bcrypt");
 
 
@@ -18,39 +18,10 @@ const otpStore = {};
 // EMAIL TRANSPORTER
 // ========================================
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD
-    },
-
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 10000
-});
 
 // CHECK EMAIL CONNECTION
 
-transporter.verify(function (error, success) {
 
-    if (error) {
-
-        console.error(
-            "Email configuration error:",
-            error.message
-        );
-
-    } else {
-
-        console.log(
-            "Email server is ready to send OTP"
-        );
-
-    }
-
-});
 
 // ========================================
 // ASSIGN EXISTING COMPLAINTS TO NEW OFFICER
@@ -243,11 +214,9 @@ function assignExistingComplaintsToOfficer(officer, callback) {
                     // SEND EMAIL
                     // --------------------------------
 
-                    await transporter.sendMail({
+                    await sendEmail({
 
-                        from:
-                            process.env.EMAIL_USER,
-
+                       
                         to:
                             officer.email,
 
@@ -379,9 +348,9 @@ router.post("/send-otp", async (req, res) => {
         console.log("Trying to send OTP to:", email);
 
 
-        const info = await transporter.sendMail({
+        const info = await sendEmail({
 
-            from: process.env.EMAIL_USER,
+            
 
             to: email,
 
@@ -410,7 +379,7 @@ router.post("/send-otp", async (req, res) => {
 
         console.log(
             "OTP email sent successfully:",
-            info.messageId
+            info.Id
         );
 
 

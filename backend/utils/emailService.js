@@ -1,17 +1,29 @@
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD
-    },
+async function sendEmail({ to, subject, html }) {
+    const { data, error } = await resend.emails.send({
+        from: process.env.EMAIL_FROM,
+        to,
+        subject,
+        html
+    });
 
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 10000
-});
+    if (error) {
+    console.error("❌ RESEND ERROR");
+    console.error("Name:", error.name);
+    console.error("Message:", error.message);
+    console.error("Full error:", error);
+
+    throw new Error(error.message || "Email sending failed");
+}
+    console.log("✅ EMAIL SENT");
+    console.log("EMAIL TO:", to);
+    console.log("EMAIL ID:", data?.id);
+
+    return data;
+}
 
 async function sendComplaintEmail(officer, complaint) {
     if (!officer || !officer.email) {
@@ -19,8 +31,7 @@ async function sendComplaintEmail(officer, complaint) {
         return null;
     }
 
-    const info = await transporter.sendMail({
-        from: process.env.EMAIL_USER,
+    return await sendEmail({
         to: officer.email,
 
         subject:
@@ -76,16 +87,9 @@ async function sendComplaintEmail(officer, complaint) {
             </div>
         `
     });
-
-    console.log("EMAIL TO:", officer.email);
-console.log("EMAIL ACCEPTED:", info.accepted);
-console.log("EMAIL REJECTED:", info.rejected);
-console.log("EMAIL RESPONSE:", info.response);
-
-    return info;
 }
 
 module.exports = {
-    transporter,
+    sendEmail,
     sendComplaintEmail
 };
