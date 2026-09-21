@@ -1,131 +1,637 @@
 /* ==========================================================================
-   Help / About Page Styles
+   RAISE IT - HELP / ABOUT PAGE
+   ========================================================================== */
+
+
+/* ==========================================================================
+   ABOUT HERO
    ========================================================================== */
 
 .about-hero {
   text-align: center;
+
   padding: 2.75rem 1.75rem;
+
   margin-bottom: 2rem;
-  background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-surface) 65%);
+
+  background: linear-gradient(
+    180deg,
+    var(--color-primary-light) 0%,
+    var(--color-surface) 65%
+  );
 }
 
-.about-hero__logo { margin: 0 auto 1rem; }
 
-.about-hero h1 { font-size: 1.9rem; color: var(--color-primary-dark); }
+.about-hero__logo {
+  margin: 0 auto 1rem;
+}
+
+
+.about-hero h1 {
+  font-size: 1.9rem;
+
+  color: var(--color-primary-dark);
+
+  margin-top: 0;
+}
+
 
 .about-hero__tagline {
   font-style: italic;
+
   color: var(--color-primary);
+
   font-weight: 500;
+
   margin: 0.35rem 0 1.1rem;
 }
 
+
 .about-hero__desc {
   max-width: 640px;
+
   margin: 0 auto;
+
   color: var(--color-text-muted);
+
   font-size: 0.94rem;
+
+  line-height: 1.7;
 }
+
 
 .about-hero__actions {
   display: flex;
+
   justify-content: center;
+
+  align-items: center;
+
   gap: 0.75rem;
+
   flex-wrap: wrap;
+
   margin-top: 1.75rem;
 }
 
+
+/* ==========================================================================
+   SECTION TITLE
+   ========================================================================== */
+
 .section-title {
   font-size: 1.15rem;
+
   color: var(--color-primary-dark);
+
+  margin-top: 0;
+
   margin-bottom: 1rem;
+
+  padding: 0;
+
   display: flex;
+
   align-items: center;
+
+  justify-content: flex-start;
+
   gap: 0.55rem;
 }
 
-/* ---------------- Feature grid ---------------- */
+
+/* ==========================================================================
+   FEATURE GRID
+   ========================================================================== */
+
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(220px, 1fr)
+    );
+
   gap: 1.15rem;
+
   margin-bottom: 2rem;
 }
 
-.feature-card { padding: 1.5rem; text-align: left; }
-.feature-card i {
-  width: 46px; height: 46px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: var(--radius-md);
-  background: var(--color-primary-light);
-  color: var(--color-primary-dark);
-  font-size: 1.2rem;
-  margin-bottom: 0.85rem;
-  transition: background var(--transition-fast), color var(--transition-fast);
+
+.feature-card {
+  padding: 1.5rem;
+
+  text-align: left;
 }
-.feature-card:hover i { background: var(--color-primary); color: var(--color-white); }
-.feature-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--color-text); }
-.feature-card p { font-size: 0.85rem; color: var(--color-text-muted); }
 
-/* ---------------- Info cards ---------------- */
-.info-card { padding: 1.6rem 1.75rem; margin-bottom: 1.5rem; scroll-margin-top: 90px; }
-.info-card p { color: var(--color-text-muted); font-size: 0.9rem; }
 
-/* ---------------- FAQ ---------------- */
-.faq-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.feature-card i {
+  width: 46px;
+
+  height: 46px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: var(--radius-md);
+
+  background: var(--color-primary-light);
+
+  color: var(--color-primary-dark);
+
+  font-size: 1.2rem;
+
+  margin-bottom: 0.85rem;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+
+.feature-card:hover i {
+  background: var(--color-primary);
+
+  color: var(--color-white);
+}
+
+
+.feature-card h3 {
+  font-size: 1rem;
+
+  margin-top: 0;
+
+  margin-bottom: 0.35rem;
+
+  color: var(--color-text);
+}
+
+
+.feature-card p {
+  font-size: 0.85rem;
+
+  line-height: 1.6;
+
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   PRIVACY + TERMS CARDS
+   ========================================================================== */
+
+/*
+   IMPORTANT:
+   Privacy Policy and Terms & Conditions use this exact padding.
+*/
+
+.info-card {
+  padding: 1.6rem 1.75rem;
+
+  margin-bottom: 1.5rem;
+
+  scroll-margin-top: 90px;
+}
+
+
+/*
+   Headings inside information cards
+*/
+
+.info-card .section-title {
+  margin-top: 0;
+
+  margin-bottom: 1rem;
+
+  padding: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  gap: 0.55rem;
+}
+
+
+.info-card p {
+  margin-top: 0;
+
+  margin-bottom: 0;
+
+  color: var(--color-text-muted);
+
+  font-size: 0.9rem;
+
+  line-height: 1.7;
+}
+
+
+/* ==========================================================================
+   FAQ CARD
+   ========================================================================== */
+
+/*
+   THIS IS THE IMPORTANT FIX.
+
+   FAQ card gets exactly the same padding as
+   Terms & Conditions card.
+*/
+
+.faq-card {
+  padding: 1.6rem 1.75rem;
+
+  margin-bottom: 1.5rem;
+
+  scroll-margin-top: 90px;
+}
+
+
+/*
+   FAQ heading is exactly aligned with
+   Terms & Conditions heading.
+*/
+
+.faq-card .faq-title {
+  font-size: 1.15rem;
+
+  color: var(--color-primary-dark);
+
+  margin-top: 0;
+
+  margin-bottom: 1rem;
+
+  padding: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  gap: 0.55rem;
+}
+
+
+/*
+   No question-mark icon is used here.
+*/
+
+.faq-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.6rem;
+
+  margin: 0;
+
+  padding: 0;
+}
+
 
 .faq-item {
   border: 1px solid var(--color-border);
+
   border-radius: var(--radius-md);
+
   padding: 0.9rem 1.1rem;
-  transition: background var(--transition-fast);
+
+  transition:
+    background var(--transition-fast);
 }
-.faq-item[open] { background: var(--color-primary-light); }
+
+
+.faq-item[open] {
+  background: var(--color-primary-light);
+}
+
 
 .faq-item summary {
   cursor: pointer;
+
   font-weight: 600;
+
   font-size: 0.92rem;
+
   color: var(--color-text);
+
   list-style: none;
+
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
+
+  gap: 1rem;
 }
-.faq-item summary::-webkit-details-marker { display: none; }
+
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+
 .faq-item summary::after {
   content: "\002B";
+
+  flex-shrink: 0;
+
   font-size: 1.1rem;
+
   color: var(--color-primary);
-  transition: transform var(--transition-fast);
+
+  transition:
+    transform var(--transition-fast);
 }
-.faq-item[open] summary::after { transform: rotate(45deg); }
 
-.faq-item p { margin-top: 0.6rem; font-size: 0.86rem; color: var(--color-text-muted); }
 
-/* ---------------- Meta strip ---------------- */
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+
+.faq-item p {
+  margin-top: 0.6rem;
+
+  margin-bottom: 0;
+
+  font-size: 0.86rem;
+
+  line-height: 1.6;
+
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   PROFILE ICON
+   ========================================================================== */
+
+.topbar__avatar-link {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-decoration: none;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+
+.topbar__avatar-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+
+  outline-offset: 3px;
+}
+
+
+.topbar__avatar {
+  cursor: pointer;
+}
+
+
+/* ==========================================================================
+   META STRIP
+   ========================================================================== */
+
 .about-meta {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
   gap: 1rem;
+
   margin-top: 0.5rem;
+
   margin-bottom: 1rem;
 }
 
+
 .about-meta__item {
   background: var(--color-surface);
+
   border: 1px solid var(--color-border);
+
   border-radius: var(--radius-md);
+
   padding: 1rem;
+
   text-align: center;
 }
-.about-meta__item span { display: block; font-size: 0.74rem; color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 0.3rem; }
-.about-meta__item strong { color: var(--color-primary-dark); font-size: 0.95rem; }
 
-/* ---------------- Responsive ---------------- */
+
+.about-meta__item span {
+  display: block;
+
+  font-size: 0.74rem;
+
+  color: var(--color-text-faint);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.4px;
+
+  margin-bottom: 0.3rem;
+}
+
+
+.about-meta__item strong {
+  color: var(--color-primary-dark);
+
+  font-size: 0.95rem;
+}
+
+
+/* ==========================================================================
+   MOBILE SIDEBAR
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    position: fixed !important;
+
+    top: 0;
+
+    left: 0;
+
+    bottom: 0;
+
+    z-index: 1001;
+
+    transform: translateX(-100%);
+
+    transition:
+      transform 0.3s ease;
+
+    visibility: visible;
+  }
+
+
+  /*
+     JavaScript adds this class when
+     three-lines menu is clicked.
+  */
+
+  .sidebar.help-sidebar-open {
+    transform: translateX(0) !important;
+  }
+
+
+  /*
+     Dark overlay
+  */
+
+  .sidebar__overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+
+  .sidebar__overlay.help-overlay-open {
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+  }
+
+
+  /*
+     Three-lines menu button
+  */
+
+  .topbar__menu-btn {
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    z-index: 1100;
+  }
+
+}
+
+
+/* ==========================================================================
+   DESKTOP
+   ========================================================================== */
+
+@media (min-width: 901px) {
+
+  .sidebar__overlay {
+    display: none;
+  }
+
+}
+
+
+/* ==========================================================================
+   TABLET
+   ========================================================================== */
+
+@media (max-width: 760px) {
+
+  .info-card {
+    padding: 1.35rem 1.25rem;
+  }
+
+
+  .faq-card {
+    padding: 1.35rem 1.25rem;
+  }
+
+
+  .about-hero {
+    padding: 2.25rem 1.35rem;
+  }
+
+}
+
+
+/* ==========================================================================
+   MOBILE
+   ========================================================================== */
+
 @media (max-width: 560px) {
-  .about-hero { padding: 2rem 1.25rem; }
-  .about-hero__actions { flex-direction: column; }
-  .about-hero__actions .btn { width: 100%; }
-  .about-meta { grid-template-columns: 1fr; }
+
+  .about-hero {
+    padding: 2rem 1.25rem;
+  }
+
+
+  .about-hero__actions {
+    flex-direction: column;
+  }
+
+
+  .about-hero__actions .btn {
+    width: 100%;
+  }
+
+
+  /*
+     Terms & Conditions and FAQ remain
+     exactly aligned on mobile too.
+  */
+
+  .info-card {
+    padding: 1.2rem 1rem;
+  }
+
+
+  .faq-card {
+    padding: 1.2rem 1rem;
+  }
+
+
+  .info-card .section-title,
+  .faq-card .faq-title {
+    margin-top: 0;
+
+    margin-bottom: 1rem;
+
+    padding: 0;
+  }
+
+
+  .about-meta {
+    grid-template-columns: 1fr;
+  }
+
+
+  .faq-item {
+    padding: 0.85rem 0.9rem;
+  }
+
 }
