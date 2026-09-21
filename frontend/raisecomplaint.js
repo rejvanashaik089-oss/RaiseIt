@@ -288,7 +288,7 @@ async function startAIProcessing(file) {
 
   try {
     const response = await fetch(
-     "http://127.0.0.1:5000/api/ai/analyze-photo",
+     "https://raiseit-qxfj.onrender.com/api/ai/analyze-photo",
       {
         method: "POST",
         body: formData
@@ -486,7 +486,7 @@ function getGPSLocation() {
 async function reverseLocation(latitude, longitude) {
   try {
     const response = await fetch(
-      "http://127.0.0.1:5000/api/location/reverse" +
+      "https://raiseit-qxfj.onrender.com/api/location/reverse" +
       "?lat=" + latitude +
       "&lon=" + longitude
     );
@@ -751,7 +751,7 @@ async function submitComplaint() {
 
   try {
     const response = await fetch(
-      "http://127.0.0.1:5000/api/complaints/submit",
+      "https://raiseit-qxfj.onrender.com/api/complaints/submit",
       {
         method: "POST",
         body: formData
