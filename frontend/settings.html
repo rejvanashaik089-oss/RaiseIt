@@ -1,180 +1,390 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>App Settings | Raise It</title>
-<meta name="description" content="Manage your Raise It account, password, notification, language and display preferences.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="css/style.css">
+  <title>Settings | Raise It</title>
+  <meta
+    name="description"
+    content="Manage your Raise It account settings and preferences."
+  >
 
-<link rel="stylesheet" href="css/settings.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  >
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/settings.css">
 </head>
+
 <body>
 
 <div class="app-shell">
 
-  <!-- ============ SIDEBAR ============ -->
+  <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar" aria-label="Primary navigation">
+
     <div class="sidebar__brand">
-      <img src="images/gov-logo.svg" alt="Government of India emblem">
+      <img
+        src="images/gov-logo.svg"
+        alt="Government of India emblem"
+      >
+
       <div class="sidebar__brand-text">
         <span class="sidebar__brand-name">Raise It</span>
-        <span class="sidebar__brand-tag">Village Grievance Portal</span>
+        <span class="sidebar__brand-tag">
+          Village Grievance Portal
+        </span>
       </div>
     </div>
+
     <nav class="sidebar__nav">
-      <a class="sidebar__link" href="dashboard.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
-      
 
-      <a class="sidebar__link" href="profile.html"><i class="fa-solid fa-id-badge"></i><span>My Profile</span></a>
+      <a class="sidebar__link" href="dashboard.html">
+        <i class="fa-solid fa-gauge-high"></i>
+        <span>Dashboard</span>
+      </a>
 
-  <a class="sidebar__link" href="complaint-details.html">
-    <i class="fa fa-clipboard-list"></i><span>All Complaints</span>
-  </a>
-      
-      <a class="sidebar__link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
-      <a class="sidebar__link" href="help.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
-      <a class="sidebar__link" href="logout.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+      <a class="sidebar__link" href="profile.html">
+        <i class="fa-solid fa-id-badge"></i>
+        <span>My Profile</span>
+      </a>
+
+      <a class="sidebar__link" href="complaint-details.html">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span>All Complaints</span>
+      </a>
+
+      <a
+        class="sidebar__link active"
+        href="settings.html"
+        aria-current="page"
+      >
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+      </a>
+
+      <a class="sidebar__link" href="help.html">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Help / About</span>
+      </a>
+
+      <a class="sidebar__link" href="logout.html">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
+
     </nav>
-    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
+
+    <div class="sidebar__footer">
+      Raise It v1.0
+      <span>&middot; Team CodeHexa</span>
+    </div>
+
   </aside>
+
   <div class="sidebar__overlay"></div>
 
-  <!-- ============ TOPBAR ============ -->
+
+  <!-- ================= TOPBAR ================= -->
   <header class="topbar">
+
     <div class="topbar__left">
-      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+
+      <button
+        class="topbar__menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
         <i class="fa-solid fa-bars"></i>
       </button>
+
       <div>
-        <div class="topbar__title">App Settings</div>
-        <div class="topbar__subtitle">Manage your account and app preferences</div>
+        <div class="topbar__title">
+          Settings
+        </div>
+
+        <div class="topbar__subtitle">
+          Manage your account
+        </div>
       </div>
+
     </div>
+
     <div class="topbar__right">
-      
+
       <a href="profile.html" aria-label="My profile">
-        <img class="topbar__avatar" src="images/officer-avatar.svg" alt="Officer profile picture">
+        <img
+          class="topbar__avatar"
+          src="images/officer-avatar.svg"
+          alt="Officer profile picture"
+        >
       </a>
+
     </div>
+
   </header>
 
-  <!-- ============ MAIN ============ -->
+
+  <!-- ================= MAIN ================= -->
   <main class="main-content">
 
     <div class="page-header fade-in">
-      <h1>App Settings</h1>
-      <p>Control how Raise It looks, notifies you, and keeps your account secure.</p>
+      <h1>Settings</h1>
+
+      <p>
+        Manage your account and security preferences.
+      </p>
     </div>
 
-    <form class="settings-layout" id="settingsForm">
 
-      <!-- Account -->
-      <section class="card settings-section fade-in">
-        <h2 class="settings-section__title"><i class="fa-solid fa-user-gear"></i> Profile Settings</h2>
-        <div class="settings-row">
-          <div>
-            <p class="settings-row__label">Profile details</p>
-            <p class="settings-row__desc">Update your name, contact information and office address.</p>
-          </div>
-          <a class="btn btn-outline btn-sm" href="profile.html">Edit Profile</a>
-        </div>
-        <div class="settings-row">
-          <div>
-            <p class="settings-row__label">Change password</p>
-            <p class="settings-row__desc">Update your account password regularly to keep it secure.</p>
-          </div>
-          <a class="btn btn-outline btn-sm" href="profile.html">Change Password</a>
-        </div>
-      </section>
+    <!-- ================= ACCOUNT ================= -->
+    <section class="settings-card fade-in">
 
-      <!-- Notifications -->
-      <section class="card settings-section fade-in">
-        <h2 class="settings-section__title"><i class="fa-solid fa-bell"></i> Notification Settings</h2>
-
-        <div class="settings-row">
-          <div>
-            <p class="settings-row__label">New complaint alerts</p>
-            <p class="settings-row__desc">Get notified when a complaint is assigned to you.</p>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="notifNewComplaint" checked>
-            <span class="switch__track"><span class="switch__thumb"></span></span>
-          </label>
+      <div class="settings-card__header">
+        <div class="settings-card__icon">
+          <i class="fa-solid fa-user-gear"></i>
         </div>
 
-        <div class="settings-row">
-          <div>
-            <p class="settings-row__label">Escalation alerts</p>
-            <p class="settings-row__desc">Get notified when a complaint is escalated.</p>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="notifEscalation" checked>
-            <span class="switch__track"><span class="switch__thumb"></span></span>
-          </label>
+        <div>
+          <h2>Account Settings</h2>
+          <p>
+            Manage your profile information and password.
+          </p>
         </div>
-
-        <div class="settings-row">
-          <div>
-            <p class="settings-row__label">Email notifications</p>
-            <p class="settings-row__desc">Receive a copy of important alerts by email.</p>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="notifEmail">
-            <span class="switch__track"><span class="switch__thumb"></span></span>
-          </label>
-        </div>
-      </section>
-
-     
-
-      <!-- Legal / About -->
-      <section class="card settings-section fade-in">
-        <h2 class="settings-section__title"><i class="fa-solid fa-scale-balanced"></i> Legal &amp; About</h2>
-        <a class="settings-link" href="help.html#privacy">
-          <span><i class="fa-solid fa-user-shield"></i> Privacy Policy</span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <a class="settings-link" href="help.html#terms">
-          <span><i class="fa-solid fa-file-contract"></i> Terms &amp; Conditions</span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <a class="settings-link" href="help.html">
-          <span><i class="fa-solid fa-circle-info"></i> About Application</span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-      </section>
-
-      <!-- Actions -->
-      <div class="settings-actions fade-in">
-        <button type="button" class="btn btn-ghost" id="resetSettingsBtn"><i class="fa-solid fa-arrow-rotate-left"></i> Reset</button>
-        <button type="submit" class="btn btn-primary" id="saveSettingsBtn"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
       </div>
-    </form>
+
+
+      <div class="settings-item">
+
+        <div class="settings-item__info">
+
+          <div class="settings-item__icon">
+            <i class="fa-solid fa-user"></i>
+          </div>
+
+          <div>
+            <h3>Profile Details</h3>
+
+            <p>
+              Update your name, contact information
+              and office details.
+            </p>
+          </div>
+
+        </div>
+
+        <a
+          href="profile.html"
+          class="settings-btn"
+        >
+          Edit Profile
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </div>
+
+
+      <div class="settings-divider"></div>
+
+
+      <div class="settings-item">
+
+        <div class="settings-item__info">
+
+          <div class="settings-item__icon">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+
+          <div>
+            <h3>Change Password</h3>
+
+            <p>
+              Change your account password securely.
+            </p>
+          </div>
+
+        </div>
+
+        <a
+          href="profile.html?changePassword=true"
+          class="settings-btn"
+        >
+          Change Password
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= APPLICATION ================= -->
+    <section class="settings-card fade-in">
+
+      <div class="settings-card__header">
+
+        <div class="settings-card__icon">
+          <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <div>
+          <h2>Application</h2>
+
+          <p>
+            Information about Raise It.
+          </p>
+        </div>
+
+      </div>
+
+
+      <a
+        href="help.html#privacy"
+        class="settings-link"
+      >
+
+        <div class="settings-link__left">
+          <i class="fa-solid fa-user-shield"></i>
+
+          <div>
+            <h3>Privacy Policy</h3>
+            <p>Learn how information is handled.</p>
+          </div>
+        </div>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+      </a>
+
+
+      <a
+        href="help.html#terms"
+        class="settings-link"
+      >
+
+        <div class="settings-link__left">
+          <i class="fa-solid fa-file-contract"></i>
+
+          <div>
+            <h3>Terms & Conditions</h3>
+            <p>View the terms for using Raise It.</p>
+          </div>
+        </div>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+      </a>
+
+
+      <a
+        href="help.html"
+        class="settings-link"
+      >
+
+        <div class="settings-link__left">
+          <i class="fa-solid fa-circle-info"></i>
+
+          <div>
+            <h3>About Raise It</h3>
+            <p>Learn more about the Village Grievance Portal.</p>
+          </div>
+        </div>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+      </a>
+
+    </section>
+
+
+    <!-- ================= ACTIONS ================= -->
+    <div class="settings-actions fade-in">
+
+      <button
+        type="button"
+        class="btn btn-ghost"
+        id="resetSettingsBtn"
+      >
+        <i class="fa-solid fa-arrow-rotate-left"></i>
+        Reset
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="saveSettingsBtn"
+      >
+        <i class="fa-solid fa-floppy-disk"></i>
+        Save Settings
+      </button>
+
+    </div>
+
   </main>
 
-  <!-- ============ FOOTER ============ -->
+
+  <!-- ================= FOOTER ================= -->
   <footer class="app-footer">
-    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
+
+    <span>
+      &copy; 2026 Raise It
+      <i class="fa-solid fa-leaf"></i>
+      Developed by Team CodeHexa
+    </span>
+
   </footer>
+
 </div>
 
-<!-- Success popup -->
-<div class="popup-overlay" id="successPopup" hidden role="alertdialog" aria-modal="true" aria-labelledby="successPopupTitle">
+
+<!-- ================= SUCCESS POPUP ================= -->
+<div
+  class="popup-overlay"
+  id="successPopup"
+  hidden
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="successPopupTitle"
+>
+
   <div class="popup">
-    <div class="popup__icon"><i class="fa-solid fa-check"></i></div>
-    <h3 id="successPopupTitle">Settings saved</h3>
-    <p>Your preferences have been updated successfully.</p>
-    <button class="btn btn-primary btn-block" id="successPopupClose">Done</button>
+
+    <div class="popup__icon">
+      <i class="fa-solid fa-check"></i>
+    </div>
+
+    <h3 id="successPopupTitle">
+      Settings Saved
+    </h3>
+
+    <p>
+      Your settings have been updated successfully.
+    </p>
+
+    <button
+      class="btn btn-primary btn-block"
+      id="successPopupClose"
+    >
+      Done
+    </button>
+
   </div>
+
 </div>
+
 
 <script src="js/main.js"></script>
 <script src="js/settings.js"></script>
+
 </body>
 </html>

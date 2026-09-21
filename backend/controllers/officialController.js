@@ -494,7 +494,229 @@ const loginOfficial = async (req, res) => {
     }
 
 };
+// =====================================================
+// CHANGE OFFICIAL PASSWORD
+// =====================================================
 
+const changeOfficialPassword = async (req, res) => {
+
+    try {
+
+        // ---------------------------------------------
+        // CHECK SESSION
+        // ---------------------------------------------
+
+        if (
+            !req.session ||
+            !req.session.officialId ||
+            req.session.role !== "official"
+        ) {
+
+            return res.status(401).json({
+
+                success: false,
+                message: "Official login required"
+
+            });
+
+        }
+
+
+        const officialId =
+            req.session.officialId;
+
+
+        const {
+            currentPassword,
+            newPassword
+        } = req.body;
+
+
+        // ---------------------------------------------
+        // VALIDATION
+        // ---------------------------------------------
+
+        if (!currentPassword || !newPassword) {
+
+            return res.status(400).json({
+
+                success: false,
+                message:
+                    "Current password and new password are required"
+
+            });
+
+        }
+
+
+        if (newPassword.length < 8) {
+
+            return res.status(400).json({
+
+                success: false,
+                message:
+                    "New password must contain at least 8 characters"
+
+            });
+
+        }
+
+
+        // ---------------------------------------------
+        // GET CURRENT PASSWORD
+        // ---------------------------------------------
+
+        const selectSQL = `
+            SELECT password
+            FROM officials
+            WHERE id = ?
+        `;
+
+
+        db.query(
+            selectSQL,
+            [officialId],
+            async (error, rows) => {
+
+                if (error) {
+
+                    console.error(
+                        "Change password database error:",
+                        error
+                    );
+
+                    return res.status(500).json({
+
+                        success: false,
+                        message: "Database error"
+
+                    });
+
+                }
+
+
+                if (rows.length === 0) {
+
+                    return res.status(404).json({
+
+                        success: false,
+                        message: "Official account not found"
+
+                    });
+
+                }
+
+
+                const storedPassword =
+                    rows[0].password;
+
+
+                // -----------------------------------------
+                // VERIFY CURRENT PASSWORD
+                // -----------------------------------------
+
+                const passwordMatch =
+                    await bcrypt.compare(
+                        currentPassword,
+                        storedPassword
+                    );
+
+
+                if (!passwordMatch) {
+
+                    return res.status(401).json({
+
+                        success: false,
+                        message:
+                            "Current password is incorrect"
+
+                    });
+
+                }
+
+
+                // -----------------------------------------
+                // HASH NEW PASSWORD
+                // -----------------------------------------
+
+                const hashedPassword =
+                    await bcrypt.hash(
+                        newPassword,
+                        10
+                    );
+
+
+                // -----------------------------------------
+                // UPDATE PASSWORD
+                // -----------------------------------------
+
+                const updateSQL = `
+                    UPDATE officials
+                    SET password = ?
+                    WHERE id = ?
+                `;
+
+
+                db.query(
+                    updateSQL,
+                    [
+                        hashedPassword,
+                        officialId
+                    ],
+                    (updateError, result) => {
+
+                        if (updateError) {
+
+                            console.error(
+                                "Password update error:",
+                                updateError
+                            );
+
+                            return res.status(500).json({
+
+                                success: false,
+                                message:
+                                    "Failed to update password"
+
+                            });
+
+                        }
+
+
+                        return res.status(200).json({
+
+                            success: true,
+                            message:
+                                "Password changed successfully"
+
+                        });
+
+                    }
+                );
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Change password error:",
+            error
+        );
+
+        return res.status(500).json({
+
+            success: false,
+            message:
+                "Server error while changing password"
+
+        });
+
+    }
+
+};
 
 // =====================================================
 // LOGOUT OFFICIAL
@@ -584,12 +806,10 @@ const checkOfficialSession = (req, res) => {
 // =====================================================
 // EXPORT
 // =====================================================
-
 module.exports = {
-
     registerOfficial,
     loginOfficial,
     logoutOfficial,
-    checkOfficialSession
-
+    checkOfficialSession,
+    changeOfficialPassword
 };

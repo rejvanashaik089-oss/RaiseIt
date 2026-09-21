@@ -6,9 +6,9 @@ const {
     registerOfficial,
     loginOfficial,
     logoutOfficial,
-    checkOfficialSession
+    checkOfficialSession,
+    changeOfficialPassword
 } = require("../controllers/officialController");
-
 const requireOfficial = require("../middleware/authMiddleware");
 
 
@@ -31,7 +31,11 @@ router.post(
     loginOfficial
 );
 
-
+router.post(
+    "/change-password",
+    requireOfficial,
+    changeOfficialPassword
+);
 // =====================================================
 // CHECK OFFICIAL SESSION
 // =====================================================

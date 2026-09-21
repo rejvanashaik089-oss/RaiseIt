@@ -1,495 +1,400 @@
+
 /* ==========================================================================
-   Settings Page Styles
+   RAISE IT — SETTINGS PAGE
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SETTINGS LAYOUT
    ========================================================================== */
 
 .settings-layout {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  max-width: 760px;
+  max-width: 900px;
 }
 
-.settings-section { padding: 1.6rem 1.75rem; }
 
-.settings-section__title {
-  display: flex; align-items: center; gap: 0.6rem;
-  font-size: 1.02rem; color: var(--color-primary-dark);
-  padding-bottom: 1rem;
-  margin-bottom: 0.5rem;
+/* ==========================================================================
+   SETTINGS CARD
+   ========================================================================== */
+
+.settings-card {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* ==========================================================================
+   CARD HEADER
+   ========================================================================== */
+
+.settings-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+
+  padding: 1.35rem 1.5rem;
+
   border-bottom: 1px solid var(--color-border);
 }
 
-.settings-row {
+.settings-card__icon {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--radius-md);
+
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+
+  font-size: 1.05rem;
+}
+
+.settings-card__header h2 {
+  margin: 0 0 0.2rem;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: var(--color-text);
+}
+
+.settings-card__header p {
+  margin: 0;
+
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   SETTINGS ITEM
+   ========================================================================== */
+
+.settings-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 1.5rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--color-border);
+
+  padding: 1.25rem 1.5rem;
 }
-.settings-row:last-child { border-bottom: none; padding-bottom: 0.2rem; }
 
-.settings-row--stack { align-items: flex-start; }
-
-.settings-row__label { font-weight: 600; font-size: 0.94rem; color: var(--color-text); }
-.settings-row__desc { font-size: 0.82rem; color: var(--color-text-muted); margin-top: 0.15rem; max-width: 420px; }
-
-.settings-select { max-width: 220px; }
-
-/* ---------------- Toggle switch ---------------- */
-.switch { position: relative; display: inline-block; width: 48px; height: 28px; flex-shrink: 0; }
-.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
-
-.switch__track {
-  position: absolute; inset: 0;
-  background: var(--color-border);
-  border-radius: var(--radius-full);
-  transition: background var(--transition-fast);
-}
-.switch__thumb {
-  position: absolute; top: 3px; left: 3px;
-  width: 22px; height: 22px;
-  background: var(--color-white);
-  border-radius: 50%;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast);
-}
-.switch input:checked ~ .switch__track { background: var(--color-primary); }
-.switch input:checked ~ .switch__track .switch__thumb { transform: translateX(20px); }
-.switch input:focus-visible ~ .switch__track { outline: 3px solid var(--color-accent); outline-offset: 2px; }
-
-/* ---------------- Font size buttons ---------------- */
-.font-size-group { display: flex; gap: 0.5rem; }
-.font-size-btn {
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--color-border);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-.font-size-btn:hover { border-color: var(--color-accent); }
-.font-size-btn.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
-
-/* ---------------- Legal links ---------------- */
-.settings-link {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0.9rem 0.25rem;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 0.92rem;
-  transition: color var(--transition-fast), padding-left var(--transition-fast);
-}
-.settings-link:last-child { border-bottom: none; }
-.settings-link span { display: flex; align-items: center; gap: 0.7rem; }
-.settings-link i:first-child { color: var(--color-primary); width: 18px; }
-.settings-link:hover { color: var(--color-primary-dark); padding-left: 0.4rem; }
-
-/* ---------------- Actions ---------------- */
-.settings-actions {
-  position: sticky;
-  bottom: 1rem;
+.settings-item__info {
   display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  background: var(--color-surface);
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-md);
+  align-items: center;
+
+  gap: 0.85rem;
+
+  min-width: 0;
 }
 
-/* ---------------- Success popup ---------------- */
-.popup-overlay {
-  position: fixed; inset: 0;
-  background: rgba(10, 20, 10, 0.5);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 180;
-  padding: 1rem;
-  animation: fadeIn var(--transition-base) both;
-}
-.popup-overlay[hidden] { display: none; }
+.settings-item__icon {
+  width: 40px;
+  height: 40px;
 
-.popup {
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  padding: 2rem 1.75rem;
-  max-width: 320px;
-  width: 100%;
-  text-align: center;
-  box-shadow: var(--shadow-lg);
-  animation: modalPop var(--transition-base) both;
-}
+  flex-shrink: 0;
 
-.popup__icon {
-  width: 60px; height: 60px; margin: 0 auto 1rem;
-  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--radius-md);
+
   background: var(--color-primary-light);
   color: var(--color-primary);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.6rem;
-  animation: popIn 0.4s ease both;
+
+  font-size: 0.95rem;
 }
 
-@keyframes popIn {
-  0% { transform: scale(0); }
-  70% { transform: scale(1.15); }
-  100% { transform: scale(1); }
+.settings-item h3 {
+  margin: 0 0 0.2rem;
+
+  font-size: 0.92rem;
+  font-weight: 600;
+
+  color: var(--color-text);
 }
 
-.popup h3 { margin-bottom: 0.4rem; color: var(--color-text); }
-.popup p { font-size: 0.86rem; color: var(--color-text-muted); margin-bottom: 1.4rem; }
+.settings-item p {
+  margin: 0;
 
-/* ---------------- Responsive ---------------- */
-@media (max-width: 560px) {
-  .settings-row { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
-  .settings-select { max-width: 100%; width: 100%; }
-  .settings-actions { flex-direction: column-reverse; position: static; }
-  .settings-actions .btn { width: 100%; }
-}
-/* ==========================================================================
-   GLOBAL SETTINGS
-   Applies Dark Mode and Font Size across all RaiseIt pages
-   ========================================================================== */
+  max-width: 550px;
 
+  font-size: 0.78rem;
+  line-height: 1.5;
 
-/* --------------------------------------------------------------------------
-   DARK MODE
-   -------------------------------------------------------------------------- */
-
-body.dark-mode {
-  --color-white: #ffffff;
-  --color-surface: #1e1e1e;
-  --color-background: #121212;
-  --color-text: #f5f5f5;
-  --color-text-muted: #bdbdbd;
-  --color-border: #3a3a3a;
-
-  background-color: #121212;
-  color: #f5f5f5;
-}
-
-
-/* Main page background */
-
-body.dark-mode,
-body.dark-mode main,
-body.dark-mode .main,
-body.dark-mode .main-content,
-body.dark-mode .page-content {
-  background-color: #121212;
-  color: #f5f5f5;
-}
-
-
-/* --------------------------------------------------------------------------
-   COMMON CARDS / SECTIONS
-   -------------------------------------------------------------------------- */
-
-body.dark-mode .card,
-body.dark-mode .settings-section,
-body.dark-mode .profile-card,
-body.dark-mode .dashboard-card,
-body.dark-mode .complaint-card,
-body.dark-mode .notification-card,
-body.dark-mode .info-card {
-  background-color: #1e1e1e;
-  color: #f5f5f5;
-  border-color: #3a3a3a;
-}
-
-
-/* --------------------------------------------------------------------------
-   HEADINGS AND TEXT
-   -------------------------------------------------------------------------- */
-
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode h4,
-body.dark-mode h5,
-body.dark-mode h6 {
-  color: #ffffff;
-}
-
-body.dark-mode p,
-body.dark-mode span,
-body.dark-mode label {
-  color: #dddddd;
-}
-
-
-/* Settings title */
-
-body.dark-mode .settings-section__title {
-  color: #7bd67b;
-  border-color: #3a3a3a;
-}
-
-
-/* Settings labels */
-
-body.dark-mode .settings-row__label {
-  color: #ffffff;
-}
-
-body.dark-mode .settings-row__desc {
-  color: #aaaaaa;
-}
-
-
-/* --------------------------------------------------------------------------
-   SIDEBAR
-   -------------------------------------------------------------------------- */
-
-body.dark-mode .sidebar {
-  background-color: #181818;
-  color: #ffffff;
-}
-
-body.dark-mode .sidebar a {
-  color: #dddddd;
-}
-
-body.dark-mode .sidebar a:hover,
-body.dark-mode .sidebar a.active {
-  background-color: #292929;
-  color: #ffffff;
-}
-
-
-/* --------------------------------------------------------------------------
-   TOPBAR / HEADER
-   -------------------------------------------------------------------------- */
-
-body.dark-mode .topbar,
-body.dark-mode header,
-body.dark-mode .header {
-  background-color: #181818;
-  color: #ffffff;
-  border-color: #333333;
-}
-
-body.dark-mode .topbar a,
-body.dark-mode header a,
-body.dark-mode .header a {
-  color: #ffffff;
-}
-
-
-/* --------------------------------------------------------------------------
-   INPUTS / SELECT
-   -------------------------------------------------------------------------- */
-
-body.dark-mode input,
-body.dark-mode textarea,
-body.dark-mode select {
-  background-color: #252525;
-  color: #ffffff;
-  border-color: #444444;
-}
-
-body.dark-mode input::placeholder,
-body.dark-mode textarea::placeholder {
-  color: #999999;
-}
-
-body.dark-mode input:focus,
-body.dark-mode textarea:focus,
-body.dark-mode select:focus {
-  border-color: var(--color-primary);
-  outline: none;
-}
-
-
-/* --------------------------------------------------------------------------
-   BUTTONS
-   -------------------------------------------------------------------------- */
-
-body.dark-mode button {
-  color: #ffffff;
-}
-
-body.dark-mode .font-size-btn {
-  background-color: #252525;
-  color: #dddddd;
-  border-color: #444444;
-}
-
-body.dark-mode .font-size-btn:hover {
-  border-color: var(--color-primary);
-}
-
-body.dark-mode .font-size-btn.active {
-  background-color: var(--color-primary);
-  color: #ffffff;
-}
-
-
-/* --------------------------------------------------------------------------
-   SETTINGS ROWS
-   -------------------------------------------------------------------------- */
-
-body.dark-mode .settings-row {
-  border-color: #3a3a3a;
-}
-
-
-/* --------------------------------------------------------------------------
-   LEGAL LINKS
-   -------------------------------------------------------------------------- */
-
-body.dark-mode .settings-link {
-  color: #dddddd;
-  border-color: #3a3a3a;
-}
-
-body.dark-mode .settings-link:hover {
-  color: #7bd67b;
-}
-
-
-/* --------------------------------------------------------------------------
-   ACTIONS
-   -------------------------------------------------------------------------- */
-
-body.dark-mode .settings-actions {
-  background-color: #1e1e1e;
-  border-color: #3a3a3a;
-}
-
-
-/* --------------------------------------------------------------------------
-   POPUP
-   -------------------------------------------------------------------------- */
-
-body.dark-mode .popup {
-  background-color: #1e1e1e;
-  color: #ffffff;
-}
-
-body.dark-mode .popup h3 {
-  color: #ffffff;
-}
-
-body.dark-mode .popup p {
-  color: #bbbbbb;
-}
-
-
-/* --------------------------------------------------------------------------
-   TABLES
-   -------------------------------------------------------------------------- */
-
-body.dark-mode table {
-  background-color: #1e1e1e;
-  color: #ffffff;
-}
-
-body.dark-mode th {
-  background-color: #252525;
-  color: #ffffff;
-}
-
-body.dark-mode td {
-  color: #dddddd;
-  border-color: #3a3a3a;
-}
-
-
-/* --------------------------------------------------------------------------
-   MODALS
-   -------------------------------------------------------------------------- */
-
-body.dark-mode .modal-overlay,
-body.dark-mode .modal {
-  color: #ffffff;
-}
-
-body.dark-mode .modal-content {
-  background-color: #1e1e1e;
-  color: #ffffff;
-  border-color: #3a3a3a;
-}
-
-
-/* --------------------------------------------------------------------------
-   LINKS
-   -------------------------------------------------------------------------- */
-
-body.dark-mode a {
-  color: #75d675;
-}
-
-body.dark-mode a:hover {
-  color: #9be89b;
-}
-
-
-/* --------------------------------------------------------------------------
-   HR
-   -------------------------------------------------------------------------- */
-
-body.dark-mode hr {
-  border-color: #3a3a3a;
+  color: var(--color-text-muted);
 }
 
 
 /* ==========================================================================
-   FONT SIZE
+   DIVIDER
    ========================================================================== */
 
-body[data-font-size="small"] {
-  font-size: 14px;
-}
+.settings-divider {
+  height: 1px;
 
-body[data-font-size="medium"] {
-  font-size: 16px;
-}
+  margin: 0 1.5rem;
 
-body[data-font-size="large"] {
-  font-size: 18px;
-}
-
-
-/* Scale common text */
-
-body[data-font-size="small"] p,
-body[data-font-size="small"] label,
-body[data-font-size="small"] span {
-  font-size: 0.9em;
-}
-
-body[data-font-size="medium"] p,
-body[data-font-size="medium"] label,
-body[data-font-size="medium"] span {
-  font-size: 1em;
-}
-
-body[data-font-size="large"] p,
-body[data-font-size="large"] label,
-body[data-font-size="large"] span {
-  font-size: 1.15em;
+  background: var(--color-border);
 }
 
 
 /* ==========================================================================
-   MOBILE
+   SETTINGS BUTTON
    ========================================================================== */
 
-@media (max-width: 560px) {
+.settings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  body[data-font-size="small"] {
-    font-size: 13px;
+  gap: 0.5rem;
+
+  flex-shrink: 0;
+
+  padding: 0.55rem 0.9rem;
+
+  border: 1px solid var(--color-primary);
+
+  border-radius: var(--radius-md);
+
+  background: transparent;
+  color: var(--color-primary);
+
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.settings-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  transform: translateY(-1px);
+}
+
+.settings-btn i {
+  font-size: 0.7rem;
+}
+
+
+/* ==========================================================================
+   APPLICATION LINKS
+   ========================================================================== */
+
+.settings-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  padding: 1rem 1.5rem;
+
+  color: var(--color-text);
+
+  text-decoration: none;
+
+  border-bottom: 1px solid var(--color-border);
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.settings-link:last-child {
+  border-bottom: none;
+}
+
+.settings-link:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.settings-link__left {
+  display: flex;
+  align-items: center;
+
+  gap: 0.85rem;
+
+  min-width: 0;
+}
+
+.settings-link__left > i {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--radius-md);
+
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+
+  font-size: 0.9rem;
+}
+
+.settings-link h3 {
+  margin: 0 0 0.15rem;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  color: var(--color-text);
+}
+
+.settings-link p {
+  margin: 0;
+
+  font-size: 0.75rem;
+
+  color: var(--color-text-muted);
+}
+
+.settings-link > i {
+  flex-shrink: 0;
+
+  color: var(--color-text-muted);
+
+  font-size: 0.7rem;
+
+  transition:
+    transform var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.settings-link:hover > i {
+  color: var(--color-primary);
+  transform: translateX(3px);
+}
+
+
+/* ==========================================================================
+   PAGE HEADER
+   ========================================================================== */
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.35rem;
+
+  font-size: 1.65rem;
+  font-weight: 700;
+
+  color: var(--color-text);
+}
+
+.page-header p {
+  margin: 0;
+
+  font-size: 0.82rem;
+
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.app-footer {
+  margin-top: auto;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 700px) {
+
+  .settings-layout {
+    max-width: 100%;
   }
 
-  body[data-font-size="medium"] {
-    font-size: 15px;
+  .settings-card__header {
+    padding: 1.15rem;
   }
 
-  body[data-font-size="large"] {
-    font-size: 17px;
+  .settings-item {
+    align-items: flex-start;
+    flex-direction: column;
+
+    padding: 1.15rem;
   }
 
+  .settings-item__info {
+    width: 100%;
+  }
+
+  .settings-item p {
+    max-width: 100%;
+  }
+
+  .settings-btn {
+    width: 100%;
+  }
+
+  .settings-divider {
+    margin: 0 1.15rem;
+  }
+
+  .settings-link {
+    padding: 0.9rem 1.15rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+}
+
+
+@media (max-width: 420px) {
+
+  .settings-card__header {
+    align-items: flex-start;
+  }
+
+  .settings-item__info {
+    align-items: flex-start;
+  }
+
+  .settings-link__left {
+    align-items: flex-start;
+  }
+
+  .settings-link h3 {
+    font-size: 0.82rem;
+  }
+
+  .settings-link p {
+    font-size: 0.7rem;
+  }
 }

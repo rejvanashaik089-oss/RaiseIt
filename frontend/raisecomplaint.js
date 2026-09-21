@@ -1,6 +1,6 @@
 console.log("Raise It complaint JavaScript loaded");
 
-console.log("Raise It complaint JavaScript loaded");
+
 
 let selectedPhoto = null;
 let cameraStream = null;
@@ -288,7 +288,7 @@ async function startAIProcessing(file) {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/ai/analyze-photo",
+     "http://127.0.0.1:5000/api/ai/analyze-photo",
       {
         method: "POST",
         body: formData
@@ -486,7 +486,7 @@ function getGPSLocation() {
 async function reverseLocation(latitude, longitude) {
   try {
     const response = await fetch(
-      "http://localhost:5000/api/location/reverse" +
+      "http://127.0.0.1:5000/api/location/reverse" +
       "?lat=" + latitude +
       "&lon=" + longitude
     );
@@ -751,7 +751,7 @@ async function submitComplaint() {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/complaints/submit",
+      "http://127.0.0.1:5000/api/complaints/submit",
       {
         method: "POST",
         body: formData
