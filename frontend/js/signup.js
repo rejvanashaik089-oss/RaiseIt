@@ -1,5 +1,4 @@
-const API_URL = "https://raiseit-qxfj.onrender.com/api";
-
+const API_URL = "https://raiseit-1.onrender.com/api";
 let emailVerified = false;
 
 // ========================================

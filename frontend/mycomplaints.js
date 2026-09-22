@@ -1,4 +1,4 @@
-const API_URL = "https://raiseit-qxfj.onrender.com";
+const API_URL = "https://raiseit-1.onrender.com";
 
 document.addEventListener("DOMContentLoaded", loadMyComplaints);
 

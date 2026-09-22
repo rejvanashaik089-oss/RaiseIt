@@ -407,7 +407,7 @@ if (params.get("changePassword") === "true") {
 
                     const response =
                         await fetch(
-                      "https://raiseit-qxfj.onrender.com/api/officials/change-password",
+                      "https://raiseit-1.onrender.com/api/officials/change-password",
                             {
                                 method: "POST",
 

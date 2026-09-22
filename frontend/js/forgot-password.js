@@ -1,4 +1,4 @@
-const API_URL = "https://raiseit-qxfj.onrender.com/api";
+const API_URL = "https://raiseit-1.onrender.com/api";
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
    const form = document.getElementById("forgotPasswordForm");
     
-    //const API_URL = "https://raiseit-qxfj.onrender.com/api";
+    //const API_URL = "https://raiseit-1.onrender.com/api";
 
 let emailVerified = false;
 

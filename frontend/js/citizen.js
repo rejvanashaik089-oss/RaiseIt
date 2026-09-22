@@ -1,5 +1,5 @@
 
-const API_URL = "https://raiseit-qxfj.onrender.com";
+const API_URL = "https://raiseit-1.onrender.com";
 async function getCitizenToken() {
 
     // Check if token already exists
