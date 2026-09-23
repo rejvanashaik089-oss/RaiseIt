@@ -2,7 +2,11 @@ const express = require("express");
 const router = express.Router();
 
 const db = require("../db");
-const { sendOTP, verifyOTP } = require("../utils/emailService");
+const {
+    sendEmail,
+    sendOTP,
+    verifyOTP
+} = require("../utils/emailService");
 const bcrypt = require("bcrypt");
 
 
@@ -315,7 +319,6 @@ function assignExistingComplaintsToOfficer(officer, callback) {
 // SEND OTP
 // POST: /api/send-otp
 // ========================================
-
 router.post("/send-otp", async (req, res) => {
 
     console.log("Send OTP request received");
@@ -333,33 +336,55 @@ router.post("/send-otp", async (req, res) => {
 
         console.log("Trying to send OTP to:", email);
 
-        // Send OTP through Risu
         const result = await sendOTP(email);
 
         console.log("✅ Risu OTP request successful");
         console.log("OTP session:", result);
 
-        // Store Risu session ID temporarily
+        if (
+            !result ||
+            !result.data ||
+            !result.data.sessionId
+        ) {
+            throw new Error(
+                "Risu did not return an OTP session ID"
+            );
+        }
+
         otpStore[email] = {
-            sessionId: result.sessionId,
-            expiresAt: Date.now() + 10 * 60 * 1000
+            sessionId: result.data.sessionId,
+            expiresAt: new Date(
+                result.data.expiresAt
+            ).getTime()
         };
+
+        console.log(
+            "✅ OTP session stored:",
+            result.data.sessionId
+        );
 
         return res.status(200).json({
             success: true,
-            message: "OTP sent successfully"
+            message: "OTP sent successfully",
+            sessionId: result.data.sessionId
         });
 
     } catch (error) {
 
-        console.error("Send OTP Error:", error);
+        console.error(
+            "Send OTP Error:",
+            error
+        );
 
         return res.status(500).json({
             success: false,
-            message: error.message || "Failed to send OTP"
+            message:
+                error.message ||
+                "Failed to send OTP"
         });
     }
 });
+
 // ========================================
 // VERIFY OTP
 // POST: /api/verify-otp
