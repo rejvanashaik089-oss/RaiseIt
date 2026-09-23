@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const db = require("../db");
-const { sendEmail } = require("../utils/emailService");
+const { sendOTP, verifyOTP } = require("../utils/emailService");
 const bcrypt = require("bcrypt");
 
 
@@ -331,201 +331,95 @@ router.post("/send-otp", async (req, res) => {
             });
         }
 
-
-        // Generate 6-digit OTP
-        const otp = Math.floor(
-            100000 + Math.random() * 900000
-        ).toString();
-
-
-        // Store OTP temporarily in memory
-        otpStore[email] = {
-            otp: otp,
-            expiresAt: Date.now() + 5 * 60 * 1000
-        };
-
-
         console.log("Trying to send OTP to:", email);
 
+        // Send OTP through Risu
+        const result = await sendOTP(email);
 
-        const info = await sendEmail({
+        console.log("✅ Risu OTP request successful");
+        console.log("OTP session:", result);
 
-            
-
-            to: email,
-
-            subject: "Raise It - Email Verification OTP",
-
-            html: `
-                <div style="font-family: Arial, sans-serif; padding: 20px;">
-                    
-                    <h2>Raise It Email Verification</h2>
-                    
-                    <p>Your OTP is:</p>
-                    
-                    <h1 style="color: #2E7D32; letter-spacing: 5px;">
-                        ${otp}
-                    </h1>
-                    
-                    <p>This OTP is valid for 5 minutes.</p>
-                    
-                    <p>Do not share this OTP with anyone.</p>
-
-                </div>
-            `
-
-        });
-
-
-        console.log(
-            "OTP email sent successfully:",
-            info.Id
-        );
-
+        // Store Risu session ID temporarily
+        otpStore[email] = {
+            sessionId: result.sessionId,
+            expiresAt: Date.now() + 10 * 60 * 1000
+        };
 
         return res.status(200).json({
             success: true,
             message: "OTP sent successfully"
         });
 
-    }
+    } catch (error) {
 
-    catch (error) {
-
-        console.error(
-            "Send OTP Error:",
-            error
-        );
+        console.error("Send OTP Error:", error);
 
         return res.status(500).json({
             success: false,
-            message: "Failed to send OTP"
+            message: error.message || "Failed to send OTP"
         });
-
     }
-
 });
-
-
 // ========================================
 // VERIFY OTP
 // POST: /api/verify-otp
 // ========================================
-
-router.post("/verify-otp", (req, res) => {
+router.post("/verify-otp", async (req, res) => {
 
     try {
 
         const { email, otp } = req.body;
 
-
         if (!email || !otp) {
-
             return res.status(400).json({
-
                 success: false,
-
-                message:
-                    "Email and OTP are required"
-
+                message: "Email and OTP are required"
             });
-
         }
 
+        const storedData = otpStore[email];
 
-        const storedData =
-            otpStore[email];
-
-
-        if (!storedData) {
-
+        if (!storedData || !storedData.sessionId) {
             return res.status(400).json({
-
                 success: false,
-
-                message:
-                    "OTP not found. Please request a new OTP."
-
+                message: "OTP not found. Please request a new OTP."
             });
-
         }
 
-
-        // Check OTP expiration
-
-        if (
-            Date.now() >
-            storedData.expiresAt
-        ) {
+        if (Date.now() > storedData.expiresAt) {
 
             delete otpStore[email];
 
-
             return res.status(400).json({
-
                 success: false,
-
-                message:
-                    "OTP expired. Please request a new OTP."
-
+                message: "OTP expired. Please request a new OTP."
             });
-
         }
 
-
-        // Check OTP
-
-        if (
-            storedData.otp !== otp
-        ) {
-
-            return res.status(400).json({
-
-                success: false,
-
-                message:
-                    "Invalid OTP"
-
-            });
-
-        }
-
-
-        // Mark email verified
-
-        otpStore[email].verified = true;
-
-
-        return res.status(200).json({
-
-            success: true,
-
-            message:
-                "Email verified successfully"
-
-        });
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "OTP Verification Error:",
-            error
+        // Verify OTP through Risu
+        await verifyOTP(
+            email,
+            storedData.sessionId,
+            otp
         );
 
+        // Mark email verified
+        otpStore[email].verified = true;
 
-        return res.status(500).json({
-
-            success: false,
-
-            message:
-                "OTP verification failed"
-
+        return res.status(200).json({
+            success: true,
+            message: "Email verified successfully"
         });
 
-    }
+    } catch (error) {
 
+        console.error("OTP Verification Error:", error);
+
+        return res.status(400).json({
+            success: false,
+            message: error.message || "Invalid OTP"
+        });
+    }
 });
 
 
