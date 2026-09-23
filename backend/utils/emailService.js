@@ -5,9 +5,7 @@ const RISU_API_URL = "https://risumail.risu.in";
 // ========================================
 
 async function sendOTP(email) {
-
     try {
-
         const response = await fetch(
             `${RISU_API_URL}/api/v1/backend-otp/send`,
             {
@@ -31,7 +29,6 @@ async function sendOTP(email) {
         const data = await response.json();
 
         if (!response.ok) {
-
             console.error("❌ RISU OTP ERROR");
             console.error(data);
 
@@ -48,7 +45,6 @@ async function sendOTP(email) {
         return data;
 
     } catch (error) {
-
         console.error(
             "❌ Risu OTP Error:",
             error
@@ -68,9 +64,7 @@ async function verifyOTP(
     sessionId,
     code
 ) {
-
     try {
-
         const response = await fetch(
             `${RISU_API_URL}/api/v1/backend-otp/verify`,
             {
@@ -95,7 +89,6 @@ async function verifyOTP(
         const data = await response.json();
 
         if (!response.ok) {
-
             console.error(
                 "❌ RISU OTP VERIFY ERROR"
             );
@@ -116,7 +109,6 @@ async function verifyOTP(
         return data;
 
     } catch (error) {
-
         console.error(
             "❌ Risu OTP Verify Error:",
             error
@@ -128,8 +120,8 @@ async function verifyOTP(
 
 
 // ========================================
-// EXISTING GENERIC EMAIL
-// KEEPING THIS FOR COMPLAINT EMAILS
+// SEND NORMAL EMAIL THROUGH RISU
+// Used for complaint emails
 // ========================================
 
 async function sendEmail({
@@ -138,24 +130,88 @@ async function sendEmail({
     html
 }) {
 
-    /*
-     * Keep this temporarily.
-     * We will connect complaint emails
-     * to Risu Mail API after OTP works.
-     */
+    try {
 
-    console.log(
-        "⚠️ Generic email:",
-        to,
-        subject
-    );
+        console.log(
+            "📧 Sending complaint email to:",
+            to
+        );
 
-    return null;
+        const response = await fetch(
+            `${RISU_API_URL}/api/v1/emails`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Authorization":
+                        `Bearer ${process.env.RISU_API_KEY}`,
+
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body: JSON.stringify({
+                    to: [to],
+                    subject: subject,
+                    html: html
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            console.error(
+                "❌ RISU EMAIL ERROR"
+            );
+
+            console.error(
+                "Status:",
+                response.status
+            );
+
+            console.error(
+                "Response:",
+                data
+            );
+
+            throw new Error(
+                data.message ||
+                "Failed to send complaint email"
+            );
+        }
+
+        console.log(
+            "✅ COMPLAINT EMAIL SENT"
+        );
+
+        console.log(
+            "EMAIL TO:",
+            to
+        );
+
+        console.log(
+            "RISU RESPONSE:",
+            data
+        );
+
+        return data;
+
+    } catch (error) {
+
+        console.error(
+            "❌ Complaint email error:",
+            error
+        );
+
+        throw error;
+    }
 }
 
 
 // ========================================
-// COMPLAINT EMAIL
+// SEND COMPLAINT EMAIL
 // ========================================
 
 async function sendComplaintEmail(
@@ -163,89 +219,136 @@ async function sendComplaintEmail(
     complaint
 ) {
 
+    // ------------------------------------
+    // CHECK OFFICER
+    // ------------------------------------
+
     if (
         !officer ||
         !officer.email
     ) {
 
         console.log(
-            "No officer email available"
+            "❌ No officer email available"
         );
 
         return null;
     }
 
+
+    // ------------------------------------
+    // EMAIL SUBJECT
+    // ------------------------------------
+
+    const subject =
+        `Raise It - New Complaint ${complaint.complaint_id}`;
+
+
+    // ------------------------------------
+    // EMAIL HTML
+    // ------------------------------------
+
+    const html = `
+
+        <div style="
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            line-height: 1.6;
+        ">
+
+            <h2 style="
+                color: #2E7D32;
+            ">
+                Raise It - New Complaint
+            </h2>
+
+            <p>
+                Hello
+                <b>${officer.fullname}</b>,
+            </p>
+
+            <p>
+                A new complaint has been
+                assigned to you.
+            </p>
+
+            <hr>
+
+            <p>
+                <b>Complaint ID:</b>
+                ${complaint.complaint_id}
+            </p>
+
+            <p>
+                <b>Problem Type:</b>
+                ${complaint.category || "Other"}
+            </p>
+
+            <p>
+                <b>Department:</b>
+                ${complaint.department || "Not specified"}
+            </p>
+
+            <p>
+                <b>Designation:</b>
+                ${officer.designation || "Not specified"}
+            </p>
+
+            <p>
+                <b>Mandal:</b>
+                ${officer.mandal || complaint.mandal || "Not specified"}
+            </p>
+
+            <p>
+                <b>Village:</b>
+                ${officer.village || complaint.village || "Not specified"}
+            </p>
+
+            <p>
+                <b>Description:</b>
+                ${complaint.description || "No description provided"}
+            </p>
+
+            <p>
+                <b>Location:</b>
+                ${complaint.location || "Location not provided"}
+            </p>
+
+            <p>
+                <b>Status:</b>
+                Pending
+            </p>
+
+            <hr>
+
+            <p>
+                Please log in to the
+                <b>Raise It</b> portal
+                to view and process this complaint.
+            </p>
+
+            <p>
+                Thank you,<br>
+                <b>Raise It Team</b>
+            </p>
+
+        </div>
+
+    `;
+
+
+    // ------------------------------------
+    // SEND ONLY TO ASSIGNED OFFICER
+    // ------------------------------------
+
     return await sendEmail({
 
         to: officer.email,
 
-        subject:
-            `Raise It - New Complaint ${complaint.complaint_id}`,
+        subject: subject,
 
-        html: `
-            <div style="
-                font-family: Arial;
-                padding: 20px;
-            ">
+        html: html
 
-                <h2 style="
-                    color: #2E7D32;
-                ">
-                    Raise It - New Complaint
-                </h2>
-
-                <p>
-                    Hello
-                    <b>${officer.fullname}</b>,
-                </p>
-
-                <p>
-                    A new complaint has been
-                    assigned to you.
-                </p>
-
-                <p>
-                    <b>Complaint ID:</b>
-                    ${complaint.complaint_id}
-                </p>
-
-                <p>
-                    <b>Problem Type:</b>
-                    ${complaint.category || "Other"}
-                </p>
-
-                <p>
-                    <b>Department:</b>
-                    ${complaint.department || "Not specified"}
-                </p>
-
-                <p>
-                    <b>Description:</b>
-                    ${complaint.description || "No description provided"}
-                </p>
-
-                <p>
-                    <b>Location:</b>
-                    ${complaint.location || "Location not provided"}
-                </p>
-
-                <p>
-                    <b>Status:</b>
-                    Pending
-                </p>
-
-                <p>
-                    Please log in to the
-                    Raise It portal.
-                </p>
-
-                <p>
-                    Thank you,<br>
-                    <b>Raise It Team</b>
-                </p>
-
-            </div>
-        `
     });
 }
 
