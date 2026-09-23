@@ -9,6 +9,7 @@ const {
     sendComplaintEmail
 } = require("../utils/emailService");
 
+
 // ==================================================
 // CATEGORY → DEPARTMENT MAP
 // ==================================================
@@ -56,7 +57,7 @@ function normalize(value) {
 
 
 // ==================================================
-// GET DEPARTMENT
+// GET DEPARTMENT FROM CATEGORY
 // ==================================================
 
 function getDepartment(category) {
@@ -64,6 +65,7 @@ function getDepartment(category) {
     const normalizedCategory =
         normalize(category);
 
+    // Exact category match
     for (
         const key of Object.keys(
             CATEGORY_DEPARTMENT_MAP
@@ -79,6 +81,8 @@ function getDepartment(category) {
         }
     }
 
+
+    // Flexible matching
 
     if (
         normalizedCategory.includes("street") ||
@@ -121,21 +125,215 @@ function getDepartment(category) {
 
 
 // ==================================================
+// GET DESIGNATION KEYWORDS
+//
+// Designations can be different.
+// We therefore use partial matching.
+//
+// Example:
+// "Roads & Drainage Supervisor"
+// can match "road".
+//
+// "Assistant Sanitation Officer"
+// can match "sanitation".
+//
+// "Junior Electrical Engineer"
+// can match "electrical".
+// ==================================================
+
+function getDesignationKeywords(department, category) {
+
+    const normalizedDepartment =
+        normalize(department);
+
+    const normalizedCategory =
+        normalize(category);
+
+
+    // ==================================================
+    // ROADS / DRAINAGE
+    // ==================================================
+
+    if (
+        normalizedDepartment ===
+        "roads and drainage"
+    ) {
+
+        if (
+            normalizedCategory.includes("drain")
+        ) {
+
+            return [
+                "drain",
+                "drainage",
+                "sanitation",
+                "civil",
+                "road"
+            ];
+
+        }
+
+        return [
+            "road",
+            "roads",
+            "drain",
+            "drainage",
+            "civil",
+            "works",
+            "supervisor"
+        ];
+    }
+
+
+    // ==================================================
+    // SANITATION
+    // ==================================================
+
+    if (
+        normalizedDepartment ===
+        "sanitation"
+    ) {
+
+        return [
+            "sanitation",
+            "health",
+            "garbage",
+            "waste",
+            "cleaning",
+            "hygiene",
+            "supervisor"
+        ];
+    }
+
+
+    // ==================================================
+    // ELECTRICITY
+    // ==================================================
+
+    if (
+        normalizedDepartment ===
+        "electricity"
+    ) {
+
+        return [
+            "electric",
+            "electrical",
+            "electricity",
+            "street light",
+            "streetlight",
+            "power",
+            "energy",
+            "engineer",
+            "supervisor"
+        ];
+    }
+
+
+    // ==================================================
+    // WATER
+    // ==================================================
+
+    if (
+        normalizedDepartment ===
+        "water supply"
+    ) {
+
+        return [
+            "water",
+            "water supply",
+            "waterworks",
+            "panchayat water",
+            "pipeline",
+            "engineering",
+            "engineer",
+            "supervisor"
+        ];
+    }
+
+
+    // ==================================================
+    // OTHER
+    // ==================================================
+
+    if (
+        normalizedDepartment ===
+        "other"
+    ) {
+
+        return [];
+    }
+
+
+    return [];
+}
+
+
+// ==================================================
+// CHECK DESIGNATION MATCH
+// ==================================================
+
+function designationMatches(
+    designation,
+    keywords
+) {
+
+    const normalizedDesignation =
+        normalize(designation);
+
+
+    if (!normalizedDesignation) {
+        return false;
+    }
+
+
+    if (
+        !keywords ||
+        keywords.length === 0
+    ) {
+
+        return false;
+    }
+
+
+    return keywords.some(
+        keyword => {
+
+            const normalizedKeyword =
+                normalize(keyword);
+
+            return normalizedDesignation.includes(
+                normalizedKeyword
+            );
+        }
+    );
+}
+
+
+// ==================================================
 // FIND OFFICER
 //
-// MATCHING:
-// 1. MANDAL
-// 2. DEPARTMENT
-// 3. DESIGNATION
+// PRIORITY:
 //
-// Only the matching officer receives email.
+// 1. Village + Department
+// 2. Mandal + Department
+// 3. District + Department
+//
+// Then designation partial matching.
+//
+// ONLY ONE officer is assigned.
+//
+// ONLY assigned officer receives email.
 // ==================================================
 
 function findOfficer(
     locationData,
     department,
+    category,
     callback
 ) {
+
+    const village =
+        normalize(locationData.village);
 
     const mandal =
         normalize(locationData.mandal);
@@ -147,62 +345,228 @@ function findOfficer(
         normalize(department);
 
 
-    console.log("================================");
-    console.log("SEARCHING FOR OFFICER");
-    console.log("Department:", normalizedDepartment);
-    console.log("Mandal:", mandal);
-    console.log("District:", district);
-    console.log("================================");
+    console.log(
+        "========================================"
+    );
+
+    console.log(
+        "SEARCHING FOR OFFICER"
+    );
+
+    console.log(
+        "Category:",
+        category
+    );
+
+    console.log(
+        "Department:",
+        normalizedDepartment
+    );
+
+    console.log(
+        "Village:",
+        village
+    );
+
+    console.log(
+        "Mandal:",
+        mandal
+    );
+
+    console.log(
+        "District:",
+        district
+    );
+
+    console.log(
+        "========================================"
+    );
 
 
     // ==================================================
-    // MANDAL IS REQUIRED
+    // DESIGNATION KEYWORDS
     // ==================================================
 
-    if (!mandal) {
-
-        console.log(
-            "No mandal available."
+    const designationKeywords =
+        getDesignationKeywords(
+            department,
+            category
         );
 
-        return callback(null, null);
+
+    console.log(
+        "Designation keywords:",
+        designationKeywords
+    );
+
+
+    let sql = "";
+    let values = [];
+
+
+    // ==================================================
+    // 1. VILLAGE + DEPARTMENT
+    // ==================================================
+
+    if (village) {
+
+        console.log(
+            "Searching: VILLAGE + DEPARTMENT"
+        );
+
+
+        sql = `
+
+            SELECT
+                id,
+                fullname,
+                email,
+                department,
+                designation,
+                district,
+                mandal,
+                village
+
+            FROM officials
+
+            WHERE LOWER(TRIM(village)) = ?
+              AND LOWER(TRIM(department)) = ?
+
+            ORDER BY id ASC
+
+        `;
+
+
+        values = [
+            village,
+            normalizedDepartment
+        ];
+
     }
 
 
     // ==================================================
-    // FIRST FIND ALL OFFICERS IN SAME
-    // MANDAL + DEPARTMENT
+    // 2. MANDAL + DEPARTMENT
     // ==================================================
 
-    const sql = `
+    else if (mandal) {
 
-        SELECT
-            id,
-            fullname,
-            email,
-            department,
-            designation,
-            district,
+        console.log(
+            "Village unavailable."
+        );
+
+        console.log(
+            "Searching: MANDAL + DEPARTMENT"
+        );
+
+
+        sql = `
+
+            SELECT
+                id,
+                fullname,
+                email,
+                department,
+                designation,
+                district,
+                mandal,
+                village
+
+            FROM officials
+
+            WHERE LOWER(TRIM(mandal)) = ?
+              AND LOWER(TRIM(department)) = ?
+
+            ORDER BY id ASC
+
+        `;
+
+
+        values = [
             mandal,
-            village
+            normalizedDepartment
+        ];
 
-        FROM officials
+    }
 
-        WHERE LOWER(TRIM(mandal)) = ?
-          AND LOWER(TRIM(department)) = ?
 
-        ORDER BY id ASC
+    // ==================================================
+    // 3. DISTRICT + DEPARTMENT
+    // ==================================================
 
-    `;
+    else if (district) {
 
+        console.log(
+            "Village and mandal unavailable."
+        );
+
+        console.log(
+            "Searching: DISTRICT + DEPARTMENT"
+        );
+
+
+        sql = `
+
+            SELECT
+                id,
+                fullname,
+                email,
+                department,
+                designation,
+                district,
+                mandal,
+                village
+
+            FROM officials
+
+            WHERE LOWER(TRIM(district)) = ?
+              AND LOWER(TRIM(department)) = ?
+
+            ORDER BY id ASC
+
+        `;
+
+
+        values = [
+            district,
+            normalizedDepartment
+        ];
+
+    }
+
+
+    // ==================================================
+    // NO LOCATION
+    // ==================================================
+
+    else {
+
+        console.log(
+            "No village, mandal or district."
+        );
+
+        console.log(
+            "Officer NOT assigned."
+        );
+
+        return callback(
+            null,
+            null
+        );
+    }
+
+
+    // ==================================================
+    // DATABASE SEARCH
+    // ==================================================
 
     db.query(
         sql,
-        [
-            mandal,
-            normalizedDepartment
-        ],
-        (error, rows) => {
+        values,
+        (
+            error,
+            rows
+        ) => {
 
             if (error) {
 
@@ -223,9 +587,7 @@ function findOfficer(
             ) {
 
                 console.log(
-                    "No officer found for:",
-                    normalizedDepartment,
-                    mandal
+                    "No officer found for location + department."
                 );
 
                 return callback(
@@ -235,76 +597,14 @@ function findOfficer(
             }
 
 
-            // ==================================================
-            // DETERMINE REQUIRED DESIGNATION
-            // FROM DEPARTMENT
-            // ==================================================
-
-            let designationKeywords = [];
-
-
-            switch (
-                normalizedDepartment
-            ) {
-
-                case "roads and drainage":
-
-                    designationKeywords = [
-                        "road",
-                        "drainage",
-                        "roads",
-                        "supervisor"
-                    ];
-
-                    break;
-
-
-                case "sanitation":
-
-                    designationKeywords = [
-                        "sanitation",
-                        "health",
-                        "garbage",
-                        "supervisor"
-                    ];
-
-                    break;
-
-
-                case "electricity":
-
-                    designationKeywords = [
-                        "electricity",
-                        "electrical",
-                        "street light",
-                        "streetlight",
-                        "supervisor"
-                    ];
-
-                    break;
-
-
-                case "water supply":
-
-                    designationKeywords = [
-                        "water",
-                        "water supply",
-                        "supervisor"
-                    ];
-
-                    break;
-
-
-                default:
-
-                    designationKeywords = [];
-
-                    break;
-            }
+            console.log(
+                "Officers found:",
+                rows.length
+            );
 
 
             // ==================================================
-            // MATCH DESIGNATION
+            // FIRST TRY DESIGNATION MATCH
             // ==================================================
 
             let matchedOfficer = null;
@@ -318,17 +618,9 @@ function findOfficer(
                     rows.find(
                         officer => {
 
-                            const designation =
-                                normalize(
-                                    officer.designation
-                                );
-
-
-                            return designationKeywords.some(
-                                keyword =>
-                                    designation.includes(
-                                        normalize(keyword)
-                                    )
+                            return designationMatches(
+                                officer.designation,
+                                designationKeywords
                             );
                         }
                     );
@@ -336,13 +628,13 @@ function findOfficer(
 
 
             // ==================================================
-            // IF DESIGNATION MATCHES
+            // DESIGNATION MATCH FOUND
             // ==================================================
 
             if (matchedOfficer) {
 
                 console.log(
-                    "================================"
+                    "========================================"
                 );
 
                 console.log(
@@ -375,12 +667,22 @@ function findOfficer(
                 );
 
                 console.log(
+                    "Village:",
+                    matchedOfficer.village
+                );
+
+                console.log(
                     "Mandal:",
                     matchedOfficer.mandal
                 );
 
                 console.log(
-                    "================================"
+                    "District:",
+                    matchedOfficer.district
+                );
+
+                console.log(
+                    "========================================"
                 );
 
 
@@ -393,14 +695,18 @@ function findOfficer(
 
             // ==================================================
             // NO DESIGNATION MATCH
-            //
-            // IMPORTANT:
-            // DON'T SEND TO WRONG OFFICER
             // ==================================================
 
             console.log(
-                "Officers found in mandal + department,",
-                "but no matching designation."
+                "Officers found in correct location + department,"
+            );
+
+            console.log(
+                "but no suitable designation was found."
+            );
+
+            console.log(
+                "Complaint will NOT be assigned to a random officer."
             );
 
 
@@ -504,7 +810,9 @@ const submitComplaint = async (
     const manualLocationAvailable =
 
         manual_location &&
-        String(manual_location).trim() !== "";
+        String(
+            manual_location
+        ).trim() !== "";
 
 
     if (
@@ -609,7 +917,7 @@ const submitComplaint = async (
 
 
     // ==================================================
-    // LOCATION
+    // LOCATION PREPARATION
     // ==================================================
 
     let finalLocation = "";
@@ -668,26 +976,18 @@ const submitComplaint = async (
 
 
     console.log(
-        "Final readable location:",
+        "Final location:",
         finalLocation
     );
-
 
     console.log(
         "Detected category:",
         detectedCategory
     );
 
-
     console.log(
         "Department:",
         department
-    );
-
-
-    console.log(
-        "Mandal:",
-        mandal
     );
 
 
@@ -714,7 +1014,10 @@ const submitComplaint = async (
 
         [citizen_token],
 
-        (findError, citizenRows) => {
+        (
+            findError,
+            citizenRows
+        ) => {
 
             if (findError) {
 
@@ -809,6 +1112,8 @@ const submitComplaint = async (
 
                     department,
 
+                    detectedCategory,
+
                     (
                         officerError,
                         officer
@@ -839,7 +1144,7 @@ const submitComplaint = async (
                         else {
 
                             console.log(
-                                "No matching officer found."
+                                "No suitable officer found."
                             );
                         }
 
@@ -949,7 +1254,7 @@ const submitComplaint = async (
 
 
                                 // ==================================================
-                                // COMPLAINT DATA FOR EMAIL
+                                // EMAIL DATA
                                 // ==================================================
 
                                 const complaintData = {
@@ -969,17 +1274,17 @@ const submitComplaint = async (
                                     location:
                                         finalLocation,
 
+                                    village:
+                                        village || "",
+
                                     mandal:
-                                        mandal ||
-                                        "",
+                                        mandal || "",
 
                                     district:
-                                        district ||
-                                        "",
+                                        district || "",
 
                                     status:
                                         "Pending"
-
                                 };
 
 
@@ -999,7 +1304,7 @@ const submitComplaint = async (
                                     try {
 
                                         console.log(
-                                            "Sending complaint email ONLY to assigned officer:",
+                                            "Sending complaint email ONLY to:",
                                             officer.email
                                         );
 
@@ -1023,23 +1328,19 @@ const submitComplaint = async (
                                     ) {
 
                                         console.error(
-
-                                            "Officer email error:",
-
+                                            "Complaint email failed:",
                                             emailError
-
                                         );
 
 
                                         emailStatus =
                                             "Failed";
                                     }
-
                                 }
 
 
                                 // ==================================================
-                                // RESPONSE
+                                // SUCCESS RESPONSE
                                 // ==================================================
 
                                 return res.status(201).json({
@@ -1048,11 +1349,12 @@ const submitComplaint = async (
                                         true,
 
                                     message:
+
                                         officer
 
-                                            ? "Complaint submitted, assigned to concerned officer and email sent"
+                                            ? "Complaint submitted and assigned to the concerned officer"
 
-                                            : "Complaint submitted, but no matching officer found",
+                                            : "Complaint submitted, but no suitable officer was found",
 
                                     email_status:
                                         emailStatus,
@@ -1105,17 +1407,25 @@ const submitComplaint = async (
                                             null,
 
                                         manual_location:
+
                                             manualLocationAvailable
+
                                                 ? manual_location
+
                                                 : null,
 
                                         assigned_officer_id:
+
                                             officer
+
                                                 ? officer.id
+
                                                 : null,
 
                                         assigned_officer:
+
                                             officer
+
                                                 ? {
 
                                                     id:
@@ -1318,7 +1628,7 @@ const getMyComplaints = (
 
 
 // ==================================================
-// GET ONLY LOGGED-IN OFFICIAL'S COMPLAINTS
+// GET ONLY LOGGED-IN OFFICIAL'S ASSIGNED COMPLAINTS
 // ==================================================
 
 const getAllComplaints = (
@@ -1347,7 +1657,7 @@ const getAllComplaints = (
 
 
     // ==================================================
-    // CHECK SESSION
+    // SESSION CHECK
     // ==================================================
 
     if (
@@ -1372,7 +1682,7 @@ const getAllComplaints = (
 
 
     // ==================================================
-    // ONLY ASSIGNED COMPLAINTS
+    // ONLY SHOW ASSIGNED COMPLAINTS
     // ==================================================
 
     const sql = `
@@ -1383,12 +1693,19 @@ const getAllComplaints = (
             c.photo,
             c.category,
             c.description,
+
             c.latitude,
             c.longitude,
+
             c.manual_location,
+
             c.status,
+
             c.official_proof_photo,
+
             c.created_at,
+
+            c.assigned_officer_id,
 
             o.id AS officer_id,
             o.fullname AS officer_name,
@@ -1442,7 +1759,7 @@ const getAllComplaints = (
 
 
             console.log(
-                "Complaints returned:",
+                "Assigned complaints returned:",
                 complaintRows.length
             );
 
@@ -1538,7 +1855,7 @@ const updateComplaintStatus = (
 
 
     // ==================================================
-    // UPDATE ONLY THE COMPLAINT
+    // UPDATE COMPLAINT
     // ==================================================
 
     const sql = `
@@ -1620,6 +1937,7 @@ const updateComplaintStatus = (
                     proofPhoto
 
             });
+
         }
     );
 };
