@@ -34,7 +34,7 @@ app.use(
             "http://127.0.0.1:5501",
             "http://localhost:5000",
             "http://127.0.0.1:5000",
-              "https://raiseit-frontend.onrender.com",
+            "https://raiseit-frontend.onrender.com",
         ],
         credentials: true
     })
@@ -51,6 +51,10 @@ app.use(
 // =====================================================
 // SESSION MANAGEMENT
 // =====================================================
+
+// Required when running behind Render's proxy
+app.set("trust proxy", 1);
+
 app.use(
     session({
         secret:
@@ -61,12 +65,13 @@ app.use(
 
         saveUninitialized: false,
 
-       cookie: {
-    httpOnly: true,
-    secure: false,
-    sameSite: "lax",
-    maxAge: 1000 * 60 * 60 * 2
-      } })
+        cookie: {
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+            maxAge: 1000 * 60 * 60 * 2
+        }
+    })
 );
 
 // =====================================================
@@ -327,7 +332,7 @@ app.use((error, req, res, next) => {
 const PORT =
     process.env.PORT || 5000;
 
-app.listen(PORT,"0.0.0.0", () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log(
         `RaiseIt server running on port ${PORT}`
     );
