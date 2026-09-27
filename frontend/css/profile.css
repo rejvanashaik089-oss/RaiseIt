@@ -38,12 +38,12 @@ canvas {
 
 /* =========================================================
    PROFILE LAYOUT
-   PROFILE CARD ABOVE ACCOUNT DETAILS
    ========================================================= */
 
 .profile-layout {
     width: 100%;
     max-width: 1100px;
+
     margin: 0 auto;
 
     display: flex;
@@ -54,11 +54,15 @@ canvas {
 
 
 /* =========================================================
-   PROFILE SUMMARY CARD
+   PROFILE CARD
    ========================================================= */
 
 .profile-card {
     width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+
     overflow: hidden;
     text-align: center;
 }
@@ -74,6 +78,8 @@ canvas {
 }
 
 .profile-card__body {
+    width: 100%;
+
     padding: 0 1.5rem 1.75rem;
 }
 
@@ -92,6 +98,8 @@ canvas {
 }
 
 .profile-card__avatar {
+    display: block;
+
     width: 120px;
     height: 120px;
 
@@ -103,8 +111,6 @@ canvas {
 
     object-fit: cover;
     object-position: center;
-
-    display: block;
 
     transition: transform var(--transition-base);
 }
@@ -180,26 +186,26 @@ canvas {
 
 
 /* =========================================================
-   PROFILE NAME / ROLE
+   PROFILE NAME
    ========================================================= */
 
 .profile-card h2 {
+    margin: 0 0 0.15rem;
+
     font-size: 1.2rem;
 
     color: var(--color-text);
-
-    margin: 0 0 0.15rem;
 
     overflow-wrap: anywhere;
     word-break: break-word;
 }
 
 .profile-card__role {
+    margin-bottom: 0.75rem;
+
     color: var(--color-text-muted);
 
     font-size: 0.85rem;
-
-    margin-bottom: 0.75rem;
 
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -211,13 +217,15 @@ canvas {
    ========================================================= */
 
 .profile-card__meta {
+    width: 100%;
+
     margin-top: 1.25rem;
+
+    padding-top: 1rem;
 
     text-align: left;
 
     border-top: 1px solid var(--color-border);
-
-    padding-top: 1rem;
 }
 
 .profile-card__meta div {
@@ -235,19 +243,21 @@ canvas {
 }
 
 .profile-card__meta dt {
-    color: var(--color-text-muted);
-
     min-width: 0;
+
+    color: var(--color-text-muted);
 }
 
 .profile-card__meta dd {
+    min-width: 0;
+
+    margin: 0;
+
     font-weight: 600;
 
     color: var(--color-text);
 
     text-align: right;
-
-    min-width: 0;
 
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -259,14 +269,14 @@ canvas {
    ========================================================= */
 
 .profile-card__actions {
+    width: 100%;
+
     margin-top: 1.4rem;
 
     display: flex;
     flex-direction: column;
 
     gap: 0.6rem;
-
-    width: 100%;
 }
 
 .profile-card__actions .btn {
@@ -275,11 +285,14 @@ canvas {
 
 
 /* =========================================================
-   ACCOUNT DETAILS CARD
+   ACCOUNT DETAILS
    ========================================================= */
 
 .detail-card {
     width: 100%;
+    max-width: 100%;
+
+    margin: 0;
 
     padding: 1.75rem;
 
@@ -288,7 +301,7 @@ canvas {
 
 
 /* =========================================================
-   DETAIL CARD TITLE
+   DETAIL TITLE
    ========================================================= */
 
 .detail-card__title {
@@ -298,15 +311,15 @@ canvas {
 
     gap: 0.6rem;
 
-    font-size: 1.05rem;
-
-    color: var(--color-primary-dark);
-
     margin-bottom: 1.4rem;
 
     padding-bottom: 1rem;
 
     border-bottom: 1px solid var(--color-border);
+
+    font-size: 1.05rem;
+
+    color: var(--color-primary-dark);
 }
 
 
@@ -315,14 +328,14 @@ canvas {
    ========================================================= */
 
 .detail-grid {
+    width: 100%;
+
     display: grid;
 
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
 
     gap: 1.1rem 1.5rem;
-
-    width: 100%;
 }
 
 
@@ -337,11 +350,11 @@ canvas {
 
     gap: 0.85rem;
 
+    min-width: 0;
+
     padding: 0.6rem;
 
     border-radius: var(--radius-md);
-
-    min-width: 0;
 
     transition:
         background var(--transition-fast);
@@ -362,6 +375,8 @@ canvas {
 
     min-width: 40px;
 
+    flex-shrink: 0;
+
     border-radius: var(--radius-md);
 
     background: var(--color-primary-light);
@@ -372,8 +387,6 @@ canvas {
 
     align-items: center;
     justify-content: center;
-
-    flex-shrink: 0;
 }
 
 
@@ -383,6 +396,7 @@ canvas {
 
 .detail-item > div:last-child {
     min-width: 0;
+
     flex: 1;
 }
 
@@ -403,18 +417,19 @@ canvas {
 .detail-item__value {
     display: block;
 
+    margin-top: 0.15rem;
+
     font-size: 0.92rem;
 
     font-weight: 600;
 
+    line-height: 1.4;
+
     color: var(--color-text);
 
-    margin-top: 0.15rem;
-
     overflow-wrap: anywhere;
-    word-break: break-word;
 
-    line-height: 1.4;
+    word-break: break-word;
 }
 
 
@@ -427,50 +442,44 @@ canvas {
 
     inset: 0;
 
-    background: rgba(10, 20, 10, 0.5);
+    z-index: 150;
+
+    padding: 1rem;
 
     display: flex;
 
     align-items: center;
     justify-content: center;
 
-    padding: 1rem;
+    overflow-x: hidden;
+    overflow-y: auto;
 
-    z-index: 150;
+    background: rgba(10, 20, 10, 0.5);
 
     animation: fadeIn var(--transition-base) both;
-
-    overflow-y: auto;
-    overflow-x: hidden;
 }
 
 .modal-overlay[hidden] {
     display: none;
 }
 
-
-/* =========================================================
-   MODAL BOX
-   ========================================================= */
-
 .modal {
-    background: var(--color-surface);
-
-    border-radius: var(--radius-lg);
-
     width: 100%;
-
     max-width: 560px;
 
     max-height: 90vh;
 
+    min-width: 0;
+
     overflow-y: auto;
+
+    background: var(--color-surface);
+
+    border-radius: var(--radius-lg);
 
     box-shadow: var(--shadow-lg);
 
     animation: modalPop var(--transition-base) both;
-
-    min-width: 0;
 }
 
 @keyframes modalPop {
@@ -484,7 +493,6 @@ canvas {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
-
 }
 
 
@@ -496,7 +504,6 @@ canvas {
     display: flex;
 
     align-items: center;
-
     justify-content: space-between;
 
     padding: 1.25rem 1.5rem;
@@ -511,16 +518,18 @@ canvas {
 
     gap: 0.55rem;
 
+    margin: 0;
+
     font-size: 1.05rem;
 
     color: var(--color-primary-dark);
-
-    margin: 0;
 }
 
 .modal__close {
     width: 34px;
     height: 34px;
+
+    flex-shrink: 0;
 
     border-radius: 50%;
 
@@ -533,8 +542,6 @@ canvas {
 
     transition:
         background var(--transition-fast);
-
-    flex-shrink: 0;
 }
 
 .modal__close:hover {
@@ -547,9 +554,9 @@ canvas {
    ========================================================= */
 
 .modal__body {
-    padding: 1.5rem;
-
     min-width: 0;
+
+    padding: 1.5rem;
 
     overflow-wrap: anywhere;
 }
@@ -574,19 +581,19 @@ canvas {
 
     inset: 0;
 
-    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+
+    padding: 15px;
 
     display: flex;
 
     align-items: center;
     justify-content: center;
 
-    padding: 15px;
-
-    z-index: 9999;
-
-    overflow-y: auto;
     overflow-x: hidden;
+    overflow-y: auto;
+
+    background: rgba(0, 0, 0, 0.7);
 }
 
 .camera-modal[hidden] {
@@ -594,21 +601,21 @@ canvas {
 }
 
 .camera-box {
+    position: relative;
+
     width: min(500px, 92vw);
+
+    max-width: calc(100vw - 30px);
+
+    min-width: 0;
+
+    padding: 24px;
+
+    text-align: center;
 
     background: white;
 
     border-radius: 18px;
-
-    padding: 24px;
-
-    position: relative;
-
-    text-align: center;
-
-    min-width: 0;
-
-    max-width: calc(100vw - 30px);
 }
 
 .camera-box h3 {
@@ -625,7 +632,6 @@ canvas {
     display: block;
 
     width: 100%;
-
     max-width: 100%;
 
     aspect-ratio: 1 / 1;
@@ -645,8 +651,8 @@ canvas {
 .camera-close {
     position: absolute;
 
-    right: 15px;
     top: 15px;
+    right: 15px;
 
     width: 36px;
     height: 36px;
@@ -670,9 +676,9 @@ canvas {
 .camera-actions {
     display: flex;
 
-    gap: 12px;
-
     justify-content: center;
+
+    gap: 12px;
 
     margin-top: 18px;
 }
@@ -684,23 +690,13 @@ canvas {
 
 @media (min-width: 901px) {
 
-    /*
-     * IMPORTANT:
-     * Sidebar is fixed by the main style.
-     * Do NOT create another 260px/320px empty column
-     * inside .profile-layout.
-     */
-
     .profile-layout {
         width: 100%;
-
         max-width: 1100px;
 
-        margin-left: auto;
-        margin-right: auto;
+        margin: 0 auto;
 
         display: flex;
-
         flex-direction: column;
 
         gap: 24px;
@@ -709,11 +705,18 @@ canvas {
     .profile-card,
     .detail-card {
         width: 100%;
+        max-width: 100%;
+
+        margin: 0;
     }
 
     .detail-grid {
+        width: 100%;
+
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
     }
 }
 
@@ -743,14 +746,9 @@ canvas {
 
     .profile-layout {
         width: 100%;
-
         max-width: 100%;
 
         margin: 0;
-
-        display: flex;
-
-        flex-direction: column;
 
         gap: 20px;
     }
@@ -758,8 +756,9 @@ canvas {
     .profile-card,
     .detail-card {
         width: 100%;
-
         max-width: 100%;
+
+        margin: 0;
     }
 
     .detail-grid {
@@ -797,47 +796,30 @@ canvas {
 
     .profile-layout {
         width: 100%;
-
         max-width: 100%;
 
         margin: 0;
 
-        display: flex;
-
-        flex-direction: column;
-
         gap: 16px;
     }
 
-    /*
-     * Explicit order:
-     * 1. Profile
-     * 2. Account Details
-     */
-
     .profile-card {
         order: 1;
-
-        width: 100%;
-        max-width: 100%;
     }
 
     .detail-card {
         order: 2;
-
-        width: 100%;
-        max-width: 100%;
     }
 
 
-    /* Profile cover */
+    /* COVER */
 
     .profile-card__cover {
         height: 75px;
     }
 
 
-    /* Profile body */
+    /* BODY */
 
     .profile-card__body {
         width: 100%;
@@ -846,7 +828,7 @@ canvas {
     }
 
 
-    /* Avatar */
+    /* AVATAR */
 
     .profile-card__avatar-wrap {
         width: 92px;
@@ -861,7 +843,7 @@ canvas {
     }
 
 
-    /* Camera */
+    /* CAMERA */
 
     .profile-photo-edit {
         width: 30px;
@@ -876,7 +858,7 @@ canvas {
     }
 
 
-    /* Name */
+    /* NAME */
 
     .profile-card h2 {
         width: 100%;
@@ -886,13 +868,10 @@ canvas {
         font-size: 19px;
 
         line-height: 1.3;
-
-        overflow-wrap: anywhere;
-        word-break: break-word;
     }
 
 
-    /* Role */
+    /* ROLE */
 
     .profile-card__role {
         width: 100%;
@@ -900,13 +879,10 @@ canvas {
         margin-bottom: 12px;
 
         line-height: 1.4;
-
-        overflow-wrap: anywhere;
-        word-break: break-word;
     }
 
 
-    /* Meta */
+    /* META */
 
     .profile-card__meta {
         width: 100%;
@@ -919,38 +895,21 @@ canvas {
     .profile-card__meta div {
         width: 100%;
 
-        display: grid;
-
         grid-template-columns:
             90px minmax(0, 1fr);
 
         gap: 10px;
 
-        align-items: start;
-
         padding: 7px 0;
     }
 
-    .profile-card__meta dd {
-        text-align: right;
 
-        min-width: 0;
-
-        overflow-wrap: anywhere;
-        word-break: break-word;
-    }
-
-
-    /* Buttons */
+    /* BUTTONS */
 
     .profile-card__actions {
         width: 100%;
 
         margin-top: 16px;
-
-        display: flex;
-
-        flex-direction: column;
 
         gap: 9px;
     }
@@ -962,7 +921,7 @@ canvas {
     }
 
 
-    /* Account details */
+    /* DETAILS */
 
     .detail-card {
         padding: 18px 16px;
@@ -998,7 +957,7 @@ canvas {
     }
 
 
-    /* Topbar */
+    /* TOPBAR */
 
     .topbar {
         width: 100%;
@@ -1024,7 +983,7 @@ canvas {
     }
 
 
-    /* Modal */
+    /* MODAL */
 
     .modal-overlay {
         padding: 15px;
@@ -1049,7 +1008,7 @@ canvas {
     }
 
 
-    /* Camera */
+    /* CAMERA */
 
     .camera-box {
         width: 100%;
@@ -1078,7 +1037,7 @@ canvas {
     }
 
 
-    /* Footer */
+    /* FOOTER */
 
     .app-footer {
         width: 100%;
@@ -1229,7 +1188,7 @@ canvas {
 
 
 /* =========================================================
-   TEXT / CONTENT SAFETY
+   TEXT SAFETY
    ========================================================= */
 
 .profile-card *,
@@ -1245,263 +1204,4 @@ canvas {
     overflow-wrap: anywhere;
 
     word-break: break-word;
-}
-
-
-/* =========================================================
-   MOBILE SIDEBAR
-   ========================================================= */
-
-@media (max-width: 900px) {
-
-    .sidebar {
-        transform: translateX(-100%);
-
-        transition:
-            transform 0.3s ease;
-
-        z-index: 1000;
-    }
-
-    .sidebar.active,
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .sidebar__overlay {
-        display: none;
-
-        position: fixed;
-
-        inset: 0;
-
-        z-index: 999;
-    }
-
-    .sidebar__overlay.active,
-    .sidebar__overlay.show {
-        display: block;
-    }
-
-    .topbar__menu-btn {
-        display: flex;
-
-        align-items: center;
-        justify-content: center;
-    }
-}
-/* =========================================================
-   FINAL DESKTOP FIX
-   Sidebar occupies the left side.
-   NO EXTRA / DUPLICATE SIDEBAR SPACE.
-   ========================================================= */
-
-@media (min-width: 901px) {
-
-    /* Sidebar */
-    .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-
-        width: 260px;
-        height: 100vh;
-        min-height: 100vh;
-
-        overflow-y: auto;
-        overflow-x: hidden;
-
-        z-index: 1000;
-    }
-
-    /* Overlay not needed on desktop */
-    .sidebar__overlay {
-        display: none;
-    }
-
-    /* Topbar starts directly beside sidebar */
-    .topbar {
-        margin-left: 260px;
-        width: calc(100% - 260px);
-    }
-
-    /* Main content starts directly beside sidebar */
-    .main-content {
-        margin-left: 260px;
-        width: calc(100% - 260px);
-
-        padding: 32px 40px;
-
-        box-sizing: border-box;
-    }
-
-    /* =====================================================
-       PROFILE CARD + ACCOUNT DETAILS
-       Both stay in the same content area.
-       Profile card ABOVE details.
-       ===================================================== */
-
-    .profile-layout {
-        width: 100%;
-        max-width: 1100px;
-
-        margin: 0 auto;
-
-        display: flex;
-        flex-direction: column;
-
-        gap: 24px;
-    }
-
-    .profile-card {
-        width: 100%;
-        margin: 0;
-    }
-
-    .detail-card {
-        width: 100%;
-        margin: 0;
-    }
-
-    /* Account details */
-    .detail-grid {
-        width: 100%;
-
-        display: grid;
-
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 16px;
-    }
-
-    /* Footer also stays beside sidebar */
-    .app-footer {
-        margin-left: 260px;
-        width: calc(100% - 260px);
-
-        box-sizing: border-box;
-    }
-}
-/* =========================================================
-   FINAL PROFILE PAGE LAYOUT
-   NO EXTRA SIDEBAR SPACE
-   ========================================================= */
-
-/* Profile card ABOVE Account Details on desktop */
-@media (min-width: 901px) {
-
-    .profile-layout {
-        width: 100%;
-        max-width: 1100px;
-
-        margin: 0 auto;
-
-        display: flex;
-        flex-direction: column;
-
-        gap: 24px;
-
-        align-items: stretch;
-    }
-
-    .profile-card,
-    .detail-card {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-    }
-
-    .detail-grid {
-        width: 100%;
-
-        display: grid;
-
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 16px;
-    }
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 900px) {
-
-    .profile-layout {
-        width: 100%;
-        max-width: 100%;
-
-        margin: 0;
-
-        display: flex;
-        flex-direction: column;
-
-        gap: 18px;
-    }
-
-    .profile-card,
-    .detail-card {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-    }
-
-    .detail-grid {
-        grid-template-columns: 1fr;
-    }
-}
-/* =========================================================
-   FINAL FIX — REMOVE DUPLICATE SIDEBAR SPACE
-   ========================================================= */
-
-@media (min-width: 901px) {
-
-    /* Do NOT reserve another sidebar width */
-    .main-content {
-        margin-left: 0 !important;
-        padding-left: 40px;
-        padding-right: 40px;
-        width: 100% !important;
-    }
-
-    .topbar {
-        margin-left: 0 !important;
-        width: 100% !important;
-    }
-
-    .app-footer {
-        margin-left: 0 !important;
-        width: 100% !important;
-    }
-
-    /* Profile card above Account Details */
-    .profile-layout {
-        width: 100%;
-        max-width: 1100px;
-
-        margin: 0 auto;
-
-        display: flex;
-        flex-direction: column;
-
-        gap: 24px;
-    }
-
-    .profile-card,
-    .detail-card {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-    }
-
-    .detail-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
 }
