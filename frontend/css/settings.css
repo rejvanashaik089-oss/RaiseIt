@@ -563,3 +563,139 @@ body {
     }
 
 }
+/* =========================================================
+   SETTINGS PAGE LAYOUT FIX
+   ========================================================= */
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: 72px 1fr auto;
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar main"
+    "sidebar footer";
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  grid-area: sidebar;
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  grid-area: topbar;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+}
+
+/* ---------- Main content ---------- */
+
+.main-content {
+  grid-area: main;
+  width: 100%;
+  min-width: 0;
+  padding: 30px;
+  overflow-x: hidden;
+}
+
+/* ---------- Footer ---------- */
+
+.app-footer {
+  grid-area: footer;
+  width: 100%;
+}
+
+/* Overlay should not cover desktop page */
+
+.sidebar__overlay {
+  display: none;
+}
+
+
+/* =========================================================
+   DESKTOP SETTINGS CONTENT
+   ========================================================= */
+
+.page-header,
+.settings-card,
+.settings-actions {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.settings-card {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .app-shell {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: -260px;
+    top: 0;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .sidebar__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+  }
+
+  .sidebar__overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .topbar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 20px 15px;
+    box-sizing: border-box;
+  }
+
+  .app-footer {
+    width: 100%;
+  }
+
+}

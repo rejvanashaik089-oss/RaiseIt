@@ -1,6 +1,6 @@
 /* ==========================================================================
    RAISE IT — OFFICIAL PROFILE PAGE
-   Complete Responsive Styles
+   Responsive Profile Page
    ========================================================================== */
 
 
@@ -38,14 +38,18 @@ canvas {
 
 /* =========================================================
    PROFILE LAYOUT
+   PROFILE CARD ABOVE ACCOUNT DETAILS
    ========================================================= */
 
 .profile-layout {
-    display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
     width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
 }
 
 
@@ -61,6 +65,7 @@ canvas {
 
 .profile-card__cover {
     height: 84px;
+
     background: linear-gradient(
         120deg,
         var(--color-primary) 0%,
@@ -79,8 +84,10 @@ canvas {
 
 .profile-card__avatar-wrap {
     position: relative;
+
     width: 120px;
     height: 120px;
+
     margin: -60px auto 12px;
 }
 
@@ -89,6 +96,7 @@ canvas {
     height: 120px;
 
     border-radius: 50%;
+
     border: 4px solid var(--color-surface);
 
     box-shadow: var(--shadow-md);
@@ -177,6 +185,7 @@ canvas {
 
 .profile-card h2 {
     font-size: 1.2rem;
+
     color: var(--color-text);
 
     margin: 0 0 0.15rem;
@@ -266,7 +275,7 @@ canvas {
 
 
 /* =========================================================
-   DETAIL CARD
+   ACCOUNT DETAILS CARD
    ========================================================= */
 
 .detail-card {
@@ -284,6 +293,7 @@ canvas {
 
 .detail-card__title {
     display: flex;
+
     align-items: center;
 
     gap: 0.6rem;
@@ -307,10 +317,8 @@ canvas {
 .detail-grid {
     display: grid;
 
-    grid-template-columns: repeat(
-        2,
-        minmax(0, 1fr)
-    );
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
 
     gap: 1.1rem 1.5rem;
 
@@ -361,6 +369,7 @@ canvas {
     color: var(--color-primary-dark);
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -570,7 +579,6 @@ canvas {
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
     padding: 15px;
@@ -584,7 +592,6 @@ canvas {
 .camera-modal[hidden] {
     display: none;
 }
-
 
 .camera-box {
     width: min(500px, 92vw);
@@ -606,7 +613,6 @@ canvas {
 
 .camera-box h3 {
     margin-top: 0;
-
     margin-bottom: 18px;
 }
 
@@ -640,7 +646,6 @@ canvas {
     position: absolute;
 
     right: 15px;
-
     top: 15px;
 
     width: 36px;
@@ -674,68 +679,59 @@ canvas {
 
 
 /* =========================================================
-   LARGE DESKTOP
+   DESKTOP
    ========================================================= */
 
-@media (min-width: 1200px) {
+@media (min-width: 901px) {
 
-    .main-content {
+    /*
+     * IMPORTANT:
+     * Sidebar is fixed by the main style.
+     * Do NOT create another 260px/320px empty column
+     * inside .profile-layout.
+     */
+
+    .profile-layout {
         width: 100%;
 
-        max-width: 1600px;
+        max-width: 1100px;
 
         margin-left: auto;
         margin-right: auto;
 
-        padding: 32px 40px;
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 24px;
     }
 
-    .profile-layout {
-        grid-template-columns:
-            minmax(300px, 360px)
-            minmax(0, 1fr);
-
-        gap: 28px;
+    .profile-card,
+    .detail-card {
+        width: 100%;
     }
 
     .detail-grid {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1200px) {
+
+    .profile-layout {
+        max-width: 1100px;
     }
 
     .profile-card__body {
         padding-left: 24px;
         padding-right: 24px;
     }
-
-}
-
-
-/* =========================================================
-   LAPTOP / DESKTOP
-   ========================================================= */
-
-@media (min-width: 901px) and (max-width: 1199px) {
-
-    .main-content {
-        width: 100%;
-
-        padding: 28px 25px;
-    }
-
-    .profile-layout {
-        grid-template-columns:
-            minmax(280px, 340px)
-            minmax(0, 1fr);
-
-        gap: 20px;
-    }
-
-    .detail-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-
 }
 
 
@@ -746,7 +742,15 @@ canvas {
 @media (max-width: 900px) {
 
     .profile-layout {
-        grid-template-columns: 1fr;
+        width: 100%;
+
+        max-width: 100%;
+
+        margin: 0;
+
+        display: flex;
+
+        flex-direction: column;
 
         gap: 20px;
     }
@@ -754,6 +758,8 @@ canvas {
     .profile-card,
     .detail-card {
         width: 100%;
+
+        max-width: 100%;
     }
 
     .detail-grid {
@@ -772,43 +778,6 @@ canvas {
         width: 110px;
         height: 110px;
     }
-
-    .sidebar {
-        transform: translateX(-100%);
-
-        transition:
-            transform 0.3s ease;
-
-        z-index: 1000;
-    }
-
-    .sidebar.active,
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .sidebar__overlay {
-        display: none;
-
-        position: fixed;
-
-        inset: 0;
-
-        z-index: 999;
-    }
-
-    .sidebar__overlay.active,
-    .sidebar__overlay.show {
-        display: block;
-    }
-
-    .topbar__menu-btn {
-        display: flex;
-
-        align-items: center;
-        justify-content: center;
-    }
-
 }
 
 
@@ -827,6 +796,12 @@ canvas {
     }
 
     .profile-layout {
+        width: 100%;
+
+        max-width: 100%;
+
+        margin: 0;
+
         display: flex;
 
         flex-direction: column;
@@ -834,13 +809,24 @@ canvas {
         gap: 16px;
     }
 
-    .profile-card,
-    .detail-card {
+    /*
+     * Explicit order:
+     * 1. Profile
+     * 2. Account Details
+     */
+
+    .profile-card {
+        order: 1;
+
         width: 100%;
-
         max-width: 100%;
+    }
 
-        overflow: hidden;
+    .detail-card {
+        order: 2;
+
+        width: 100%;
+        max-width: 100%;
     }
 
 
@@ -875,7 +861,7 @@ canvas {
     }
 
 
-    /* Camera button */
+    /* Camera */
 
     .profile-photo-edit {
         width: 30px;
@@ -976,7 +962,7 @@ canvas {
     }
 
 
-    /* Details */
+    /* Account details */
 
     .detail-card {
         padding: 18px 16px;
@@ -1049,8 +1035,7 @@ canvas {
 
         max-width: 520px;
 
-        max-height:
-            calc(100vh - 30px);
+        max-height: calc(100vh - 30px);
     }
 
     .modal__actions {
@@ -1071,8 +1056,7 @@ canvas {
 
         max-width: 500px;
 
-        max-height:
-            calc(100vh - 30px);
+        max-height: calc(100vh - 30px);
 
         overflow-y: auto;
 
@@ -1105,7 +1089,6 @@ canvas {
 
         font-size: 11px;
     }
-
 }
 
 
@@ -1117,6 +1100,10 @@ canvas {
 
     .main-content {
         padding: 15px 10px;
+    }
+
+    .profile-layout {
+        gap: 14px;
     }
 
     .profile-card__cover {
@@ -1197,7 +1184,6 @@ canvas {
     .detail-item__value {
         font-size: 11px;
     }
-
 }
 
 
@@ -1239,7 +1225,6 @@ canvas {
     .detail-card {
         padding: 12px 10px;
     }
-
 }
 
 
@@ -1264,101 +1249,259 @@ canvas {
 
 
 /* =========================================================
-   SAFE AREA
+   MOBILE SIDEBAR
    ========================================================= */
 
 @media (max-width: 900px) {
 
-    .main-content,
-    .topbar,
-    .app-footer {
-        padding-left:
-            max(15px, env(safe-area-inset-left));
+    .sidebar {
+        transform: translateX(-100%);
 
-        padding-right:
-            max(15px, env(safe-area-inset-right));
+        transition:
+            transform 0.3s ease;
+
+        z-index: 1000;
     }
 
+    .sidebar.active,
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar__overlay {
+        display: none;
+
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 999;
+    }
+
+    .sidebar__overlay.active,
+    .sidebar__overlay.show {
+        display: block;
+    }
+
+    .topbar__menu-btn {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+    }
 }
 /* =========================================================
-   DESKTOP PROFILE LAYOUT - FINAL
+   FINAL DESKTOP FIX
+   Sidebar occupies the left side.
+   NO EXTRA / DUPLICATE SIDEBAR SPACE.
    ========================================================= */
 
 @media (min-width: 901px) {
 
-    /* Sidebar should cover the complete screen height */
+    /* Sidebar */
     .sidebar {
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
+
+        width: 260px;
         height: 100vh;
         min-height: 100vh;
+
         overflow-y: auto;
+        overflow-x: hidden;
+
+        z-index: 1000;
     }
 
-    /* Main content stays beside the sidebar */
-    .main-content {
-        width: calc(100% - 260px);
+    /* Overlay not needed on desktop */
+    .sidebar__overlay {
+        display: none;
+    }
+
+    /* Topbar starts directly beside sidebar */
+    .topbar {
         margin-left: 260px;
-        max-width: none;
-        padding: 32px 40px;
+        width: calc(100% - 260px);
     }
 
-    /*
-       Profile layout:
-       Left side  = Profile card + Official information
-       Right side = Account details
-    */
+    /* Main content starts directly beside sidebar */
+    .main-content {
+        margin-left: 260px;
+        width: calc(100% - 260px);
+
+        padding: 32px 40px;
+
+        box-sizing: border-box;
+    }
+
+    /* =====================================================
+       PROFILE CARD + ACCOUNT DETAILS
+       Both stay in the same content area.
+       Profile card ABOVE details.
+       ===================================================== */
+
     .profile-layout {
         width: 100%;
-        display: grid;
-        grid-template-columns: 320px minmax(0, 1fr);
-        gap: 24px;
-        align-items: start;
-    }
+        max-width: 1100px;
 
-    /* Left column */
-    .profile-left-column {
-        width: 100%;
+        margin: 0 auto;
+
         display: flex;
         flex-direction: column;
+
         gap: 24px;
-        min-width: 0;
     }
 
-    /* Profile card */
     .profile-card {
         width: 100%;
-        min-width: 0;
+        margin: 0;
     }
 
-    /* Official information below profile card */
-    .official-info-card {
-        width: 100%;
-        min-width: 0;
-    }
-
-    /* Account details on right */
     .detail-card {
         width: 100%;
-        min-width: 0;
+        margin: 0;
+    }
+
+    /* Account details */
+    .detail-grid {
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+    }
+
+    /* Footer also stays beside sidebar */
+    .app-footer {
+        margin-left: 260px;
+        width: calc(100% - 260px);
+
+        box-sizing: border-box;
+    }
+}
+/* =========================================================
+   FINAL PROFILE PAGE LAYOUT
+   NO EXTRA SIDEBAR SPACE
+   ========================================================= */
+
+/* Profile card ABOVE Account Details on desktop */
+@media (min-width: 901px) {
+
+    .profile-layout {
+        width: 100%;
+        max-width: 1100px;
+
+        margin: 0 auto;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 24px;
+
+        align-items: stretch;
+    }
+
+    .profile-card,
+    .detail-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
     }
 
     .detail-grid {
         width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .profile-layout {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+    .profile-card,
+    .detail-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================================
+   FINAL FIX — REMOVE DUPLICATE SIDEBAR SPACE
+   ========================================================= */
+
+@media (min-width: 901px) {
+
+    /* Do NOT reserve another sidebar width */
+    .main-content {
+        margin-left: 0 !important;
+        padding-left: 40px;
+        padding-right: 40px;
+        width: 100% !important;
+    }
+
+    .topbar {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .app-footer {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Profile card above Account Details */
+    .profile-layout {
+        width: 100%;
+        max-width: 1100px;
+
+        margin: 0 auto;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 24px;
+    }
+
+    .profile-card,
+    .detail-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .detail-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
-    }
-
-    .detail-item {
-        min-width: 0;
-    }
-
-    .detail-item__value {
-        min-width: 0;
-        overflow-wrap: anywhere;
-        word-break: break-word;
     }
 }
