@@ -416,57 +416,81 @@ const loginOfficial = async (req, res) => {
                 // LOGIN SUCCESS
                 // =========================================
 
-                // CREATE SESSION
-                req.session.officialId = official.id;
+                req.session.officialId =
+                    official.id;
 
-                // STORE USER ROLE
-                req.session.role = "official";
+                req.session.role =
+                    "official";
 
 
-                // =========================================
-                // RETURN SUCCESS
-                // =========================================
+                // Make sure session is saved before response
+                req.session.save((sessionError) => {
 
-                return res.status(200).json({
+                    if (sessionError) {
 
-                    success: true,
+                        console.error(
+                            "Session save error:",
+                            sessionError
+                        );
 
-                    message:
-                        "Official login successful",
+                        return res.status(500).json({
 
-                    official: {
+                            success: false,
 
-                        id:
-                            official.id,
+                            message:
+                                "Failed to create login session"
 
-                        fullname:
-                            official.fullname,
-
-                        email:
-                            official.email,
-
-                        mobile:
-                            official.mobile,
-
-                        department:
-                            official.department,
-
-                        designation:
-                            official.designation,
-
-                        district:
-                            official.district,
-
-                        mandal:
-                            official.mandal,
-
-                        village:
-                            official.village,
-
-                        email_verified:
-                            official.email_verified
+                        });
 
                     }
+
+
+                    // =====================================
+                    // RETURN SUCCESS
+                    // =====================================
+
+                    return res.status(200).json({
+
+                        success: true,
+
+                        message:
+                            "Official login successful",
+
+                        official: {
+
+                            id:
+                                official.id,
+
+                            fullname:
+                                official.fullname,
+
+                            email:
+                                official.email,
+
+                            mobile:
+                                official.mobile,
+
+                            department:
+                                official.department,
+
+                            designation:
+                                official.designation,
+
+                            district:
+                                official.district,
+
+                            mandal:
+                                official.mandal,
+
+                            village:
+                                official.village,
+
+                            email_verified:
+                                official.email_verified
+
+                        }
+
+                    });
 
                 });
 
@@ -494,6 +518,8 @@ const loginOfficial = async (req, res) => {
     }
 
 };
+
+
 // =====================================================
 // CHANGE OFFICIAL PASSWORD
 // =====================================================
@@ -501,6 +527,16 @@ const loginOfficial = async (req, res) => {
 const changeOfficialPassword = async (req, res) => {
 
     try {
+
+        console.log(
+            "========== CHANGE PASSWORD =========="
+        );
+
+        console.log(
+            "Session:",
+            req.session
+        );
+
 
         // ---------------------------------------------
         // CHECK SESSION
@@ -512,10 +548,16 @@ const changeOfficialPassword = async (req, res) => {
             req.session.role !== "official"
         ) {
 
+            console.log(
+                "Change password rejected: no official session"
+            );
+
             return res.status(401).json({
 
                 success: false,
-                message: "Official login required"
+
+                message:
+                    "Official login required"
 
             });
 
@@ -524,6 +566,12 @@ const changeOfficialPassword = async (req, res) => {
 
         const officialId =
             req.session.officialId;
+
+
+        console.log(
+            "Official ID:",
+            officialId
+        );
 
 
         const {
@@ -536,11 +584,17 @@ const changeOfficialPassword = async (req, res) => {
         // VALIDATION
         // ---------------------------------------------
 
-        if (!currentPassword || !newPassword) {
+        if (
+            typeof currentPassword !== "string" ||
+            typeof newPassword !== "string" ||
+            !currentPassword ||
+            !newPassword
+        ) {
 
             return res.status(400).json({
 
                 success: false,
+
                 message:
                     "Current password and new password are required"
 
@@ -554,6 +608,7 @@ const changeOfficialPassword = async (req, res) => {
             return res.status(400).json({
 
                 success: false,
+
                 message:
                     "New password must contain at least 8 characters"
 
@@ -567,9 +622,10 @@ const changeOfficialPassword = async (req, res) => {
         // ---------------------------------------------
 
         const selectSQL = `
-            SELECT password
+            SELECT id, email, password
             FROM officials
             WHERE id = ?
+            LIMIT 1
         `;
 
 
@@ -588,38 +644,117 @@ const changeOfficialPassword = async (req, res) => {
                     return res.status(500).json({
 
                         success: false,
-                        message: "Database error"
+
+                        message:
+                            "Database error"
 
                     });
 
                 }
 
 
-                if (rows.length === 0) {
+                // -----------------------------------------
+                // OFFICIAL NOT FOUND
+                // -----------------------------------------
+
+                if (!rows || rows.length === 0) {
+
+                    console.log(
+                        "Official account not found:",
+                        officialId
+                    );
 
                     return res.status(404).json({
 
                         success: false,
-                        message: "Official account not found"
+
+                        message:
+                            "Official account not found"
 
                     });
 
                 }
 
 
+                const official =
+                    rows[0];
+
+
                 const storedPassword =
-                    rows[0].password;
+                    official.password;
+
+
+                console.log(
+                    "Password found for official:",
+                    official.email
+                );
+
+
+                // -----------------------------------------
+                // CHECK STORED PASSWORD
+                // -----------------------------------------
+
+                if (
+                    !storedPassword ||
+                    typeof storedPassword !== "string"
+                ) {
+
+                    console.error(
+                        "Stored password is empty or invalid"
+                    );
+
+                    return res.status(500).json({
+
+                        success: false,
+
+                        message:
+                            "Stored password is invalid"
+
+                    });
+
+                }
 
 
                 // -----------------------------------------
                 // VERIFY CURRENT PASSWORD
                 // -----------------------------------------
 
-                const passwordMatch =
-                    await bcrypt.compare(
-                        currentPassword,
-                        storedPassword
+                let passwordMatch = false;
+
+
+                try {
+
+                    passwordMatch =
+                        await bcrypt.compare(
+                            currentPassword,
+                            storedPassword
+                        );
+
+                }
+
+                catch (bcryptError) {
+
+                    console.error(
+                        "Bcrypt comparison error:",
+                        bcryptError
                     );
+
+                    return res.status(500).json({
+
+                        success: false,
+
+                        message:
+                            "Unable to verify current password"
+
+                    });
+
+                }
+
+
+                console.log(
+                    "Current password matched:",
+                    passwordMatch
+                );
 
 
                 if (!passwordMatch) {
@@ -627,8 +762,34 @@ const changeOfficialPassword = async (req, res) => {
                     return res.status(401).json({
 
                         success: false,
+
                         message:
                             "Current password is incorrect"
+
+                    });
+
+                }
+
+
+                // -----------------------------------------
+                // MAKE SURE NEW PASSWORD IS DIFFERENT
+                // -----------------------------------------
+
+                const samePassword =
+                    await bcrypt.compare(
+                        newPassword,
+                        storedPassword
+                    );
+
+
+                if (samePassword) {
+
+                    return res.status(400).json({
+
+                        success: false,
+
+                        message:
+                            "New password must be different from current password"
 
                     });
 
@@ -639,11 +800,36 @@ const changeOfficialPassword = async (req, res) => {
                 // HASH NEW PASSWORD
                 // -----------------------------------------
 
-                const hashedPassword =
-                    await bcrypt.hash(
-                        newPassword,
-                        10
+                let hashedPassword;
+
+
+                try {
+
+                    hashedPassword =
+                        await bcrypt.hash(
+                            newPassword,
+                            10
+                        );
+
+                }
+
+                catch (hashError) {
+
+                    console.error(
+                        "Password hashing error:",
+                        hashError
                     );
+
+                    return res.status(500).json({
+
+                        success: false,
+
+                        message:
+                            "Unable to secure new password"
+
+                    });
+
+                }
 
 
                 // -----------------------------------------
@@ -675,6 +861,7 @@ const changeOfficialPassword = async (req, res) => {
                             return res.status(500).json({
 
                                 success: false,
+
                                 message:
                                     "Failed to update password"
 
@@ -683,9 +870,25 @@ const changeOfficialPassword = async (req, res) => {
                         }
 
 
+                        console.log(
+                            "Password updated successfully."
+                        );
+
+                        console.log(
+                            "Official ID:",
+                            officialId
+                        );
+
+                        console.log(
+                            "Rows changed:",
+                            result.affectedRows
+                        );
+
+
                         return res.status(200).json({
 
                             success: true,
+
                             message:
                                 "Password changed successfully"
 
@@ -709,6 +912,7 @@ const changeOfficialPassword = async (req, res) => {
         return res.status(500).json({
 
             success: false,
+
             message:
                 "Server error while changing password"
 
@@ -717,6 +921,7 @@ const changeOfficialPassword = async (req, res) => {
     }
 
 };
+
 
 // =====================================================
 // LOGOUT OFFICIAL
@@ -737,22 +942,25 @@ const logoutOfficial = (req, res) => {
 
                 success: false,
 
-                message: "Failed to logout"
+                message:
+                    "Failed to logout"
 
             });
 
         }
 
 
-        // Clear session cookie
-        res.clearCookie("connect.sid");
+        res.clearCookie(
+            "connect.sid"
+        );
 
 
         return res.status(200).json({
 
             success: true,
 
-            message: "Official logged out successfully"
+            message:
+                "Official logged out successfully"
 
         });
 
@@ -796,7 +1004,8 @@ const checkOfficialSession = (req, res) => {
 
         loggedIn: false,
 
-        message: "Not logged in"
+        message:
+            "Not logged in"
 
     });
 
@@ -806,10 +1015,17 @@ const checkOfficialSession = (req, res) => {
 // =====================================================
 // EXPORT
 // =====================================================
+
 module.exports = {
+
     registerOfficial,
+
     loginOfficial,
+
     logoutOfficial,
+
     checkOfficialSession,
+
     changeOfficialPassword
+
 };
