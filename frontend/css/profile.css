@@ -1280,3 +1280,85 @@ canvas {
     }
 
 }
+/* =========================================================
+   DESKTOP PROFILE LAYOUT - FINAL
+   ========================================================= */
+
+@media (min-width: 901px) {
+
+    /* Sidebar should cover the complete screen height */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    /* Main content stays beside the sidebar */
+    .main-content {
+        width: calc(100% - 260px);
+        margin-left: 260px;
+        max-width: none;
+        padding: 32px 40px;
+    }
+
+    /*
+       Profile layout:
+       Left side  = Profile card + Official information
+       Right side = Account details
+    */
+    .profile-layout {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+    }
+
+    /* Left column */
+    .profile-left-column {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: 0;
+    }
+
+    /* Profile card */
+    .profile-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Official information below profile card */
+    .official-info-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Account details on right */
+    .detail-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .detail-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .detail-item {
+        min-width: 0;
+    }
+
+    .detail-item__value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}
