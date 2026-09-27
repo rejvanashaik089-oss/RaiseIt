@@ -913,3 +913,513 @@ canvas {
         padding-right: max(15px, env(safe-area-inset-right));
     }
 }
+/* =========================================================
+   FINAL OVERLAP FIX
+   Place this at the VERY END of profile.css
+   ========================================================= */
+
+/* ---------- GLOBAL ---------- */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.app-shell,
+.main-content,
+.profile-layout,
+.profile-card,
+.detail-card {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   DESKTOP / LARGE SCREEN
+   ========================================================= */
+
+@media (min-width: 901px) {
+
+    .main-content {
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 32px 40px;
+    }
+
+    .profile-layout {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+    }
+
+    .profile-card {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .detail-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .detail-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .detail-item {
+        min-width: 0;
+    }
+
+    .detail-item__value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .main-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 24px 20px;
+    }
+
+    .profile-layout {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-card,
+    .detail-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .detail-item {
+        min-width: 0;
+    }
+
+    .detail-item__value,
+    .profile-card__meta dd {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Keep avatar inside card */
+    .profile-card__avatar-wrap {
+        width: 110px;
+        height: 110px;
+        margin: -55px auto 12px;
+    }
+
+    .profile-card__avatar {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 15px;
+        margin: 0;
+    }
+
+    .profile-layout {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .profile-card,
+    .detail-card {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    /* Profile card */
+    .profile-card__cover {
+        height: 75px;
+    }
+
+    .profile-card__body {
+        width: 100%;
+        padding: 18px 16px 20px;
+    }
+
+    .profile-card__avatar-wrap {
+        width: 92px;
+        height: 92px;
+        margin: -46px auto 12px;
+    }
+
+    .profile-card__avatar {
+        width: 92px;
+        height: 92px;
+    }
+
+    /* Camera button */
+    .profile-photo-edit {
+        width: 30px;
+        height: 30px;
+        right: -2px;
+        bottom: 0;
+        border-width: 2px;
+        font-size: 11px;
+    }
+
+    .profile-card h2 {
+        width: 100%;
+        margin: 0 0 5px;
+        font-size: 19px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .profile-card__role {
+        width: 100%;
+        margin-bottom: 12px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Profile metadata */
+    .profile-card__meta {
+        width: 100%;
+        margin-top: 14px;
+        padding-top: 12px;
+    }
+
+    .profile-card__meta div {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        padding: 7px 0;
+    }
+
+    .profile-card__meta dt {
+        min-width: 0;
+    }
+
+    .profile-card__meta dd {
+        min-width: 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Buttons */
+    .profile-card__actions {
+        width: 100%;
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .profile-card__actions .btn {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    /* Account details */
+    .detail-card {
+        padding: 18px 16px;
+    }
+
+    .detail-card__title {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        font-size: 17px;
+    }
+
+    .detail-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .detail-item {
+        width: 100%;
+        min-width: 0;
+        padding: 10px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .detail-item__icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        flex-shrink: 0;
+    }
+
+    .detail-item > div:last-child {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .detail-item__label,
+    .detail-item__value {
+        width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .detail-item__value {
+        line-height: 1.4;
+    }
+
+    /* Topbar */
+    .topbar {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .topbar__left,
+    .topbar__right {
+        min-width: 0;
+    }
+
+    .topbar__title {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Page header */
+    .page-header {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .page-header h1,
+    .page-header p {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 15px 10px;
+    }
+
+    .profile-layout {
+        gap: 14px;
+    }
+
+    .profile-card__cover {
+        height: 68px;
+    }
+
+    .profile-card__body {
+        padding: 16px 13px 18px;
+    }
+
+    .profile-card__avatar-wrap {
+        width: 80px;
+        height: 80px;
+        margin: -40px auto 10px;
+    }
+
+    .profile-card__avatar {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile-photo-edit {
+        width: 27px;
+        height: 27px;
+        font-size: 10px;
+    }
+
+    .profile-card h2 {
+        font-size: 18px;
+    }
+
+    .profile-card__role {
+        font-size: 12px;
+    }
+
+    .profile-card__meta div {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .profile-card__meta dt {
+        font-size: 10px;
+    }
+
+    .profile-card__meta dd {
+        font-size: 11px;
+    }
+
+    .detail-card {
+        padding: 14px 12px;
+    }
+
+    .detail-card__title {
+        font-size: 15px;
+    }
+
+    .detail-item {
+        padding: 9px;
+    }
+
+    .detail-item__icon {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 11px;
+    }
+
+    .detail-item__label {
+        font-size: 9px;
+    }
+
+    .detail-item__value {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .main-content {
+        padding: 12px 8px;
+    }
+
+    .profile-card__body {
+        padding: 14px 11px 16px;
+    }
+
+    .profile-card__avatar-wrap {
+        width: 72px;
+        height: 72px;
+        margin: -36px auto 9px;
+    }
+
+    .profile-card__avatar {
+        width: 72px;
+        height: 72px;
+    }
+
+    .profile-card h2 {
+        font-size: 17px;
+    }
+
+    .profile-card__meta div {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    .detail-card {
+        padding: 12px 10px;
+    }
+}
+
+
+/* =========================================================
+   MODAL / CAMERA - PREVENT OVERFLOW
+   ========================================================= */
+
+.modal-overlay,
+.camera-modal {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.modal,
+.camera-box {
+    max-width: calc(100vw - 20px);
+    min-width: 0;
+}
+
+.modal__body,
+.camera-box {
+    overflow-wrap: anywhere;
+}
+
+#cameraVideo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   FINAL TEXT SAFETY
+   ========================================================= */
+
+.profile-card *,
+.detail-card *,
+.modal *,
+.camera-box * {
+    max-width: 100%;
+}
+
+.profile-card__meta dd,
+.detail-item__value,
+.form-control {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}

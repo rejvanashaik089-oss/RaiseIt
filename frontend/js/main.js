@@ -150,3 +150,56 @@
     syncNotificationBadge();
   });
 })();
+// =====================================================
+// LOAD OFFICIAL PROFILE PHOTO EVERYWHERE
+// =====================================================
+
+function loadOfficialProfilePhoto() {
+
+    const savedProfilePhoto =
+        localStorage.getItem("raiseitProfilePhoto");
+
+    if (!savedProfilePhoto) {
+        return;
+    }
+
+    const avatars =
+        document.querySelectorAll(
+            ".topbar__avatar"
+        );
+
+    avatars.forEach(function (avatar) {
+
+        avatar.src =
+            savedProfilePhoto;
+
+        avatar.alt =
+            "Officer profile picture";
+
+    });
+
+
+    // Also update profile page image if present
+    const profileImage =
+        document.getElementById(
+            "profileImage"
+        );
+
+    if (profileImage) {
+
+        profileImage.src =
+            savedProfilePhoto;
+
+    }
+}
+
+
+// Run when page loads
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        loadOfficialProfilePhoto();
+
+    }
+);
