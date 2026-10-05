@@ -1,32 +1,117 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
     console.log("RaiseIt profile page loaded");
-const params = new URLSearchParams(window.location.search);
 
-if (params.get("changePassword") === "true") {
-    const changePasswordModal =
-        document.getElementById("changePasswordModal");
+    // =====================================================
+    // CHECK SERVER SESSION FIRST
+    // =====================================================
 
-    if (changePasswordModal) {
-        changePasswordModal.hidden = false;
+    try {
+
+        const sessionResponse = await fetch(
+            "https://raiseit-1.onrender.com/api/officials/session",
+            {
+                method: "GET",
+                credentials: "include",
+                cache: "no-store"
+            }
+        );
+
+        if (!sessionResponse.ok) {
+
+            console.warn(
+                "Official session is invalid. Redirecting to login."
+            );
+
+            // Remove locally stored official data
+            localStorage.removeItem("official");
+
+            window.location.replace("official-login.html");
+
+            return;
+        }
+
+        const sessionData = await sessionResponse.json();
+
+        if (
+            !sessionData.success ||
+            !sessionData.loggedIn ||
+            sessionData.role !== "official"
+        ) {
+
+            console.warn(
+                "Official is not authenticated."
+            );
+
+            localStorage.removeItem("official");
+
+            window.location.replace("official-login.html");
+
+            return;
+        }
+
+        console.log(
+            "Official server session verified:",
+            sessionData
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Unable to verify official session:",
+            error
+        );
+
+        localStorage.removeItem("official");
+
+        window.location.replace("official-login.html");
+
+        return;
     }
-}
+
+
+    // =====================================================
+    // OPEN CHANGE PASSWORD MODAL
+    // =====================================================
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    if (params.get("changePassword") === "true") {
+
+        const changePasswordModal =
+            document.getElementById("changePasswordModal");
+
+        if (changePasswordModal) {
+            changePasswordModal.hidden = false;
+        }
+    }
+
+
     // =====================================================
     // GET REGISTERED OFFICIAL
     // =====================================================
 
-    const savedProfile = localStorage.getItem("official");
+    const savedProfile =
+        localStorage.getItem("official");
 
     if (!savedProfile) {
 
-        console.warn("No official profile found in localStorage");
+        console.warn(
+            "No official profile found in localStorage"
+        );
 
-        alert("Official profile not found. Please register or login.");
+        alert(
+            "Official profile not found. Please register or login."
+        );
 
-        window.location.href = "official-login.html";
+        window.location.replace(
+            "official-login.html"
+        );
 
         return;
     }
+
 
     let official;
 
@@ -36,16 +121,25 @@ if (params.get("changePassword") === "true") {
 
     } catch (error) {
 
-        console.error("Invalid profile data:", error);
+        console.error(
+            "Invalid profile data:",
+            error
+        );
 
         localStorage.removeItem("official");
 
-        window.location.href = "official-login.html";
+        window.location.replace(
+            "official-login.html"
+        );
 
         return;
     }
 
-    console.log("Loaded official:", official);
+
+    console.log(
+        "Loaded official:",
+        official
+    );
 
 
     // =====================================================

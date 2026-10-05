@@ -101,10 +101,15 @@ function createOfficialComplaintCard(complaint) {
     const status =
         complaint.status || "Pending";
 
-    const photoUrl =
-        complaint.photo
-            ? `${API_URL}/uploads/${encodeURIComponent(complaint.photo)}`
-            : "";
+    const photoUrl = complaint.photo
+    ? (
+        complaint.photo.startsWith("http")
+            ? complaint.photo
+            : `${API_URL}/uploads/${String(complaint.photo)
+                .replace(/^\/?uploads\//, "")
+                .replace(/^\/+/, "")}`
+      )
+    : "";
 
     const proofUrl =
         complaint.official_proof_photo
@@ -176,6 +181,7 @@ function createOfficialComplaintCard(complaint) {
                         src="${photoUrl}"
                         alt="Complaint photo"
                         class="complaint-photo"
+                         onerror="console.error('IMAGE FAILED:', this.src)"
                     >
                     `
                     :

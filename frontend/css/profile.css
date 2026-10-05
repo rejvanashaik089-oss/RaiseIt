@@ -1205,3 +1205,68 @@ canvas {
 
     word-break: break-word;
 }
+/* =========================================================
+   PROFILE PAGE — FIXED SIDEBAR
+   Only affects profile.html
+   ========================================================= */
+
+/* =========================================================
+   PROFILE PAGE — FIXED SIDEBAR
+   ========================================================= */
+
+/* =========================================================
+   PROFILE PAGE — SIDEBAR FIX
+   Does NOT modify style.css
+   ========================================================= */
+
+/* ---------------- DESKTOP ---------------- */
+
+@media (min-width: 901px) {
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1000;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Normal desktop sidebar */
+    .app-shell:not(.sidebar-collapsed) .sidebar {
+        width: 264px;
+    }
+
+    /* Collapsed desktop sidebar */
+    .app-shell.sidebar-collapsed .sidebar {
+        width: 76px;
+    }
+
+    /* Keep profile content aligned */
+    .app-shell:not(.sidebar-collapsed) .main-content {
+        margin-left: 0;
+    }
+
+    .app-shell.sidebar-collapsed .main-content {
+        margin-left: 0;
+    }
+}
+
+
+/* ---------------- MOBILE / TABLET ---------------- */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+}

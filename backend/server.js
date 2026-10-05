@@ -92,7 +92,15 @@ const uploadsFolder = path.join(
     __dirname,
     "uploads"
 );
+console.log("UPLOADS FOLDER:", uploadsFolder);
+console.log("UPLOADS EXISTS:", fs.existsSync(uploadsFolder));
 
+if (fs.existsSync(uploadsFolder)) {
+    console.log(
+        "UPLOAD FILES:",
+        fs.readdirSync(uploadsFolder)
+    );
+}
 if (!fs.existsSync(uploadsFolder)) {
     fs.mkdirSync(uploadsFolder, {
         recursive: true
