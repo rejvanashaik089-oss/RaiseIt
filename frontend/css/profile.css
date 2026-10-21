@@ -1270,3 +1270,78 @@ canvas {
     }
 
 }
+/* Password requirements */
+.password-requirements {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.password-requirements p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 7px 0;
+    font-size: 13px;
+    color: #dc3545;
+    transition: color 0.2s ease;
+}
+
+.password-requirements p i {
+    font-size: 14px;
+}
+
+/* Requirement satisfied */
+.password-requirements p.valid {
+    color: #198754;
+}
+
+/* Green check icon */
+.password-requirements p.valid i {
+    color: #198754;
+}
+
+/* Invalid requirement */
+.password-requirements p.invalid {
+    color: #dc3545;
+}
+
+/* Invalid cross icon */
+.password-requirements p.invalid i {
+    color: #dc3545;
+}
+/* Password show/hide icon */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+}
+
+.password-toggle:hover {
+    color: #228b22;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #228b22;
+    border-radius: 4px;
+}

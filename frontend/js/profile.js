@@ -678,3 +678,114 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 });
+// ========================================
+// Password Requirements - Live Validation
+// ========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+    const newPassword = document.getElementById("newPassword");
+
+    if (!newPassword) return;
+
+    const rules = {
+        length: {
+            element: document.getElementById("lengthRule"),
+            test: password => password.length >= 8
+        },
+        uppercase: {
+            element: document.getElementById("uppercaseRule"),
+            test: password => /[A-Z]/.test(password)
+        },
+        lowercase: {
+            element: document.getElementById("lowercaseRule"),
+            test: password => /[a-z]/.test(password)
+        },
+        number: {
+            element: document.getElementById("numberRule"),
+            test: password => /[0-9]/.test(password)
+        },
+        special: {
+            element: document.getElementById("specialRule"),
+            test: password => /[^A-Za-z0-9]/.test(password)
+        }
+    };
+
+    function validatePassword() {
+        const password = newPassword.value;
+        let allValid = true;
+
+        Object.values(rules).forEach(rule => {
+            if (!rule.element) return;
+
+            const valid = rule.test(password);
+            const icon = rule.element.querySelector("i");
+
+            rule.element.classList.toggle("valid", valid);
+            rule.element.classList.toggle(
+                "invalid",
+                password.length > 0 && !valid
+            );
+
+            if (icon) {
+                icon.classList.toggle("fa-circle-check", valid);
+                icon.classList.toggle("fa-circle-xmark", !valid);
+            }
+
+            if (!valid) {
+                allValid = false;
+            }
+        });
+
+        // Prevent submission if the password fails any requirement.
+        newPassword.setCustomValidity(
+            allValid
+                ? ""
+                : "Please satisfy all five password requirements."
+        );
+
+        return allValid;
+    }
+
+    newPassword.addEventListener("input", validatePassword);
+
+    // Validate on submission as well.
+    const passwordForm = document.getElementById("changePasswordForm");
+
+    if (passwordForm) {
+        passwordForm.addEventListener("submit", function (event) {
+            if (!validatePassword()) {
+                event.preventDefault();
+                newPassword.reportValidity();
+            }
+        });
+    }
+});
+// ========================================
+// SHOW / HIDE PASSWORD
+// ========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".password-toggle").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const wrapper = button.closest(".password-input-wrapper");
+            const input = wrapper.querySelector("input");
+            const icon = button.querySelector("i");
+
+            const showPassword = input.type === "password";
+
+            input.type = showPassword ? "text" : "password";
+
+            icon.classList.toggle("fa-eye", !showPassword);
+            icon.classList.toggle("fa-eye-slash", showPassword);
+
+            button.setAttribute(
+                "aria-label",
+                `${showPassword ? "Hide" : "Show"} password`
+            );
+        });
+    });
+
+});

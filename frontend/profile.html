@@ -1080,11 +1080,23 @@
 
                 </label>
 
-                <input class="form-control"
-                       type="password"
-                       id="currentPassword"
-                       required>
+                <div class="password-input-wrapper">
+    <input
+        class="form-control"
+        type="password"
+        id="currentPassword"
+        placeholder="Enter current password"
+        required
+    >
 
+    <button
+        type="button"
+        class="password-toggle"
+        aria-label="Show current password"
+    >
+        <i class="fa-solid fa-eye"></i>
+    </button>
+</div>
             </div>
 
 
@@ -1098,11 +1110,24 @@
 
                 </label>
 
-                <input class="form-control"
-                       type="password"
-                       id="newPassword"
-                       required
-                       minlength="8">
+                <div class="password-input-wrapper">
+    <input
+        class="form-control"
+        type="password"
+        id="newPassword"
+        placeholder="Enter new password"
+        required
+        minlength="8"
+    >
+
+    <button
+        type="button"
+        class="password-toggle"
+        aria-label="Show new password"
+    >
+        <i class="fa-solid fa-eye"></i>
+    </button>
+</div>
 
             </div>
 
@@ -1117,16 +1142,50 @@
 
                 </label>
 
-                <input class="form-control"
-                       type="password"
-                       id="confirmPassword"
-                       required
-                       minlength="8">
+                <div class="password-input-wrapper">
+    <input
+        class="form-control"
+        type="password"
+        id="confirmPassword"
+        placeholder="Confirm new password"
+        required
+        minlength="8"
+    >
+
+    <button
+        type="button"
+        class="password-toggle"
+        aria-label="Show confirm password"
+    >
+        <i class="fa-solid fa-eye"></i>
+    </button>
+</div>
 
             </div>
 
 
-
+<div class="password-requirements" id="passwordRequirements">
+    <p id="lengthRule">
+        <i class="fa-solid fa-circle-xmark"></i>
+        At least 8 characters
+    </p>
+    <p id="uppercaseRule">
+        <i class="fa-solid fa-circle-xmark"></i>
+        At least one uppercase letter (A-Z)
+    </p>
+    <p id="lowercaseRule">
+        <i class="fa-solid fa-circle-xmark"></i>
+        At least one lowercase letter (a-z)
+    </p>
+    <p id="numberRule">
+        <i class="fa-solid fa-circle-xmark"></i>
+        At least one number (0-9)
+    </p>
+    <p id="specialRule">
+        <i class="fa-solid fa-circle-xmark"></i>
+        At least one special character (@, #, $, !, etc.)
+    </p>
+</div>
             <div class="modal__actions">
 
                 <button type="button"

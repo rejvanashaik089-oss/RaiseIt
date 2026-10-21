@@ -526,11 +526,87 @@ signupForm.addEventListener(
 
         };
 
+// ================= PASSWORD VALIDATION =================
 
+const passwordInput = document.getElementById("password");
+
+const passwordRules = [
+    {
+        id: "lengthCheck",
+        test: password => password.length >= 8
+    },
+    {
+        id: "uppercaseCheck",
+        test: password => /[A-Z]/.test(password)
+    },
+    {
+        id: "lowercaseCheck",
+        test: password => /[a-z]/.test(password)
+    },
+    {
+        id: "numberCheck",
+        test: password => /[0-9]/.test(password)
+    },
+    {
+        id: "specialCheck",
+        test: password => /[^A-Za-z0-9]/.test(password)
+    }
+];
+
+// Update requirements while typing
+
+passwordInput.addEventListener("input", function () {
+
+    const password = passwordInput.value;
+
+    passwordRules.forEach(rule => {
+
+        const requirement = document.getElementById(rule.id);
+        const icon = requirement.querySelector("i");
+
+        const isValid = rule.test(password);
+
+        requirement.classList.toggle("valid", isValid);
+
+        if (isValid) {
+
+            icon.classList.remove("fa-circle-xmark");
+            icon.classList.add("fa-circle-check");
+
+        } else {
+
+            icon.classList.remove("fa-circle-check");
+            icon.classList.add("fa-circle-xmark");
+
+        }
+
+    });
+
+});
+
+// Check whether all password requirements are satisfied
+
+function isPasswordValid() {
+
+    const password = passwordInput.value;
+
+    return passwordRules.every(rule => rule.test(password));
+
+}
         // ========================================
         // SEND DATA TO BACKEND
         // ========================================
+if (!isPasswordValid()) {
 
+    alert(
+        "Please satisfy all password requirements before creating your account."
+    );
+
+    passwordInput.focus();
+
+    return;
+
+}
         try {
 
             const signupBtn =

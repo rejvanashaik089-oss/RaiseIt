@@ -697,3 +697,47 @@ svg {
     max-width: 100%;
     height: auto;
 }
+/* ================= PASSWORD REQUIREMENTS ================= */
+
+.password-requirements {
+    margin-top: 10px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.password-requirements p {
+    font-size: 12px;
+    margin: 7px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease;
+}
+
+.password-requirements .requirement {
+    color: #dc3545;
+}
+
+.password-requirements .requirement i {
+    font-size: 14px;
+}
+
+/* Condition satisfied */
+
+.password-requirements .requirement.valid {
+    color: #198754;
+}
+
+/* Invalid icon */
+
+.password-requirements .requirement i {
+    color: #dc3545;
+}
+
+/* Valid icon */
+
+.password-requirements .requirement.valid i {
+    color: #198754;
+}

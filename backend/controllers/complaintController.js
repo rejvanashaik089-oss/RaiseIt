@@ -308,21 +308,8 @@ function designationMatches(
     );
 }
 
-
 // ==================================================
-// FIND OFFICER
-//
-// PRIORITY:
-//
-// 1. Village + Department
-// 2. Mandal + Department
-// 3. District + Department
-//
-// Then designation partial matching.
-//
-// ONLY ONE officer is assigned.
-//
-// ONLY assigned officer receives email.
+// FIND OFFICER USING ONLY VILLAGE + MANDAL
 // ==================================================
 
 function findOfficer(
@@ -331,393 +318,83 @@ function findOfficer(
     category,
     callback
 ) {
+    const village = normalize(locationData.village);
+    const mandal = normalize(locationData.mandal);
 
-    const village =
-        normalize(locationData.village);
+    console.log("========================================");
+    console.log("SEARCHING FOR OFFICER");
+    console.log("Village:", village);
+    console.log("Mandal:", mandal);
+    console.log("========================================");
 
-    const mandal =
-        normalize(locationData.mandal);
+    // Both village and mandal are required.
+    if (!village || !mandal) {
+        console.log(
+            "Village or mandal missing. Officer NOT assigned."
+        );
 
-    const district =
-        normalize(locationData.district);
+        return callback(null, null);
+    }
 
-    const normalizedDepartment =
-        normalize(department);
-
-
-    console.log(
-        "========================================"
-    );
-
-    console.log(
-        "SEARCHING FOR OFFICER"
-    );
-
-    console.log(
-        "Category:",
-        category
-    );
-
-    console.log(
-        "Department:",
-        normalizedDepartment
-    );
-
-    console.log(
-        "Village:",
-        village
-    );
-
-    console.log(
-        "Mandal:",
-        mandal
-    );
-
-    console.log(
-        "District:",
-        district
-    );
-
-    console.log(
-        "========================================"
-    );
-
-
-    // ==================================================
-    // DESIGNATION KEYWORDS
-    // ==================================================
-
-    const designationKeywords =
-        getDesignationKeywords(
+    // Match ONLY village and mandal.
+    const sql = `
+        SELECT
+            id,
+            fullname,
+            email,
             department,
-            category
-        );
-
-
-    console.log(
-        "Designation keywords:",
-        designationKeywords
-    );
-
-
-    let sql = "";
-    let values = [];
-
-
-    // ==================================================
-    // 1. VILLAGE + DEPARTMENT
-    // ==================================================
-
-    if (village) {
-
-        console.log(
-            "Searching: VILLAGE + DEPARTMENT"
-        );
-
-
-        sql = `
-
-            SELECT
-                id,
-                fullname,
-                email,
-                department,
-                designation,
-                district,
-                mandal,
-                village
-
-            FROM officials
-
-            WHERE LOWER(TRIM(village)) = ?
-              AND LOWER(TRIM(department)) = ?
-
-            ORDER BY id ASC
-
-        `;
-
-
-        values = [
-            village,
-            normalizedDepartment
-        ];
-
-    }
-
-
-    // ==================================================
-    // 2. MANDAL + DEPARTMENT
-    // ==================================================
-
-    else if (mandal) {
-
-        console.log(
-            "Village unavailable."
-        );
-
-        console.log(
-            "Searching: MANDAL + DEPARTMENT"
-        );
-
-
-        sql = `
-
-            SELECT
-                id,
-                fullname,
-                email,
-                department,
-                designation,
-                district,
-                mandal,
-                village
-
-            FROM officials
-
-            WHERE LOWER(TRIM(mandal)) = ?
-              AND LOWER(TRIM(department)) = ?
-
-            ORDER BY id ASC
-
-        `;
-
-
-        values = [
-            mandal,
-            normalizedDepartment
-        ];
-
-    }
-
-
-    // ==================================================
-    // 3. DISTRICT + DEPARTMENT
-    // ==================================================
-
-    else if (district) {
-
-        console.log(
-            "Village and mandal unavailable."
-        );
-
-        console.log(
-            "Searching: DISTRICT + DEPARTMENT"
-        );
-
-
-        sql = `
-
-            SELECT
-                id,
-                fullname,
-                email,
-                department,
-                designation,
-                district,
-                mandal,
-                village
-
-            FROM officials
-
-            WHERE LOWER(TRIM(district)) = ?
-              AND LOWER(TRIM(department)) = ?
-
-            ORDER BY id ASC
-
-        `;
-
-
-        values = [
+            designation,
             district,
-            normalizedDepartment
-        ];
+            mandal,
+            village
+        FROM officials
+        WHERE LOWER(TRIM(village)) = ?
+          AND LOWER(TRIM(mandal)) = ?
+        ORDER BY id ASC
+        LIMIT 1
+    `;
 
-    }
-
-
-    // ==================================================
-    // NO LOCATION
-    // ==================================================
-
-    else {
-
-        console.log(
-            "No village, mandal or district."
-        );
-
-        console.log(
-            "Officer NOT assigned."
-        );
-
-        return callback(
-            null,
-            null
-        );
-    }
-
-
-    // ==================================================
-    // DATABASE SEARCH
-    // ==================================================
+    const values = [
+        village,
+        mandal
+    ];
 
     db.query(
         sql,
         values,
-        (
-            error,
-            rows
-        ) => {
-
+        (error, rows) => {
             if (error) {
-
                 console.error(
                     "Officer search error:",
                     error
                 );
 
-                return callback(
-                    error
-                );
+                return callback(error);
             }
 
-
-            if (
-                !rows ||
-                rows.length === 0
-            ) {
-
+            if (!rows || rows.length === 0) {
                 console.log(
-                    "No officer found for location + department."
+                    "No officer found for this village and mandal."
                 );
 
-                return callback(
-                    null,
-                    null
-                );
+                return callback(null, null);
             }
 
+            const matchedOfficer = rows[0];
 
-            console.log(
-                "Officers found:",
-                rows.length
-            );
+            console.log("========================================");
+            console.log("MATCHED OFFICER");
+            console.log("ID:", matchedOfficer.id);
+            console.log("Name:", matchedOfficer.fullname);
+            console.log("Email:", matchedOfficer.email);
+            console.log("Village:", matchedOfficer.village);
+            console.log("Mandal:", matchedOfficer.mandal);
+            console.log("========================================");
 
-
-            // ==================================================
-            // FIRST TRY DESIGNATION MATCH
-            // ==================================================
-
-            let matchedOfficer = null;
-
-
-            if (
-                designationKeywords.length > 0
-            ) {
-
-                matchedOfficer =
-                    rows.find(
-                        officer => {
-
-                            return designationMatches(
-                                officer.designation,
-                                designationKeywords
-                            );
-                        }
-                    );
-            }
-
-
-            // ==================================================
-            // DESIGNATION MATCH FOUND
-            // ==================================================
-
-            if (matchedOfficer) {
-
-                console.log(
-                    "========================================"
-                );
-
-                console.log(
-                    "MATCHED OFFICER"
-                );
-
-                console.log(
-                    "ID:",
-                    matchedOfficer.id
-                );
-
-                console.log(
-                    "Name:",
-                    matchedOfficer.fullname
-                );
-
-                console.log(
-                    "Email:",
-                    matchedOfficer.email
-                );
-
-                console.log(
-                    "Department:",
-                    matchedOfficer.department
-                );
-
-                console.log(
-                    "Designation:",
-                    matchedOfficer.designation
-                );
-
-                console.log(
-                    "Village:",
-                    matchedOfficer.village
-                );
-
-                console.log(
-                    "Mandal:",
-                    matchedOfficer.mandal
-                );
-
-                console.log(
-                    "District:",
-                    matchedOfficer.district
-                );
-
-                console.log(
-                    "========================================"
-                );
-
-
-                return callback(
-                    null,
-                    matchedOfficer
-                );
-            }
-
-
-            // ==================================================
-            // NO DESIGNATION MATCH
-            // ==================================================
-
-            console.log(
-                "Officers found in correct location + department,"
-            );
-
-            console.log(
-                "but no suitable designation was found."
-            );
-
-            console.log(
-                "Complaint will NOT be assigned to a random officer."
-            );
-
-
-            return callback(
-                null,
-                null
-            );
+            return callback(null, matchedOfficer);
         }
     );
 }
-
 
 // ==================================================
 // SUBMIT COMPLAINT

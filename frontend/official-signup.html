@@ -397,29 +397,57 @@
 
             <!-- ================= PASSWORD ================= -->
 
-            <div class="input-group">
+<div class="input-group">
 
-                <label for="password">
-                    Password
-                </label>
+    <label for="password">Password</label>
 
-                <div class="input-box">
+    <div class="input-box">
 
-                    <i class="fa-solid fa-lock"></i>
+        <i class="fa-solid fa-lock"></i>
 
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Create Password"
-                        autocomplete="new-password"
-                        required>
+        <input
+            type="password"
+            id="password"
+            placeholder="Create Password"
+            autocomplete="new-password"
+            required>
 
-                    <i class="fa-solid fa-eye toggle-password"></i>
+        <i class="fa-solid fa-eye toggle-password"></i>
 
-                </div>
+    </div>
 
-            </div>
+    <!-- PASSWORD REQUIREMENTS -->
 
+    <div class="password-requirements" id="passwordRequirements">
+
+        <p id="lengthCheck" class="requirement">
+            <i class="fa-solid fa-circle-xmark"></i>
+            At least 8 characters
+        </p>
+
+        <p id="uppercaseCheck" class="requirement">
+            <i class="fa-solid fa-circle-xmark"></i>
+            At least one uppercase letter (A-Z)
+        </p>
+
+        <p id="lowercaseCheck" class="requirement">
+            <i class="fa-solid fa-circle-xmark"></i>
+            At least one lowercase letter (a-z)
+        </p>
+
+        <p id="numberCheck" class="requirement">
+            <i class="fa-solid fa-circle-xmark"></i>
+            At least one number (0-9)
+        </p>
+
+        <p id="specialCheck" class="requirement">
+            <i class="fa-solid fa-circle-xmark"></i>
+            At least one special character (@, #, $, etc.)
+        </p>
+
+    </div>
+
+</div>
 
             <!-- ================= CONFIRM PASSWORD ================= -->
 
