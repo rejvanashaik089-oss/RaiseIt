@@ -311,6 +311,9 @@ function designationMatches(
 // ==================================================
 // FIND OFFICER USING ONLY VILLAGE + MANDAL
 // ==================================================
+// ==================================================
+// FIND OFFICER USING VILLAGE ONLY
+// ==================================================
 
 function findOfficer(
     locationData,
@@ -319,24 +322,19 @@ function findOfficer(
     callback
 ) {
     const village = normalize(locationData.village);
-    const mandal = normalize(locationData.mandal);
 
     console.log("========================================");
     console.log("SEARCHING FOR OFFICER");
     console.log("Village:", village);
-    console.log("Mandal:", mandal);
     console.log("========================================");
 
-    // Both village and mandal are required.
-    if (!village || !mandal) {
-        console.log(
-            "Village or mandal missing. Officer NOT assigned."
-        );
-
+    // Village is required
+    if (!village) {
+        console.log("Village missing. Officer NOT assigned.");
         return callback(null, null);
     }
 
-    // Match ONLY village and mandal.
+    // Match using ONLY village
     const sql = `
         SELECT
             id,
@@ -349,34 +347,23 @@ function findOfficer(
             village
         FROM officials
         WHERE LOWER(TRIM(village)) = ?
-          AND LOWER(TRIM(mandal)) = ?
         ORDER BY id ASC
         LIMIT 1
     `;
 
-    const values = [
-        village,
-        mandal
-    ];
-
     db.query(
         sql,
-        values,
+        [village],
         (error, rows) => {
             if (error) {
-                console.error(
-                    "Officer search error:",
-                    error
-                );
-
+                console.error("Officer search error:", error);
                 return callback(error);
             }
 
             if (!rows || rows.length === 0) {
                 console.log(
-                    "No officer found for this village and mandal."
+                    "No officer found for this village."
                 );
-
                 return callback(null, null);
             }
 
@@ -388,7 +375,6 @@ function findOfficer(
             console.log("Name:", matchedOfficer.fullname);
             console.log("Email:", matchedOfficer.email);
             console.log("Village:", matchedOfficer.village);
-            console.log("Mandal:", matchedOfficer.mandal);
             console.log("========================================");
 
             return callback(null, matchedOfficer);
