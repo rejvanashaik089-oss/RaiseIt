@@ -131,11 +131,15 @@ function createComplaintCard(complaint) {
     const status =
         complaint.status || "Pending";
  
-   const proofUrl =
+  const proofUrl =
     complaint.official_proof_photo
-        ? `${API_URL}/uploads/${encodeURIComponent(
-            complaint.official_proof_photo
-        )}`
+        ? (
+            complaint.official_proof_photo.startsWith("http")
+                ? complaint.official_proof_photo
+                : `${API_URL}/uploads/${encodeURIComponent(
+                    complaint.official_proof_photo
+                  )}`
+          )
         : "";
 
     const description =

@@ -207,8 +207,12 @@ function createComplaintCard(complaint) {
 
 
     const photoUrl =
-        complaint.photo
-        ? `${API_URL}/uploads/${encodeURIComponent(complaint.photo)}`
+    complaint.photo
+        ? (
+            complaint.photo.startsWith("http")
+                ? complaint.photo
+                : `${API_URL}/uploads/${encodeURIComponent(complaint.photo)}`
+          )
         : null;
 
 

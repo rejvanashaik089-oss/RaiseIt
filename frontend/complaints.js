@@ -152,7 +152,27 @@ function createComplaintCard(complaint) {
     const complaintId =
         complaint.complaint_id || "N/A";
 
+const proofUrl =
+    complaint.official_proof_photo
+        ? (
+            complaint.official_proof_photo.startsWith("http")
+                ? complaint.official_proof_photo
+                : `${API_URL}/uploads/${encodeURIComponent(
+                    complaint.official_proof_photo
+                  )}`
+          )
+        : "";
 
+const photoUrl =
+    complaint.photo
+        ? (
+            complaint.photo.startsWith("http")
+                ? complaint.photo
+                : `${API_URL}/uploads/${encodeURIComponent(
+                    complaint.photo
+                  )}`
+          )
+        : "";
     const category =
         complaint.category || "Complaint";
 
@@ -160,19 +180,7 @@ function createComplaintCard(complaint) {
     const status =
         complaint.status || "Pending";
  
-   const proofUrl =
-    complaint.official_proof_photo
-        ? `${API_URL}/uploads/${encodeURIComponent(
-            complaint.official_proof_photo
-        )}`
-        : "";
-
-    const photoUrl =
-        complaint.photo
-            ? `${API_URL}/uploads/${encodeURIComponent(
-                complaint.photo
-            )}`
-            : "";
+  
 
 
     let location = "Location not available";
