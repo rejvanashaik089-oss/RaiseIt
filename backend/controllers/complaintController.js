@@ -9,7 +9,24 @@ const {
     sendComplaintEmail
 } = require("../utils/emailService");
 
+const fs = require("fs");
+const cloudinary = require("../config/cloudinary");
 
+
+
+async function uploadImageToCloudinary(filePath, folder) {
+    try {
+        const result = await cloudinary.uploader.upload(filePath, {
+            folder: folder,
+            resource_type: "image"
+        });
+
+        return result.secure_url;
+    } finally {
+        // Remove the temporary file from Render
+        await fs.promises.unlink(filePath).catch(() => {});
+    }
+}
 // ==================================================
 // CATEGORY → DEPARTMENT MAP
 // ==================================================
@@ -426,11 +443,8 @@ const submitComplaint = async (
     } = req.body;
 
 
-    const photo =
-        req.file
-            ? req.file.filename
-            : null;
-
+    const localPhoto = req.file ? req.file.filename : null;
+let photo = null;
 
     // ==================================================
     // VALIDATION
@@ -512,12 +526,12 @@ const submitComplaint = async (
 
         try {
 
-            const imagePath =
-                path.join(
-                    __dirname,
-                    "..",
-                    "uploads",
-                    photo
+           const imagePath = path.join(
+    __dirname,
+    "..",
+    "uploads",
+    localPhoto
+
                 );
 
 
@@ -578,7 +592,37 @@ const submitComplaint = async (
             detectedCategory
         );
 
+// ==================================================
+// UPLOAD COMPLAINT PHOTO TO CLOUDINARY
+// ==================================================
 
+try {
+    photo = await uploadImageToCloudinary(
+        path.join(
+            __dirname,
+            "..",
+            "uploads",
+            localPhoto
+        ),
+        "raiseit/complaints"
+    );
+
+    console.log(
+        "Complaint photo uploaded to Cloudinary:",
+        photo
+    );
+
+} catch (error) {
+    console.error(
+        "Cloudinary upload failed:",
+        error
+    );
+
+    return res.status(500).json({
+        success: false,
+        message: "Failed to store complaint photo. Please try again."
+    });
+}
     // ==================================================
     // LOCATION PREPARATION
     // ==================================================
@@ -1444,7 +1488,7 @@ const getAllComplaints = (
 // UPDATE COMPLAINT STATUS
 // ==================================================
 
-const updateComplaintStatus = (
+const updateComplaintStatus = async(
     req,
     res
 ) => {
@@ -1513,8 +1557,30 @@ const updateComplaintStatus = (
     }
 
 
-    const proofPhoto =
-        req.file.filename;
+    let proofPhoto;
+
+try {
+    proofPhoto = await uploadImageToCloudinary(
+        req.file.path,
+        "raiseit/proof-photos"
+    );
+
+    console.log(
+        "Proof photo uploaded to Cloudinary:",
+        proofPhoto
+    );
+
+} catch (error) {
+    console.error(
+        "Cloudinary proof photo upload failed:",
+        error
+    );
+
+    return res.status(500).json({
+        success: false,
+        message: "Failed to store proof photo. Please try again."
+    });
+}
 
 
     // ==================================================
