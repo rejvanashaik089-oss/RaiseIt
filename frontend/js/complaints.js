@@ -149,25 +149,34 @@ function createComplaintCard(complaint) {
 
     // ------------------------------------------
     // PHOTO
-    // ------------------------------------------
+    // ----------------------------------------
+let photoHTML = `
+    <div class="no-photo">
+        No photo available
+    </div>
+`;
 
-    let photoHTML = `
-        <div class="no-photo">
-            No photo available
-        </div>
+const complaintPhoto =
+    complaint.photo ||
+    complaint.photo_url ||
+    complaint.image_url ||
+    complaint.complaint_photo;
+
+if (complaintPhoto) {
+
+    const photoUrl = complaintPhoto.startsWith("http")
+        ? complaintPhoto
+        : `${API_URL}/uploads/${encodeURIComponent(complaintPhoto)}`;
+
+    photoHTML = `
+        <img
+            src="${escapeHtml(photoUrl)}"
+            alt="Complaint photo"
+            class="complaint-photo-img"
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;no-photo&quot;>Photo unavailable</div>';"
+        >
     `;
-
-
-    if (complaint.photo) {
-
-        photoHTML = `
-            <img
-                src="${API_URL}/uploads/${encodeURIComponent(complaint.photo)}"
-                alt="Complaint photo"
-                class="complaint-photo-img"
-            >
-        `;
-    }
+}
 
 
     // ------------------------------------------
