@@ -3,66 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RaiseIt - Choose Role</title>
 
-    <!-- Font Awesome -->
+    <title>RaiseIt | Choose Role</title>
+
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="choose.css">
 </head>
+
 <body>
 
-<div class="container">
+    <main class="container">
 
-    <!-- Logo -->
-    <div class="header">
+        <header>
+            <h1>Raise<span>It</span></h1>
+            <p>Village Grievance Portal</p>
+        </header>
+
+        <section class="selection">
+            <h2>Choose Your Role</h2>
+            <p>Select how you want to continue</p>
+
+            <div class="role-container">
+
+                <!-- Citizen -->
+                <div class="role-card" id="citizen">
+
+                    <div class="card-inner">
+
+                        <div class="card-front">
+                            <i class="fa-solid fa-user"></i>
+                            <h3>Citizen</h3>
+                            <p>Report problems in your village.</p>
+                            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                        <div class="card-back">
+                            <h3>Citizen Portal</h3>
+                            <p>Submit complaints and track their progress.</p>
+                            <button class="continue-btn">Continue</button>
+                        </div>
+
+                    </div>
+                </div>
 
 
-        <h1>RaiseIt</h1>
+                <!-- Officer -->
+                <div class="role-card" id="officer">
 
-        <p>Select your role to continue</p>
+                    <div class="card-inner">
 
-    </div>
+                        <div class="card-front">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <h3>Government Officer</h3>
+                            <p>Manage and resolve village complaints.</p>
+                            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
 
-    <!-- Cards -->
-    <div class="role-container">
+                        <div class="card-back">
+                            <h3>Officer Portal</h3>
+                            <p>View complaints and update their status.</p>
+                            <button class="continue-btn">Continue</button>
+                        </div>
 
-        <!-- Citizen -->
-        <div class="role-card" id="citizen">
+                    </div>
+                </div>
 
-            <div class="icon-circle">
-                <i class="fa-solid fa-user"></i>
             </div>
+        </section>
 
-            <h2>Citizen</h2>
+        <footer>
+            © 2026 RaiseIt | Team CodeHexa
+        </footer>
 
-            <p>
-                Report issues in your village with photos and GPS.
-            </p>
+    </main>
 
-        </div>
-
-        <!-- Officer -->
-        <div class="role-card" id="officer">
-
-            <div class="icon-circle">
-                <i class="fa-solid fa-building-columns"></i>
-            </div>
-
-            <h2>Government Officer</h2>
-
-            <p>
-                View, manage and resolve reported complaints.
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
-<script src="choose.js"></script>
-
+    <script src="choose.js"></script>
 </body>
 </html>

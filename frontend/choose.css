@@ -1,196 +1,222 @@
-/* Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-/* Reset */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#f2fff4,#e8f8ec,#ffffff);
-    padding:20px;
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f9f7;
+    color: #222;
+    min-height: 100vh;
 }
 
-/* Main Container */
-.container{
-    width:100%;
-    max-width:1000px;
-    text-align:center;
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Header */
-.header img{
-    width:80px;
-    height:80px;
-    object-fit:contain;
-    margin-bottom:15px;
+
+header {
+    text-align: center;
+    padding: 35px 0;
 }
 
-.header h1{
-    color:#157347;
-    font-size:2.4rem;
-    font-weight:700;
+header h1 {
+    font-size: 32px;
+    color: #222;
 }
 
-.header p{
-    color:#666;
-    margin-top:8px;
-    margin-bottom:40px;
-    font-size:1rem;
+header h1 span {
+    color: #198754;
+}
+
+header p {
+    color: #777;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+/* Main section */
+
+.selection {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.selection h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.selection > p {
+    color: #777;
+    font-size: 15px;
 }
 
 /* Cards */
-.role-container{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    flex-wrap:wrap;
+
+.role-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    margin-top: 45px;
 }
 
-/* Card */
-.role-card{
-    width:320px;
-    min-height:300px;
-    background:#fff;
-    border-radius:22px;
-    padding:35px 25px;
-    border:2px solid #e8e8e8;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
+.role-card {
+    width: 310px;
+    height: 300px;
+    perspective: 1000px;
+    cursor: pointer;
+}
 
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
 
-    cursor:pointer;
-    transition:.35s ease;
+.role-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front and back */
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    border: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Front */
+
+.card-front {
+    background: white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.card-front > i {
+    font-size: 38px;
+    color: #198754;
+    margin-bottom: 25px;
+    transition: color 0.35s ease;
+}
+
+.card-front h3,
+.card-back h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card-front p,
+.card-back p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.card-front span {
+    color: #198754;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 25px;
 }
 
 /* Hover */
-.role-card:hover{
-    transform:translateY(-8px);
-    background:#157347;
-    border-color:#157347;
-    box-shadow:0 20px 40px rgba(21,115,71,.30);
-}
 
-/* Selected */
-.role-card.active{
-    background:#157347;
-    border-color:#157347;
-    transform:scale(1.03);
-}
-
-/* Icon Circle */
-.icon-circle{
-    width:85px;
-    height:85px;
-    border-radius:50%;
-    background:#157347;
-    color:#fff;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    font-size:35px;
-    margin-bottom:20px;
-
-    transition:.35s;
-}
-
-/* Icon Animation */
-.role-card:hover .icon-circle,
-.role-card.active .icon-circle{
-    background:#fff;
-    color:#157347;
-    
-}
-
-/* Text */
-.role-card h2{
-    font-size:1.5rem;
-    margin-bottom:15px;
-    color:#222;
-    text-align:center;
-    min-height:48px;
-}
-
-.role-card p{
-    color:#666;
-    text-align:center;
-    line-height:1.6;
-}
-
-/* Text Hover */
-.role-card:hover h2,
-.role-card:hover p,
-.role-card.active h2,
-.role-card.active p{
-    color:#fff;
-}
-
-/* Tablet */
-@media(max-width:900px){
-
-    .role-container{
-        flex-direction:column;
-        align-items:center;
+@media (hover: hover) and (pointer: fine) {
+    .role-card:not(.flipped):hover .card-front {
+        background: #198754;
+        color: white;
+        border-color: #198754;
     }
 
-    .role-card{
-        width:100%;
-        max-width:400px;
+    .role-card:not(.flipped):hover .card-front i,
+    .role-card:not(.flipped):hover .card-front p,
+    .role-card:not(.flipped):hover .card-front span {
+        color: white;
     }
+}
 
+/* Back */
+
+.card-back {
+    background: #198754;
+    color: white;
+    transform: rotateY(180deg);
+    border: none;
+}
+
+.card-back p {
+    color: #e8f5ec;
+}
+
+.continue-btn {
+    margin-top: 25px;
+    padding: 11px 28px;
+    border: none;
+    border-radius: 6px;
+    background: white;
+    color: #198754;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.continue-btn:hover {
+    background: #e9f5ed;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px 0;
+    color: #888;
+    font-size: 13px;
 }
 
 /* Mobile */
-@media(max-width:480px){
 
-    body{
-        padding:15px;
+@media (max-width: 700px) {
+    .role-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin: 30px 0;
     }
 
-    .header img{
-        width:65px;
-        height:65px;
+    .role-card {
+        width: min(100%, 320px);
+        height: 280px;
     }
 
-    .header h1{
-        font-size:2rem;
+    .selection h2 {
+        font-size: 25px;
     }
-
-    .header p{
-        font-size:.9rem;
-        margin-bottom:30px;
-    }
-
-    .role-card{
-        width:100%;
-        min-height:260px;
-        padding:25px 20px;
-    }
-
-    .icon-circle{
-        width:70px;
-        height:70px;
-        font-size:28px;
-    }
-
-    .role-card h2{
-        font-size:1.3rem;
-    }
-
-    .role-card p{
-        font-size:.9rem;
-    }
-
 }

@@ -1,31 +1,26 @@
-// Get all role cards
-const roleCards = document.querySelectorAll(".role-card");
+const cards = document.querySelectorAll(".role-card");
 
-// Add click event to each card
-roleCards.forEach(card => {
+const portalPages = {
+    citizen: "citizenhome.html",
+    officer: "official-login.html"
+};
 
-    card.addEventListener("click", () => {
+cards.forEach(card => {
 
-        // Remove active class from all cards
-        roleCards.forEach(c => c.classList.remove("active"));
+    card.addEventListener("click", (event) => {
 
-        // Highlight selected card
-        card.classList.add("active");
+        if (event.target.closest(".continue-btn")) {
+            return;
+        }
 
-        
+        card.classList.toggle("flipped");
+    });
 
-        // Navigate after animation
-        setTimeout(() => {
+    card.querySelector(".continue-btn").addEventListener("click", (event) => {
 
-            if (card.id === "citizen") {
-                window.location.href = "citizenhome.html";
-            }
+        event.stopPropagation();
 
-            if (card.id === "officer") {
-                window.location.href = "official-login.html";
-            }
-
-        }, 450);
+        window.location.href = portalPages[card.id];
 
     });
 
