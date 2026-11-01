@@ -3,56 +3,70 @@ const bcrypt = require("bcrypt");
 const cloudinary = require("../config/cloudinary");
 
 // =====================================================
-// HELPERS
+// DATABASE HELPER
 // =====================================================
 
-const getOfficialById = (id) => {
+const query = (sql, values = []) => {
     return new Promise((resolve, reject) => {
-        db.query(
-            `SELECT id, fullname, email, mobile, department,
-                    designation, district, mandal, village,
-                    email_verified, created_at, profile_photo,
-                    profile_photo_public_id
-             FROM officials WHERE id = ? LIMIT 1`,
-            [id],
-            (error, rows) => {
-                if (error) return reject(error);
-                resolve(rows[0] || null);
-            }
-        );
+        db.query(sql, values, (error, results) => {
+            if (error) return reject(error);
+            resolve(results);
+        });
     });
 };
 
-const passwordIsStrong = (password) =>
-    typeof password === "string" &&
-    password.length >= 8 &&
-    /[A-Z]/.test(password) &&
-    /[a-z]/.test(password) &&
-    /\d/.test(password) &&
-    /[^A-Za-z0-9]/.test(password);
+// =====================================================
+// PASSWORD VALIDATION
+// =====================================================
 
-const runQuery = (sql, values) =>
-    new Promise((resolve, reject) => {
-        db.query(sql, values, (error, result) => {
-            if (error) return reject(error);
-            resolve(result);
-        });
-    });
+const isStrongPassword = (password) => {
+    return (
+        password.length >= 8 &&
+        /[A-Z]/.test(password) &&
+        /[a-z]/.test(password) &&
+        /[0-9]/.test(password) &&
+        /[^A-Za-z0-9]/.test(password)
+    );
+};
 
 // =====================================================
-// REGISTER OFFICIAL
+// GET LOGGED-IN OFFICIAL
+// =====================================================
+
+const getOfficialId = (req) => {
+    if (
+        !req.session ||
+        !req.session.officialId ||
+        req.session.role !== "official"
+    ) {
+        return null;
+    }
+
+    return req.session.officialId;
+};
+
+// =====================================================
+// REGISTER GOVERNMENT OFFICIAL
 // =====================================================
 
 const registerOfficial = async (req, res) => {
     try {
         const {
-            fullname, email, mobile, department,
-            designation, district, mandal, village, password
+            fullname,
+            email,
+            mobile,
+            department,
+            designation,
+            district,
+            mandal,
+            village,
+            password
         } = req.body;
 
         if (
-            !fullname || !email || !mobile || !department ||
-            !designation || !district || !mandal || !village || !password
+            !fullname || !email || !mobile ||
+            !department || !designation ||
+            !district || !mandal || !village || !password
         ) {
             return res.status(400).json({
                 success: false,
@@ -74,19 +88,19 @@ const registerOfficial = async (req, res) => {
             });
         }
 
-        if (!passwordIsStrong(password)) {
+        if (password.length < 8) {
             return res.status(400).json({
                 success: false,
-                message: "Password must contain at least 8 characters, uppercase, lowercase, number and special character"
+                message: "Password must contain at least 8 characters"
             });
         }
 
-        const existing = await runQuery(
+        const existing = await query(
             "SELECT id FROM officials WHERE email = ?",
             [email]
         );
 
-        if (existing.length) {
+        if (existing.length > 0) {
             return res.status(409).json({
                 success: false,
                 message: "An official with this email already exists"
@@ -95,14 +109,25 @@ const registerOfficial = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const result = await runQuery(
+        const result = await query(
             `INSERT INTO officials
-             (fullname, email, mobile, department, designation,
-              district, mandal, village, password, email_verified)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            (
+                fullname, email, mobile, department,
+                designation, district, mandal, village,
+                password, email_verified
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
-                fullname, email, mobile, department, designation,
-                district, mandal, village, hashedPassword, false
+                fullname,
+                email,
+                mobile,
+                department,
+                designation,
+                district,
+                mandal,
+                village,
+                hashedPassword,
+                false
             ]
         );
 
@@ -111,14 +136,21 @@ const registerOfficial = async (req, res) => {
             message: "Official registered successfully",
             official: {
                 id: result.insertId,
-                fullname, email, mobile, department, designation,
-                district, mandal, village,
+                fullname,
+                email,
+                mobile,
+                department,
+                designation,
+                district,
+                mandal,
+                village,
                 email_verified: false
             }
         });
 
     } catch (error) {
         console.error("Registration error:", error);
+
         return res.status(500).json({
             success: false,
             message: "Server error during registration"
@@ -141,12 +173,12 @@ const loginOfficial = async (req, res) => {
             });
         }
 
-        const rows = await runQuery(
+        const rows = await query(
             "SELECT * FROM officials WHERE email = ?",
             [email]
         );
 
-        if (!rows.length) {
+        if (rows.length === 0) {
             return res.status(401).json({
                 success: false,
                 message: "Invalid email or password"
@@ -177,34 +209,37 @@ const loginOfficial = async (req, res) => {
         req.session.officialId = official.id;
         req.session.role = "official";
 
-        req.session.save(async (error) => {
+        req.session.save((error) => {
             if (error) {
                 console.error("Session save error:", error);
+
                 return res.status(500).json({
                     success: false,
                     message: "Failed to create login session"
                 });
             }
 
-            try {
-                const profile = await getOfficialById(official.id);
-
-                return res.status(200).json({
-                    success: true,
-                    message: "Official login successful",
-                    official: profile
-                });
-            } catch (dbError) {
-                console.error(dbError);
-                return res.status(500).json({
-                    success: false,
-                    message: "Unable to load official profile"
-                });
-            }
+            return res.status(200).json({
+                success: true,
+                message: "Official login successful",
+                official: {
+                    id: official.id,
+                    fullname: official.fullname,
+                    email: official.email,
+                    mobile: official.mobile,
+                    department: official.department,
+                    designation: official.designation,
+                    district: official.district,
+                    mandal: official.mandal,
+                    village: official.village,
+                    email_verified: official.email_verified
+                }
+            });
         });
 
     } catch (error) {
         console.error("Login error:", error);
+
         return res.status(500).json({
             success: false,
             message: "Server error during login"
@@ -213,264 +248,403 @@ const loginOfficial = async (req, res) => {
 };
 
 // =====================================================
-// GET OFFICIAL PROFILE
+// GET OFFICIAL PROFILE FROM AIVEN
 // =====================================================
 
 const getOfficialProfile = async (req, res) => {
     try {
-        const official = await getOfficialById(
-            req.session.officialId
-        );
+        const officialId = getOfficialId(req);
 
-        if (!official) {
-            return res.status(404).json({
+        if (!officialId) {
+            return res.status(401).json({
                 success: false,
-                message: "Official account not found"
+                message: "Official login required"
             });
         }
 
-        return res.json({
+        const rows = await query(
+            `SELECT
+                id,
+                fullname,
+                email,
+                mobile,
+                department,
+                designation,
+                district,
+                mandal,
+                village,
+                email_verified,
+                created_at,
+                profile_photo,
+                profile_photo_public_id
+             FROM officials
+             WHERE id = ?
+             LIMIT 1`,
+            [officialId]
+        );
+
+        if (rows.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Official profile not found"
+            });
+        }
+
+        return res.status(200).json({
             success: true,
-            official
+            official: rows[0]
         });
 
     } catch (error) {
         console.error("Get profile error:", error);
+
         return res.status(500).json({
             success: false,
-            message: "Unable to retrieve profile"
+            message: "Failed to load official profile"
         });
     }
 };
 
 // =====================================================
-// UPDATE OFFICIAL PROFILE
+// UPDATE OFFICIAL PROFILE IN AIVEN
 // =====================================================
 
 const updateOfficialProfile = async (req, res) => {
     try {
+        const officialId = getOfficialId(req);
+
+        if (!officialId) {
+            return res.status(401).json({
+                success: false,
+                message: "Official login required"
+            });
+        }
+
         const {
-            fullname, mobile, department, designation,
-            district, mandal, village
+            fullname,
+            mobile,
+            department,
+            designation,
+            district,
+            mandal,
+            village
         } = req.body;
 
-        if (
-            !fullname || !mobile || !department || !designation ||
-            !district || !mandal || !village
-        ) {
+        const fields = [
+            fullname,
+            mobile,
+            department,
+            designation,
+            district,
+            mandal,
+            village
+        ];
+
+        if (fields.some(value =>
+            typeof value !== "string" || !value.trim()
+        )) {
             return res.status(400).json({
                 success: false,
                 message: "All profile fields are required"
             });
         }
 
-        if (!/^[6-9]\d{9}$/.test(mobile)) {
+        if (!/^[6-9]\d{9}$/.test(mobile.trim())) {
             return res.status(400).json({
                 success: false,
                 message: "Enter a valid 10-digit mobile number"
             });
         }
 
-        await runQuery(
+        await query(
             `UPDATE officials
-             SET fullname = ?, mobile = ?, department = ?,
-                 designation = ?, district = ?, mandal = ?, village = ?
+             SET fullname = ?,
+                 mobile = ?,
+                 department = ?,
+                 designation = ?,
+                 district = ?,
+                 mandal = ?,
+                 village = ?
              WHERE id = ?`,
             [
-                fullname.trim(), mobile, department, designation,
-                district, mandal, village, req.session.officialId
+                fullname.trim(),
+                mobile.trim(),
+                department.trim(),
+                designation.trim(),
+                district.trim(),
+                mandal.trim(),
+                village.trim(),
+                officialId
             ]
         );
 
-        const official = await getOfficialById(
-            req.session.officialId
+        const rows = await query(
+            `SELECT id, fullname, email, mobile,
+                    department, designation, district,
+                    mandal, village, created_at, profile_photo
+             FROM officials
+             WHERE id = ?`,
+            [officialId]
         );
 
-        return res.json({
+        return res.status(200).json({
             success: true,
             message: "Profile updated successfully",
-            official
+            official: rows[0]
         });
 
     } catch (error) {
         console.error("Update profile error:", error);
+
         return res.status(500).json({
             success: false,
-            message: "Unable to update profile"
+            message: "Failed to update profile"
         });
     }
 };
 
 // =====================================================
-// UPLOAD PROFILE PHOTO TO CLOUDINARY
+// CLOUDINARY UPLOAD HELPER
+// =====================================================
+
+const uploadToCloudinary = (buffer) => {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            {
+                folder: "raiseit/official-profiles",
+                resource_type: "image"
+            },
+            (error, result) => {
+                if (error) return reject(error);
+                resolve(result);
+            }
+        );
+
+        stream.end(buffer);
+    });
+};
+
+// =====================================================
+// UPLOAD OFFICIAL PROFILE PHOTO
 // =====================================================
 
 const uploadOfficialPhoto = async (req, res) => {
+    let uploadedPublicId = null;
+
     try {
-        if (!req.file || !req.file.buffer) {
+        const officialId = getOfficialId(req);
+
+        if (!officialId) {
+            return res.status(401).json({
+                success: false,
+                message: "Official login required"
+            });
+        }
+
+        if (!req.file) {
             return res.status(400).json({
                 success: false,
                 message: "Please select a profile photo"
             });
         }
 
-        const allowedTypes = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
-        ];
-
-        if (!allowedTypes.includes(req.file.mimetype)) {
+        if (!req.file.mimetype.startsWith("image/")) {
             return res.status(400).json({
                 success: false,
-                message: "Only JPG, PNG and WEBP images are allowed"
+                message: "Only image files are allowed"
             });
         }
 
-        const official = await getOfficialById(
-            req.session.officialId
+        const oldRows = await query(
+            `SELECT profile_photo_public_id
+             FROM officials WHERE id = ?`,
+            [officialId]
         );
 
-        if (!official) {
-            return res.status(404).json({
-                success: false,
-                message: "Official account not found"
-            });
-        }
+        const result = await uploadToCloudinary(req.file.buffer);
+        uploadedPublicId = result.public_id;
 
-        const uploadResult = await new Promise((resolve, reject) => {
-            const stream = cloudinary.uploader.upload_stream(
-                {
-                    folder: "raiseit/official-profiles",
-                    public_id: `official_${req.session.officialId}`,
-                    overwrite: true,
-                    resource_type: "image"
-                },
-                (error, result) => {
-                    if (error) return reject(error);
-                    resolve(result);
-                }
-            );
-
-            stream.end(req.file.buffer);
-        });
-
-        await runQuery(
+        await query(
             `UPDATE officials
-             SET profile_photo = ?, profile_photo_public_id = ?
+             SET profile_photo = ?,
+                 profile_photo_public_id = ?
              WHERE id = ?`,
             [
-                uploadResult.secure_url,
-                uploadResult.public_id,
-                req.session.officialId
+                result.secure_url,
+                result.public_id,
+                officialId
             ]
         );
 
-        return res.json({
+        // Delete the previous image after the new image is saved.
+        const oldPublicId = oldRows[0]?.profile_photo_public_id;
+
+        if (oldPublicId && oldPublicId !== result.public_id) {
+            try {
+                await cloudinary.uploader.destroy(oldPublicId);
+            } catch (deleteError) {
+                console.error(
+                    "Old profile photo cleanup error:",
+                    deleteError
+                );
+            }
+        }
+
+        return res.status(200).json({
             success: true,
             message: "Profile photo uploaded successfully",
-            profile_photo: uploadResult.secure_url
+            profile_photo: result.secure_url,
+            profile_photo_public_id: result.public_id
         });
 
     } catch (error) {
         console.error("Profile photo upload error:", error);
+
+        // Clean up a newly uploaded image if saving to Aiven failed.
+        if (uploadedPublicId) {
+            try {
+                await cloudinary.uploader.destroy(uploadedPublicId);
+            } catch (cleanupError) {
+                console.error("Cloudinary cleanup error:", cleanupError);
+            }
+        }
+
         return res.status(500).json({
             success: false,
-            message: "Unable to upload profile photo"
+            message: "Failed to upload profile photo"
         });
     }
 };
 
 // =====================================================
-// REMOVE PROFILE PHOTO
+// REMOVE OFFICIAL PROFILE PHOTO
 // =====================================================
 
 const removeOfficialPhoto = async (req, res) => {
     try {
-        const official = await getOfficialById(
-            req.session.officialId
+        const officialId = getOfficialId(req);
+
+        if (!officialId) {
+            return res.status(401).json({
+                success: false,
+                message: "Official login required"
+            });
+        }
+
+        const rows = await query(
+            `SELECT profile_photo_public_id
+             FROM officials WHERE id = ?`,
+            [officialId]
         );
 
-        if (!official) {
+        if (rows.length === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Official account not found"
             });
         }
 
-        if (official.profile_photo_public_id) {
-            await cloudinary.uploader.destroy(
-                official.profile_photo_public_id,
-                { resource_type: "image" }
-            );
+        const publicId = rows[0].profile_photo_public_id;
+
+        if (publicId) {
+            await cloudinary.uploader.destroy(publicId);
         }
 
-        await runQuery(
+        await query(
             `UPDATE officials
              SET profile_photo = NULL,
                  profile_photo_public_id = NULL
              WHERE id = ?`,
-            [req.session.officialId]
+            [officialId]
         );
 
-        return res.json({
+        return res.status(200).json({
             success: true,
             message: "Profile photo removed successfully"
         });
 
     } catch (error) {
         console.error("Remove profile photo error:", error);
+
         return res.status(500).json({
             success: false,
-            message: "Unable to remove profile photo"
+            message: "Failed to remove profile photo"
         });
     }
 };
 
 // =====================================================
-// CHANGE OFFICIAL PASSWORD
+// CHANGE OFFICIAL PASSWORD IN AIVEN
 // =====================================================
 
 const changeOfficialPassword = async (req, res) => {
     try {
+        const officialId = getOfficialId(req);
+
+        if (!officialId) {
+            return res.status(401).json({
+                success: false,
+                message: "Official login required"
+            });
+        }
+
         const { currentPassword, newPassword } = req.body;
 
-        if (!currentPassword || !newPassword) {
+        if (
+            typeof currentPassword !== "string" ||
+            typeof newPassword !== "string" ||
+            !currentPassword ||
+            !newPassword
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Current password and new password are required"
             });
         }
 
-        if (!passwordIsStrong(newPassword)) {
+        if (!isStrongPassword(newPassword)) {
             return res.status(400).json({
                 success: false,
-                message: "Password must contain at least 8 characters, uppercase, lowercase, number and special character"
+                message:
+                    "Password must have at least 8 characters, uppercase, lowercase, number and special character"
             });
         }
 
-        const rows = await runQuery(
-            "SELECT password FROM officials WHERE id = ? LIMIT 1",
-            [req.session.officialId]
+        const rows = await query(
+            `SELECT id, password
+             FROM officials
+             WHERE id = ?
+             LIMIT 1`,
+            [officialId]
         );
 
-        if (!rows.length) {
+        if (rows.length === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Official account not found"
             });
         }
 
-        const storedPassword = rows[0].password;
+        const official = rows[0];
 
-        if (!await bcrypt.compare(currentPassword, storedPassword)) {
+        const currentMatches = await bcrypt.compare(
+            currentPassword,
+            official.password
+        );
+
+        if (!currentMatches) {
             return res.status(401).json({
                 success: false,
                 message: "Current password is incorrect"
             });
         }
 
-        if (await bcrypt.compare(newPassword, storedPassword)) {
+        const samePassword = await bcrypt.compare(
+            newPassword,
+            official.password
+        );
+
+        if (samePassword) {
             return res.status(400).json({
                 success: false,
                 message: "New password must be different from current password"
@@ -479,18 +653,21 @@ const changeOfficialPassword = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(newPassword, 10);
 
-        await runQuery(
-            "UPDATE officials SET password = ? WHERE id = ?",
-            [hashedPassword, req.session.officialId]
+        await query(
+            `UPDATE officials
+             SET password = ?
+             WHERE id = ?`,
+            [hashedPassword, officialId]
         );
 
-        return res.json({
+        return res.status(200).json({
             success: true,
             message: "Password changed successfully"
         });
 
     } catch (error) {
         console.error("Change password error:", error);
+
         return res.status(500).json({
             success: false,
             message: "Server error while changing password"
@@ -503,9 +680,17 @@ const changeOfficialPassword = async (req, res) => {
 // =====================================================
 
 const logoutOfficial = (req, res) => {
+    if (!req.session) {
+        return res.status(200).json({
+            success: true,
+            message: "Official logged out successfully"
+        });
+    }
+
     req.session.destroy((error) => {
         if (error) {
             console.error("Logout error:", error);
+
             return res.status(500).json({
                 success: false,
                 message: "Failed to logout"
@@ -514,7 +699,7 @@ const logoutOfficial = (req, res) => {
 
         res.clearCookie("connect.sid");
 
-        return res.json({
+        return res.status(200).json({
             success: true,
             message: "Official logged out successfully"
         });
@@ -522,20 +707,18 @@ const logoutOfficial = (req, res) => {
 };
 
 // =====================================================
-// CHECK SESSION
+// CHECK OFFICIAL SESSION
 // =====================================================
 
 const checkOfficialSession = (req, res) => {
-    if (
-        req.session &&
-        req.session.officialId &&
-        req.session.role === "official"
-    ) {
-        return res.json({
+    const officialId = getOfficialId(req);
+
+    if (officialId) {
+        return res.status(200).json({
             success: true,
             loggedIn: true,
-            officialId: req.session.officialId,
-            role: req.session.role
+            officialId,
+            role: "official"
         });
     }
 
@@ -547,7 +730,7 @@ const checkOfficialSession = (req, res) => {
 };
 
 // =====================================================
-// EXPORTS
+// EXPORT CONTROLLERS
 // =====================================================
 
 module.exports = {
