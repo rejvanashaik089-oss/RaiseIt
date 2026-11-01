@@ -1,120 +1,1178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard | Raise It — Village Grievance Management System</title>
-<meta name="description" content="Raise It officer dashboard — access your profile, notifications, settings and support.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard | Raise It</title>
 
-<!-- Google Font: Poppins -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<!-- Stylesheet -->
-<link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #176b4d;
+            --primary-dark: #104c38;
+            --primary-light: #e9f5ef;
+            --background: #f4f7f6;
+            --white: #ffffff;
+            --text: #253746;
+            --muted: #81909b;
+            --border: #e8eeeb;
+            --sidebar: #142b25;
+
+            --sidebar-width: 255px;
+            --sidebar-mini: 76px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: var(--sidebar-width);
+            min-width: var(--sidebar-width);
+            height: 100vh;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            background: var(--sidebar);
+            color: white;
+
+            padding: 28px 18px;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 1000;
+            overflow-x: visible;
+            overflow-y: auto;
+
+            transition: width .3s ease,
+                        min-width .3s ease,
+                        padding .3s ease,
+                        transform .3s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 10px;
+            margin-bottom: 42px;
+
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+
+            border-radius: 12px;
+            background: #237b58;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+        }
+
+        .brand-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+            white-space: nowrap;
+        }
+
+        .brand-name span {
+            color: #7bd4a5;
+        }
+
+        .menu-label {
+            color: #8da49a;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+
+            padding: 0 12px;
+            margin-bottom: 13px;
+
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-link {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            height: 49px;
+            padding: 0 14px;
+
+            border-radius: 10px;
+
+            color: #c3d2cb;
+            font-size: 14px;
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            transition: background .2s ease,
+                        color .2s ease;
+        }
+
+        .nav-link i {
+            width: 20px;
+            min-width: 20px;
+
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .nav-link span {
+            transition: opacity .2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #245640;
+            color: white;
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #7bd4a5;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 16px 10px 0;
+
+            border-top: 1px solid #345044;
+
+            color: #a9bdb3;
+            font-size: 12px;
+            line-height: 1.8;
+
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* DESKTOP COLLAPSED SIDEBAR */
+
+        @media (min-width: 701px) {
+
+            body.sidebar-collapsed .sidebar {
+                width: var(--sidebar-mini);
+                min-width: var(--sidebar-mini);
+
+                padding: 28px 10px;
+
+                transform: translateX(0);
+            }
+
+            body.sidebar-collapsed .brand {
+                justify-content: center;
+                padding: 0;
+                margin-bottom: 42px;
+            }
+
+            body.sidebar-collapsed .brand-name {
+                display: none;
+            }
+
+            body.sidebar-collapsed .menu-label {
+                display: none;
+            }
+
+            body.sidebar-collapsed .nav-link {
+                justify-content: center;
+                padding: 0;
+                gap: 0;
+            }
+
+            body.sidebar-collapsed .nav-link span {
+                display: none;
+            }
+
+            body.sidebar-collapsed .nav-link i {
+                font-size: 18px;
+            }
+
+            body.sidebar-collapsed .nav-link.active {
+                border-left: none;
+            }
+
+            body.sidebar-collapsed .sidebar-bottom {
+                display: none;
+            }
+
+            /* ICON TOOLTIP */
+
+            body.sidebar-collapsed .nav-link::after {
+                content: attr(data-tooltip);
+
+                position: absolute;
+                left: 66px;
+                top: 50%;
+
+                transform: translateY(-50%);
+
+                background: #10231d;
+                color: white;
+
+                padding: 9px 13px;
+                border-radius: 7px;
+
+                font-size: 12px;
+                font-weight: 600;
+
+                white-space: nowrap;
+                pointer-events: none;
+
+                opacity: 0;
+                visibility: hidden;
+
+                z-index: 1500;
+
+                transition: opacity .2s ease;
+            }
+
+            body.sidebar-collapsed .nav-link:hover::after {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+
+            transition: margin-left .3s ease;
+        }
+
+        body.sidebar-collapsed .main-content {
+            margin-left: var(--sidebar-mini);
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            height: 76px;
+
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 38px;
+
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+.topbar-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 17px;
+    border-radius: 9px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.2s;
+}
+
+.topbar-home:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.topbar-home i {
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .topbar-home {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+        .topbar h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+
+            background: var(--primary-light);
+            padding: 9px 15px;
+            border-radius: 30px;
+        }
+
+        /* MENU BUTTON */
+
+        .menu-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--primary-light);
+            color: var(--primary);
+
+            font-size: 20px;
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .menu-toggle:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* PAGE CONTENT */
+
+        .page-content {
+            padding: 34px 38px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        /* WELCOME SECTION - NO IMAGE */
+
+        .welcome-card {
+            width: 100%;
+
+            background: linear-gradient(
+                115deg,
+                #123f32 0%,
+                #176b4d 58%,
+                #25845c 100%
+            );
+
+            color: white;
+
+            padding: 38px 40px;
+            border-radius: 17px;
+
+            display: flex;
+            align-items: center;
+
+            min-height: 230px;
+
+            overflow: hidden;
+        }
+
+        .welcome-content {
+            width: 100%;
+            max-width: 750px;
+        }
+
+        .welcome-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            background: rgba(255,255,255,.13);
+
+            padding: 7px 12px;
+            border-radius: 30px;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            margin-bottom: 17px;
+        }
+
+        .welcome-card h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            color: #e0f1e8;
+            font-size: 14px;
+            line-height: 1.8;
+
+            max-width: 650px;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin: 32px 0 17px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* SERVICE CARDS */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            padding: 23px;
+
+            transition: .25s;
+
+            display: flex;
+            flex-direction: column;
+
+            min-height: 225px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: #b7d9c7;
+
+            box-shadow: 0 10px 25px rgba(25,85,59,.08);
+        }
+
+        .service-icon {
+            width: 49px;
+            height: 49px;
+
+            border-radius: 13px;
+
+            background: var(--primary-light);
+            color: var(--primary);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+
+            margin-bottom: 19px;
+        }
+
+        .service-action {
+            margin-top: auto;
+
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .service-action i {
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .service-card:hover .service-action i {
+            transform: translateX(4px);
+        }
+
+        /* INSTRUCTIONS */
+
+        .instruction-box {
+            margin-top: 28px;
+
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            padding: 24px;
+        }
+
+        .instruction-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .instruction-heading .info-icon {
+            width: 40px;
+            height: 40px;
+
+            background: var(--primary-light);
+            color: var(--primary);
+
+            border-radius: 11px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 17px;
+        }
+
+        .instruction-heading h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .instruction-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .instruction-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .instruction-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+
+            padding: 15px;
+            background: #f7faf8;
+
+            border-radius: 11px;
+        }
+
+        .step-number {
+            min-width: 27px;
+            height: 27px;
+
+            border-radius: 50%;
+
+            background: var(--primary);
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .instruction-item h4 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .instruction-item p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            text-align: center;
+            padding: 25px 10px 5px;
+
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1050px) {
+
+            .service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .instruction-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 255px;
+                min-width: 255px;
+
+                transform: translateX(-100%);
+
+                box-shadow: 8px 0 25px rgba(0,0,0,.12);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content,
+            body.sidebar-collapsed .main-content {
+                margin-left: 0;
+            }
+
+            body.sidebar-collapsed .sidebar {
+                transform: translateX(-100%);
+            }
+
+            body.sidebar-collapsed .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay {
+                display: none;
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+
+                position: fixed;
+                inset: 0;
+
+                background: rgba(0,0,0,.35);
+                z-index: 900;
+            }
+
+            .topbar {
+                padding: 0 17px;
+                height: 66px;
+            }
+
+            .topbar h2 {
+                font-size: 16px;
+            }
+
+            .topbar-right {
+                font-size: 11px;
+                padding: 8px 10px;
+            }
+
+            .page-content {
+                padding: 22px 16px;
+            }
+
+            .welcome-card {
+                padding: 27px 24px;
+                min-height: 210px;
+            }
+
+            .welcome-card h1 {
+                font-size: 23px;
+            }
+
+            .welcome-card p {
+                font-size: 13px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .service-card {
+                min-height: auto;
+            }
+
+            .section-heading {
+                margin-top: 26px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 420px) {
+
+            .topbar-right span {
+                display: none;
+            }
+
+            .welcome-card {
+                padding: 23px 19px;
+            }
+
+            .welcome-card h1 {
+                font-size: 21px;
+            }
+
+            .instruction-box {
+                padding: 17px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="app-shell">
+    <!-- SIDEBAR -->
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar" aria-label="Primary navigation">
-    <div class="sidebar__brand">
-      <img src="images/gov-logo.svg" alt="Government of India emblem">
-      <div class="sidebar__brand-text">
-        <span class="sidebar__brand-name">Raise It</span>
-        <span class="sidebar__brand-tag">Village Grievance Portal</span>
-      </div>
-    </div>
-    <nav class="sidebar__nav">
-      <a class="sidebar__link" href="citizenhome.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
-       
+    <aside class="sidebar" id="sidebar">
 
-      <a class="sidebar__link" href="new.html"><i class="fa-solid fa-id-badge"></i><span>Raise Complaint</span></a>
+        <div class="brand">
 
-  <a class="sidebar__link" href="citcomplaint.html">
-    <i class="fa fa-clipboard-list"></i><span>My Complaints</span>
-  </a>
-    
+            <div class="brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
 
-      <a class="sidebar__link" href="citizenhelp.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
+            <div class="brand-name">
+                Raise <span>It</span>
+            </div>
 
-    </nav>
-    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
-  </aside>
-  <div class="sidebar__overlay"></div>
-
-  <!-- ============ TOPBAR ============ -->
-  <header class="topbar">
-    <div class="topbar__left">
-      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      
-        <div class="topbar__title">Citizen Dashboard</div>
         </div>
-  </header>
 
-  <!-- ============ MAIN ============ -->
-  <main class="main-content">
-    <div class="page-header fade-in">
-      <h1>Welcome back</h1>
-      
-    </div>
+        <div class="menu-label">CITIZEN MENU</div>
 
-    <section class="quick-grid stagger" aria-label="Account tools">
-      <a class="quick-card card" href="new.html">
-        <div class="quick-card__icon"><i class="fa-solid fa-id-badge"></i></div>
-        <h3>Raise Complaint</h3>
-        <p>View and edit your department details, designation and contact information.</p>
-      </a>
+        <nav class="nav-menu">
 
-      <a class="quick-card card" href="citcomplaint.html">
-        <div class="quick-card__icon"><i class="fa-solid fa-bell"></i></div>
-        <h3>My complaints</h3>
-        <p>Track complaint assignments, escalations and citizen replies.</p>
-      </a>
+            <a href="citizenhome.html"
+               class="nav-link active"
+               data-tooltip="Home">
 
-      
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
 
-      <a class="quick-card card" href="citizenhelp.html">
-        <div class="quick-card__icon"><i class="fa-solid fa-circle-info"></i></div>
-        <h3>Help / About</h3>
-        <p>Learn how Raise It works and get in touch with support.</p>
-      </a>
-    </section>
-  </main>
+            </a>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="app-footer">
-    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
-  </footer>
-</div>
+            <a href="new.html"
+               class="nav-link"
+               data-tooltip="Raise Complaint">
 
-<script src="js/main.js"></script>
-<style>
-  .quick-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1.25rem;
-  }
-  .quick-card { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
-  .quick-card__icon {
-    width: 52px; height: 52px; border-radius: var(--radius-md);
-    background: var(--color-primary-light); color: var(--color-primary-dark);
-    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
-    margin-bottom: 0.4rem; transition: background var(--transition-fast), color var(--transition-fast);
-  }
-  .quick-card:hover .quick-card__icon { background: var(--color-primary); color: var(--color-white); }
-  .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
-  .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
-</style>
-<script src="js/citizen.js"></script>
+                <i class="fa-solid fa-file-circle-plus"></i>
+                <span>Raise Complaint</span>
 
-<script>
-    getCitizenToken();
-</script>
+            </a>
+
+            <a href="citcomplaint.html"
+               class="nav-link"
+               data-tooltip="My Complaints">
+
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>My Complaints</span>
+
+            </a>
+
+            <a href="citizenhelp.html"
+               class="nav-link"
+               data-tooltip="Help / About">
+
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Help / About</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>Raise It</strong><br>
+            Village Grievance Portal<br>
+            Version 1.0 · Team CodeHexa
+        </div>
+
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="true">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <h2>Citizen Dashboard</h2>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <i class="fa-solid fa-user"></i>
+                <span>Citizen Portal</span>
+
+            </div>
+<a href="choose.html" class="topbar-home">
+    <i class="fa-solid fa-house"></i>
+    <span>Home</span>
+</a>
+        </header>
+
+        <!-- PAGE CONTENT -->
+
+        <div class="page-content">
+
+            <!-- WELCOME SECTION - IMAGE REMOVED -->
+
+            <section class="welcome-card">
+
+                <div class="welcome-content">
+
+                    <div class="welcome-tag">
+                        <i class="fa-solid fa-hand-wave"></i>
+                        Welcome to Raise It
+                    </div>
+
+                    <h1>Your Village, Your Voice.</h1>
+
+                    <p>
+                        Together, let's build a smart and better village.
+                        Report local problems, share your concerns and
+                        help improve your community.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- SERVICES -->
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>What would you like to do?</h2>
+                    <p>Choose a service to get started.</p>
+                </div>
+
+            </div>
+
+            <section class="service-grid">
+
+                <a href="new.html" class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                    </div>
+
+                    <h3>Report a Problem</h3>
+
+                    <p>
+                        Found a problem in your village?
+                        Take a photo and tell us about it.
+                    </p>
+
+                    <div class="service-action">
+                        Raise a Complaint
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                </a>
+
+                <a href="citcomplaint.html" class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+
+                    <h3>My Complaints</h3>
+
+                    <p>
+                        Check the complaints you have submitted
+                        and see their current status.
+                    </p>
+
+                    <div class="service-action">
+                        Track My Complaints
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                </a>
+
+                <a href="citizenhelp.html" class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <h3>Help & Information</h3>
+
+                    <p>
+                        Learn how to report a problem and
+                        understand how Raise It works.
+                    </p>
+
+                    <div class="service-action">
+                        Get Help
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                </a>
+
+            </section>
+
+            <!-- INSTRUCTIONS -->
+
+            <section class="instruction-box">
+
+                <div class="instruction-heading">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <div>
+                        <h3>How to Report a Problem</h3>
+                        <p>Follow these three simple steps.</p>
+                    </div>
+
+                </div>
+
+                <div class="instruction-list">
+
+                    <div class="instruction-item">
+
+                        <div class="step-number">1</div>
+
+                        <div>
+                            <h4>Choose Raise Complaint</h4>
+                            <p>
+                                Open the complaint page to report
+                                a problem in your village.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="instruction-item">
+
+                        <div class="step-number">2</div>
+
+                        <div>
+                            <h4>Add a Photo and Location</h4>
+                            <p>
+                                Take a photo of the problem and
+                                provide its location.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="instruction-item">
+
+                        <div class="step-number">3</div>
+
+                        <div>
+                            <h4>Submit and Track</h4>
+                            <p>
+                                Submit your complaint and check
+                                its progress in My Complaints.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+
+            <footer class="page-footer">
+                <p>
+                    © 2026 Raise It · Village Grievance Portal · Team CodeHexa
+                </p>
+            </footer>
+
+        </div>
+
+    </main>
+
+    <!-- EXISTING JAVASCRIPT -->
+
+    <script src="js/main.js"></script>
+    <script src="js/citizen.js"></script>
+
+    <!-- SIDEBAR TOGGLE -->
+
+    <script>
+        (function () {
+
+            const menuToggle = document.getElementById("menuToggle");
+            const sidebar = document.getElementById("sidebar");
+            const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+            if (!menuToggle || !sidebar || !sidebarOverlay) return;
+
+            function closeMobileSidebar() {
+                sidebar.classList.remove("open");
+                sidebarOverlay.classList.remove("show");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+            }
+
+            menuToggle.addEventListener("click", function () {
+
+                if (window.innerWidth <= 700) {
+
+                    const isOpen = sidebar.classList.toggle("open");
+
+                    sidebarOverlay.classList.toggle("show", isOpen);
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                } else {
+
+                    const isCollapsed = document.body.classList.toggle(
+                        "sidebar-collapsed"
+                    );
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        String(!isCollapsed)
+                    );
+
+                }
+
+            });
+
+            sidebarOverlay.addEventListener(
+                "click",
+                closeMobileSidebar
+            );
+
+            sidebar.querySelectorAll(".nav-link").forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    if (window.innerWidth <= 700) {
+                        closeMobileSidebar();
+                    }
+
+                });
+
+            });
+
+            window.addEventListener("resize", function () {
+
+                if (window.innerWidth > 700) {
+                    closeMobileSidebar();
+                }
+
+            });
+
+        })();
+
+        // Existing citizen authentication
+        if (typeof getCitizenToken === "function") {
+            getCitizenToken();
+        }
+    </script>
+
 </body>
 </html>
-

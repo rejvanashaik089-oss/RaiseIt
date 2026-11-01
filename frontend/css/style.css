@@ -827,3 +827,61 @@ body[data-font-size="large"] { font-size: 18px; }
     }
 
 }
+/* Smooth sidebar collapse */
+.sidebar {
+    transition: width 0.3s ease, transform 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* Collapsed sidebar */
+.app-shell.sidebar-collapsed .sidebar {
+    width: 78px;
+}
+
+/* Hide sidebar text */
+.app-shell.sidebar-collapsed .sidebar__brand-text,
+.app-shell.sidebar-collapsed .sidebar__link span,
+.app-shell.sidebar-collapsed .sidebar__footer {
+    display: none;
+}
+
+/* Center sidebar icons */
+.app-shell.sidebar-collapsed .sidebar__brand {
+    justify-content: center;
+}
+
+.app-shell.sidebar-collapsed .sidebar__link {
+    justify-content: center;
+    padding: 15px 0;
+}
+
+.app-shell.sidebar-collapsed .sidebar__link i {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Adjust main content */
+.app-shell.sidebar-collapsed .main-content {
+    margin-left: 0;
+}
+
+/* Desktop sidebar width */
+@media (min-width: 701px) {
+    .sidebar {
+        width: 260px;
+    }
+}
+
+/* Mobile: hide sidebar completely */
+@media (max-width: 700px) {
+    .app-shell.sidebar-collapsed .sidebar {
+        width: 260px;
+        transform: translateX(-100%);
+    }
+
+    .app-shell.sidebar-collapsed .sidebar__brand-text,
+    .app-shell.sidebar-collapsed .sidebar__link span,
+    .app-shell.sidebar-collapsed .sidebar__footer {
+        display: block;
+    }
+}

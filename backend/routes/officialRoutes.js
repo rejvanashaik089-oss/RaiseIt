@@ -1,4 +1,5 @@
 const express = require("express");
+const multer = require("multer");
 
 const router = express.Router();
 
@@ -7,80 +8,70 @@ const {
     loginOfficial,
     logoutOfficial,
     checkOfficialSession,
-    changeOfficialPassword
+    changeOfficialPassword,
+    getOfficialProfile,
+    updateOfficialProfile,
+    uploadOfficialPhoto,
+    removeOfficialPhoto
 } = require("../controllers/officialController");
+
 const requireOfficial = require("../middleware/authMiddleware");
 
+// Memory storage: image is uploaded directly to Cloudinary.
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    }
+});
 
-// =====================================================
-// OFFICIAL REGISTRATION
-// =====================================================
-
-router.post(
-    "/register",
-    registerOfficial
-);
-
-
-// =====================================================
-// OFFICIAL LOGIN
-// =====================================================
-
-router.post(
-    "/login",
-    loginOfficial
-);
+// Existing routes
+router.post("/register", registerOfficial);
+router.post("/login", loginOfficial);
+router.post("/logout", logoutOfficial);
+router.get("/session", checkOfficialSession);
 
 router.post(
     "/change-password",
     requireOfficial,
     changeOfficialPassword
 );
-// =====================================================
-// CHECK OFFICIAL SESSION
-// =====================================================
 
+// New profile routes
 router.get(
-    "/session",
-    checkOfficialSession
+    "/profile",
+    requireOfficial,
+    getOfficialProfile
 );
 
-
-// =====================================================
-// OFFICIAL LOGOUT
-// =====================================================
+router.put(
+    "/profile",
+    requireOfficial,
+    updateOfficialProfile
+);
 
 router.post(
-    "/logout",
-    logoutOfficial
+    "/profile/photo",
+    requireOfficial,
+    upload.single("profilePhoto"),
+    uploadOfficialPhoto
 );
 
-
-// =====================================================
-// EXAMPLE PROTECTED ROUTE
-// =====================================================
-
-// Any route placed after requireOfficial
-// will require a valid official session.
+router.delete(
+    "/profile/photo",
+    requireOfficial,
+    removeOfficialPhoto
+);
 
 router.get(
     "/protected",
     requireOfficial,
     (req, res) => {
-
-        res.status(200).json({
+        res.json({
             success: true,
-            message: "You are authenticated",
-            officialId: req.session.officialId,
-            role: req.session.role
+            message: "Official access granted"
         });
-
     }
 );
-
-
-// =====================================================
-// EXPORT
-// =====================================================
 
 module.exports = router;

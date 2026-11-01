@@ -1,178 +1,1227 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Help &amp; About | Raise It</title>
-<meta name="description" content="Learn about Raise It, a smart village grievance reporting system, and get support.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/help.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Help &amp; About | Raise It</title>
+
+    <meta name="description"
+        content="Learn about Raise It, a smart village grievance reporting system, and get support.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/help.css">
+
+    <style>
+        :root {
+            --primary: #176b4d;
+            --primary-dark: #104c38;
+            --primary-light: #e9f5ef;
+            --background: #f4f7f6;
+            --white: #ffffff;
+            --text: #253746;
+            --muted: #81909b;
+            --border: #e8eeeb;
+            --sidebar: #142b25;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =================================
+           APP LAYOUT
+        ================================= */
+
+        .app-shell {
+            min-height: 100vh;
+            background: var(--background);
+        }
+
+        /* =================================
+           SIDEBAR
+        ================================= */
+
+        .sidebar {
+            background: var(--sidebar) !important;
+            color: white;
+            width: 260px;
+            transition: width 0.3s ease, transform 0.3s ease;
+            overflow-x: hidden;
+            z-index: 1000;
+        }
+
+        .sidebar__brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .sidebar__brand img {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .sidebar__brand-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .sidebar__brand-name {
+            color: white !important;
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .sidebar__brand-tag {
+            color: #a9c5b6 !important;
+            font-size: 11px;
+        }
+
+        .sidebar__link {
+            color: #c3d2cb !important;
+            border-radius: 10px;
+            transition: background 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .sidebar__link i {
+            width: 22px;
+            min-width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar__link:hover,
+        .sidebar__link.active {
+            background: #245640 !important;
+            color: white !important;
+        }
+
+        .sidebar__link.active {
+            border-left: 3px solid #7bd4a5;
+        }
+
+        .sidebar__footer {
+            color: #a9bdb3 !important;
+            border-top: 1px solid #345044;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* =================================
+           DESKTOP SIDEBAR COLLAPSE
+           ICON-ONLY MODE
+        ================================= */
+
+        @media (min-width: 701px) {
+
+            .sidebar {
+                width: 260px;
+                min-width: 260px;
+            }
+
+            body.sidebar-collapsed .sidebar {
+                width: 76px;
+                min-width: 76px;
+                transform: translateX(0) !important;
+            }
+
+            /* Center logo */
+
+            body.sidebar-collapsed .sidebar__brand {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+                gap: 0;
+            }
+
+            body.sidebar-collapsed .sidebar__brand img {
+                width: 43px;
+                height: 43px;
+                min-width: 43px;
+            }
+
+            /* Hide brand text */
+
+            body.sidebar-collapsed .sidebar__brand-text {
+                display: none !important;
+            }
+
+            /* Hide navigation text */
+
+            body.sidebar-collapsed .sidebar__link {
+                justify-content: center;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                gap: 0;
+                text-align: center;
+            }
+
+            body.sidebar-collapsed .sidebar__link span {
+                display: none !important;
+            }
+
+            body.sidebar-collapsed .sidebar__link i {
+                width: 100%;
+                min-width: 100%;
+                font-size: 19px;
+                margin: 0;
+            }
+
+            /* Hide footer text */
+
+            body.sidebar-collapsed .sidebar__footer {
+                display: none !important;
+            }
+
+            /* Tooltip on hover */
+
+            body.sidebar-collapsed .sidebar__link {
+                position: relative;
+            }
+
+            body.sidebar-collapsed .sidebar__link:hover::after {
+                content: attr(data-title);
+                position: absolute;
+                left: 68px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: #253d32;
+                color: white;
+                padding: 8px 12px;
+                border-radius: 7px;
+                font-size: 12px;
+                z-index: 2000;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+        }
+
+        /* =================================
+           TOPBAR
+        ================================= */
+
+        .topbar {
+            background: var(--white) !important;
+            border-bottom: 1px solid var(--border);
+            min-height: 76px;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .topbar__left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .topbar__title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .topbar__subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .topbar__menu-btn {
+            width: 42px;
+            height: 42px;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 19px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .topbar__menu-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* =================================
+           MAIN CONTENT
+        ================================= */
+
+        .main-content {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 32px 38px;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* =================================
+           ABOUT HERO
+        ================================= */
+
+        .about-hero {
+            background: linear-gradient(
+                115deg,
+                #123f32 0%,
+                #176b4d 58%,
+                #25845c 100%
+            ) !important;
+
+            color: white !important;
+            border: none !important;
+            border-radius: 17px;
+            padding: 35px;
+            margin-bottom: 32px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(16, 76, 56, 0.10);
+        }
+
+        .about-hero__logo {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 17px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .about-hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0 0 8px;
+            color: white;
+        }
+
+        .about-hero__tagline {
+            color: #c5e8d4;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 17px;
+        }
+
+        .about-hero__desc {
+            max-width: 850px;
+            margin: 0 auto;
+            color: #e0f1e8;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .about-hero__actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        /* =================================
+           BUTTONS
+        ================================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: white !important;
+            color: var(--primary-dark) !important;
+        }
+
+        .btn-primary:hover {
+            background: #e9f5ef !important;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent !important;
+            border-color: rgba(255,255,255,0.65) !important;
+            color: white !important;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.13) !important;
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.12) !important;
+            color: white !important;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.22) !important;
+        }
+
+        /* =================================
+           SECTION TITLES
+        ================================= */
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0 0 19px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        /* =================================
+           FEATURE GRID
+        ================================= */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background: white !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 14px;
+            padding: 23px;
+            transition: 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: #b7d9c7 !important;
+            box-shadow: 0 9px 23px rgba(25, 85, 59, 0.07);
+        }
+
+        .feature-card > i {
+            width: 47px;
+            height: 47px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 17px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* =================================
+           INFORMATION CARDS
+        ================================= */
+
+        .info-card {
+            background: white !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .info-card .section-title {
+            margin-bottom: 13px;
+        }
+
+        .info-card > p {
+            color: #596873;
+            font-size: 13px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        /* =================================
+           FAQ
+        ================================= */
+
+        #faq {
+            background: white !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            scroll-margin-top: 95px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fbfdfc;
+        }
+
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 16px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            font-size: 21px;
+            font-weight: 500;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .faq-item[open] summary::after {
+            content: "−";
+        }
+
+        .faq-item[open] summary {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .faq-item p {
+            padding: 13px 18px 17px;
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #64727b;
+        }
+
+        /* =================================
+           ABOUT META
+        ================================= */
+
+        .about-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .about-meta__item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .about-meta__item span {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .about-meta__item strong {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            color: var(--primary-dark);
+        }
+
+        /* =================================
+           FOOTER
+        ================================= */
+
+        .app-footer {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .app-footer i {
+            color: var(--primary);
+            margin: 0 4px;
+        }
+
+        /* =================================
+           TABLET
+        ================================= */
+
+        @media (max-width: 1050px) {
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                padding: 27px 25px;
+            }
+        }
+
+        /* =================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                position: fixed !important;
+                top: 0;
+                left: 0;
+                width: 255px !important;
+                min-width: 255px;
+                height: 100vh;
+                transform: translateX(-100%);
+                box-shadow: 8px 0 25px rgba(0,0,0,0.12);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0) !important;
+            }
+
+            .sidebar__overlay {
+                display: none;
+            }
+
+            .sidebar__overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.4);
+                z-index: 900;
+            }
+
+            .topbar {
+                min-height: 68px;
+                padding: 10px 16px;
+            }
+
+            .topbar__title {
+                font-size: 16px;
+            }
+
+            .topbar__subtitle {
+                font-size: 11px;
+            }
+
+            .main-content {
+                padding: 22px 16px;
+            }
+
+            .about-hero {
+                padding: 26px 19px;
+            }
+
+            .about-hero h1 {
+                font-size: 25px;
+            }
+
+            .about-hero__desc {
+                font-size: 12px;
+                text-align: left;
+            }
+
+            .about-hero__actions {
+                gap: 9px;
+            }
+
+            .btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .feature-card {
+                padding: 19px;
+            }
+
+            .info-card,
+            #faq {
+                padding: 19px;
+            }
+
+            .about-meta {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .main-content {
+                padding: 18px 12px;
+            }
+
+            .about-hero {
+                padding: 23px 15px;
+            }
+
+            .about-hero h1 {
+                font-size: 22px;
+            }
+
+            .about-hero__actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .about-hero__actions .btn {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 17px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="app-shell">
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar" aria-label="Primary navigation">
-    <div class="sidebar__brand">
-      <img src="images/gov-logo.svg" alt="Government of India emblem">
-      <div class="sidebar__brand-text">
-        <span class="sidebar__brand-name">Raise It</span>
-        <span class="sidebar__brand-tag">Village Grievance Portal</span>
-      </div>
-    </div>
-    <nav class="sidebar__nav">
-      <a class="sidebar__link" href="citizenhome.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
-      
+    <!-- SIDEBAR -->
 
-      <a class="sidebar__link" href="new.html"><i class="fa-solid fa-id-badge"></i><span>Raise Complaint</span></a>
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
 
-  <a class="sidebar__link" href="citcomplaint.html">
-    <i class="fa fa-clipboard-list"></i><span>My Complaints</span>
+        <div class="sidebar__brand">
 
+            <img src="images/gov-logo.svg"
+                alt="Government of India emblem">
 
-      <a class="sidebar__link" href="citizenhelp.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
+            <div class="sidebar__brand-text">
 
-    </nav>
-    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
-  </aside>
-  <div class="sidebar__overlay"></div>
+                <span class="sidebar__brand-name">Raise It</span>
 
-  <!-- ============ TOPBAR ============ -->
-  <header class="topbar">
-    <div class="topbar__left">
-      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <div>
-        <div class="topbar__title">Help &amp; About</div>
-        <div class="topbar__subtitle">Learn how Raise It works</div>
-      </div>
-    </div>
-    
-  </header>
+                <span class="sidebar__brand-tag">
+                    Village Grievance Portal
+                </span>
 
-  <!-- ============ MAIN ============ -->
-  <main class="main-content">
+            </div>
 
-    <!-- About hero -->
-    <section class="about-hero card fade-in">
-      <img src="images/raiseit-logo.svg" alt="Raise It logo" class="about-hero__logo">
-      <h1>Raise It</h1>
-      <p class="about-hero__tagline">"Smart Village Grievance Reporting System"</p>
-      <p class="about-hero__desc">
-        Raise It is an AI-powered village grievance management platform that enables citizens to
-        report issues such as damaged roads, garbage, drainage, water supply problems, and broken
-        streetlights by uploading photos and GPS location. The system automatically identifies the
-        issue using AI, forwards complaints to the concerned authority, and provides tracking,
-        notifications, and escalation for unresolved complaints.
-      </p>
-      <div class="about-hero__actions">
-        <button class="btn btn-primary" id="contactSupportBtn"><i class="fa-solid fa-headset"></i> Contact Support</button>
-        <button class="btn btn-outline" id="faqBtn"><i class="fa-solid fa-circle-question"></i> FAQ</button>
-        <a class="btn btn-ghost" href="citizenhome.html"><i class="fa-solid fa-arrow-left"></i> Back</a>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section class="fade-in">
-      <h2 class="section-title">Key Features</h2>
-      <div class="feature-grid stagger">
-        <div class="feature-card card">
-          <i class="fa-solid fa-brain"></i>
-          <h3>AI Issue Detection</h3>
-          <p>Automatically classifies complaint photos into the correct issue category.</p>
         </div>
-        <div class="feature-card card">
-          <i class="fa-solid fa-location-crosshairs"></i>
-          <h3>GPS Location</h3>
-          <p>Pinpoints the exact location of a reported issue for faster response.</p>
-        </div>
-        <div class="feature-card card">
-          <i class="fa-solid fa-route"></i>
-          <h3>Complaint Tracking</h3>
-          <p>Citizens and officers can follow a complaint from submission to resolution.</p>
-        </div>
-        <div class="feature-card card">
-          <i class="fa-solid fa-bell"></i>
-          <h3>Real-time Notifications</h3>
-          <p>Instant alerts for assignments, replies, and status changes.</p>
-        </div>
-        <div class="feature-card card">
-          <i class="fa-solid fa-arrow-trend-up"></i>
-          <h3>Automatic Escalation</h3>
-          <p>Unresolved complaints are escalated to higher authorities automatically.</p>
-        </div>
-        <div class="feature-card card">
-          <i class="fa-solid fa-shield-halved"></i>
-          <h3>Secure Data</h3>
-          <p>Citizen and officer data is protected with secure access controls.</p>
-        </div>
-      </div>
-    </section>
 
-    <!-- Privacy Policy -->
-    <section class="card info-card fade-in" id="privacy">
-      <h2 class="section-title"><i class="fa-solid fa-user-shield"></i> Privacy Policy</h2>
-      <p>Raise It collects only the information required to log, route, and resolve grievances —
-        such as complaint photos, GPS coordinates, and officer contact details. Data is stored
-        securely and shared only with the concerned government department handling a complaint.
-        Personal information is never sold or used for advertising.</p>
-    </section>
+        <nav class="sidebar__nav">
 
-    <!-- Terms -->
-    <section class="card info-card fade-in" id="terms">
-      <h2 class="section-title"><i class="fa-solid fa-file-contract"></i> Terms &amp; Conditions</h2>
-      <p>By using Raise It, officers agree to review and act on assigned complaints in a timely
-        manner, keep their account credentials confidential, and use the platform strictly for
-        official grievance-redressal purposes. Misuse of citizen data or the escalation system may
-        result in account suspension.</p>
-    </section>
+            <a class="sidebar__link"
+                href="citizenhome.html"
+                data-title="Dashboard"
+                title="Dashboard">
 
-    <!-- FAQ -->
-    <section class="card fade-in" id="faq">
-      <h2 class="section-title"><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>How does AI issue detection work?</summary>
-          <p>When a citizen uploads a photo, Raise It analyses it to suggest the most likely issue
-            category, such as road damage or garbage overflow, and routes it to the right department.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What happens if I don't act on a complaint in time?</summary>
-          <p>Complaints left unresolved past the configured deadline are automatically escalated to
-            the next level of authority and flagged in your notifications.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I change the app language?</summary>
-          <p>Yes. Go to Settings → Language and choose between English and Telugu.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Who do I contact for technical issues?</summary>
-          <p>Use the Contact Support button above, or write to support@raiseit.gov.in.</p>
-        </details>
-      </div>
-    </section>
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
 
-    <!-- Meta -->
-    <section class="about-meta fade-in">
-      <div class="about-meta__item"><span>Version</span><strong>1.0</strong></div>
-      <div class="about-meta__item"><span>Developed By</span><strong>Team CodeHexa</strong></div>
-      <div class="about-meta__item"><span>Guide</span><strong>Sindhu Ruth P</strong></div>
-    </section>
-  </main>
+            </a>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="app-footer">
-    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
-  </footer>
+            <a class="sidebar__link"
+                href="new.html"
+                data-title="Raise Complaint"
+                title="Raise Complaint">
+
+                <i class="fa-solid fa-file-circle-plus"></i>
+                <span>Raise Complaint</span>
+
+            </a>
+
+            <a class="sidebar__link"
+                href="citcomplaint.html"
+                data-title="My Complaints"
+                title="My Complaints">
+
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>My Complaints</span>
+
+            </a>
+
+            <a class="sidebar__link active"
+                href="citizenhelp.html"
+                data-title="Help / About"
+                title="Help / About">
+
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Help / About</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar__footer">
+            Raise It v1.0
+            <span>&middot; Team CodeHexa</span>
+        </div>
+
+    </aside>
+
+    <div class="sidebar__overlay" id="sidebarOverlay"></div>
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar__left">
+
+            <button class="topbar__menu-btn"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div>
+
+                <div class="topbar__title">
+                    Help &amp; About
+                </div>
+
+                <div class="topbar__subtitle">
+                    Learn how Raise It works
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- ABOUT HERO -->
+
+        <section class="about-hero card fade-in">
+
+            <img src="images/raiseit-logo.svg"
+                alt="Raise It logo"
+                class="about-hero__logo">
+
+            <h1>Raise It</h1>
+
+            <p class="about-hero__tagline">
+                "Smart Village Grievance Reporting System"
+            </p>
+
+            <p class="about-hero__desc">
+                Raise It is an AI-powered village grievance management
+                platform that enables citizens to report issues such as
+                damaged roads, garbage, drainage, water supply problems,
+                and broken streetlights by uploading photos and GPS location.
+                The system automatically identifies the issue using AI,
+                forwards complaints to the concerned authority, and provides
+                tracking, notifications, and escalation for unresolved complaints.
+            </p>
+
+            <div class="about-hero__actions">
+
+                <button class="btn btn-primary" id="contactSupportBtn">
+                    <i class="fa-solid fa-headset"></i>
+                    Contact Support
+                </button>
+
+                <button class="btn btn-outline" id="faqBtn">
+                    <i class="fa-solid fa-circle-question"></i>
+                    FAQ
+                </button>
+
+                <a class="btn btn-ghost" href="citizenhome.html">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- KEY FEATURES -->
+
+        <section class="fade-in">
+
+            <h2 class="section-title">Key Features</h2>
+
+            <div class="feature-grid stagger">
+
+                <div class="feature-card card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>AI Issue Detection</h3>
+                    <p>
+                        Automatically classifies complaint photos into
+                        the correct issue category.
+                    </p>
+                </div>
+
+                <div class="feature-card card">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <h3>GPS Location</h3>
+                    <p>
+                        Pinpoints the location of a reported issue
+                        for faster response.
+                    </p>
+                </div>
+
+                <div class="feature-card card">
+                    <i class="fa-solid fa-route"></i>
+                    <h3>Complaint Tracking</h3>
+                    <p>
+                        Citizens and officers can follow a complaint
+                        from submission to resolution.
+                    </p>
+                </div>
+
+                <div class="feature-card card">
+                    <i class="fa-solid fa-bell"></i>
+                    <h3>Real-time Notifications</h3>
+                    <p>
+                        Alerts for assignments, replies, and
+                        complaint status changes.
+                    </p>
+                </div>
+
+                <div class="feature-card card">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    <h3>Automatic Escalation</h3>
+                    <p>
+                        Unresolved complaints are escalated to
+                        higher authorities automatically.
+                    </p>
+                </div>
+
+                <div class="feature-card card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Secure Data</h3>
+                    <p>
+                        Citizen and officer data is protected
+                        with secure access controls.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRIVACY POLICY -->
+
+        <section class="card info-card fade-in" id="privacy">
+
+            <h2 class="section-title">
+                <i class="fa-solid fa-user-shield"></i>
+                Privacy Policy
+            </h2>
+
+            <p>
+                Raise It collects only the information required to log,
+                route, and resolve grievances — such as complaint photos,
+                GPS coordinates, and officer contact details. Data is stored
+                securely and shared only with the concerned government
+                department handling a complaint. Personal information is
+                never sold or used for advertising.
+            </p>
+
+        </section>
+
+        <!-- TERMS AND CONDITIONS -->
+
+        <section class="card info-card fade-in" id="terms">
+
+            <h2 class="section-title">
+                <i class="fa-solid fa-file-contract"></i>
+                Terms &amp; Conditions
+            </h2>
+
+            <p>
+                By using Raise It, officers agree to review and act on
+                assigned complaints in a timely manner, keep their account
+                credentials confidential, and use the platform strictly
+                for official grievance-redressal purposes. Misuse of
+                citizen data or the escalation system may result in
+                account suspension.
+            </p>
+
+        </section>
+
+        <!-- FAQ -->
+
+        <section class="card fade-in" id="faq">
+
+            <h2 class="section-title">
+                <i class="fa-solid fa-circle-question"></i>
+                Frequently Asked Questions
+            </h2>
+
+            <div class="faq-list">
+
+                <details class="faq-item">
+
+                    <summary>
+                        How does AI issue detection work?
+                    </summary>
+
+                    <p>
+                        When a citizen uploads a photo, Raise It analyses
+                        it to suggest the most likely issue category,
+                        such as road damage or garbage overflow, and
+                        routes it to the right department.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        What happens if I don't act on a complaint in time?
+                    </summary>
+
+                    <p>
+                        Complaints left unresolved past the configured
+                        deadline are automatically escalated to the next
+                        level of authority and flagged in your notifications.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Can I change the app language?
+                    </summary>
+
+                    <p>
+                        Yes. Go to Settings → Language and choose
+                        between English and Telugu.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Who do I contact for technical issues?
+                    </summary>
+
+                    <p>
+                        Use the Contact Support button above, or write to
+                        support@raiseit.gov.in.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT INFORMATION -->
+
+        <section class="about-meta fade-in">
+
+            <div class="about-meta__item">
+                <span>Version</span>
+                <strong>1.0</strong>
+            </div>
+
+            <div class="about-meta__item">
+                <span>Developed By</span>
+                <strong>Team CodeHexa</strong>
+            </div>
+
+            <div class="about-meta__item">
+                <span>Guide</span>
+                <strong>Sindhu Ruth P</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="app-footer">
+
+        <span>
+            &copy; 2026 Raise It
+            <i class="fa-solid fa-leaf"></i>
+            Developed by Team CodeHexa
+        </span>
+
+    </footer>
+
 </div>
+
+<!-- EXISTING JAVASCRIPT -->
 
 <script src="js/main.js"></script>
 <script src="js/help.js"></script>
+
+<!-- SIDEBAR AND FAQ FUNCTIONALITY -->
+
+<script>
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    function closeMobileSidebar() {
+
+        sidebar.classList.remove("open");
+        sidebarOverlay.classList.remove("show");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    }
+
+    menuToggle.addEventListener("click", function () {
+
+        if (window.innerWidth <= 700) {
+
+            sidebar.classList.toggle("open");
+            sidebarOverlay.classList.toggle("show");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                sidebar.classList.contains("open")
+            );
+
+        } else {
+
+            document.body.classList.toggle("sidebar-collapsed");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                !document.body.classList.contains("sidebar-collapsed")
+            );
+
+        }
+
+    });
+
+    sidebarOverlay.addEventListener("click", closeMobileSidebar);
+
+    sidebar.querySelectorAll(".sidebar__link").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            if (window.innerWidth <= 700) {
+                closeMobileSidebar();
+            }
+
+        });
+
+    });
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 700) {
+
+            sidebar.classList.remove("open");
+            sidebarOverlay.classList.remove("show");
+
+        } else {
+
+            document.body.classList.remove("sidebar-collapsed");
+
+        }
+
+    });
+
+    // FAQ scroll
+
+    const faqButton = document.getElementById("faqBtn");
+
+    faqButton.addEventListener("click", function () {
+
+        document.getElementById("faq").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+</script>
+
 </body>
 </html>

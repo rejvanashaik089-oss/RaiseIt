@@ -1,388 +1,910 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Settings | Raise It</title>
-  <meta
-    name="description"
-    content="Manage your Raise It account settings and preferences."
-  >
+    <title>Settings | Raise It</title>
+    <meta name="description" content="Manage your Raise It account settings and preferences.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/settings.css">
+
+    <style>
+        :root {
+            --od-primary: #176b4d;
+            --od-primary-dark: #104c38;
+            --od-primary-light: #e9f5ef;
+            --od-navy: #172b3a;
+            --od-text: #253746;
+            --od-muted: #81909b;
+            --od-bg: #f4f7f6;
+            --od-white: #ffffff;
+            --od-border: #e8eeeb;
+            --od-shadow: 0 12px 35px rgba(28,55,44,.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--od-bg);
+            color: var(--od-text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .app-shell {
+            min-height: 100vh;
+            background: var(--od-bg);
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            width: 260px;
+            background: #142b25;
+            color: #fff;
+            border-right: none;
+            box-shadow: 5px 0 25px rgba(15,40,30,.08);
+        }
+
+        .sidebar__brand {
+            padding: 27px 22px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .sidebar__brand img {
+            width: 43px;
+            height: 48px;
+            object-fit: contain;
+            background: #fff;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .sidebar__brand-name {
+            display: block;
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .sidebar__brand-tag {
+            display: block;
+            margin-top: 3px;
+            color: #a9c8b9;
+            font-size: 10px;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .sidebar__nav {
+            padding: 30px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar__link {
+            min-height: 49px;
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #b7c9c1;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .25s ease;
+        }
+
+        .sidebar__link i {
+            width: 20px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .sidebar__link:hover,
+        .sidebar__link.active {
+            color: #fff;
+            background: #216849;
+        }
+
+        .sidebar__link.active {
+            box-shadow: inset 3px 0 #8ed5ae;
+        }
+
+        .sidebar__link:last-child {
+            margin-top: 18px;
+            color: #f0a6a6;
+        }
+
+        .sidebar__link:last-child:hover {
+            background: rgba(220,70,70,.15);
+        }
+
+        .sidebar__footer {
+            padding: 18px 20px;
+            color: #9bb4a8;
+            font-size: 11px;
+            border-top: 1px solid rgba(255,255,255,.09);
+        }
+
+        /* ================= TOPBAR ================= */
+
+        .topbar {
+            height: 78px;
+            padding: 0 38px;
+            background: #fff;
+            border-bottom: 1px solid var(--od-border);
+            box-shadow: 0 3px 15px rgba(0,0,0,.025);
+        }
+
+        .topbar__title {
+            color: var(--od-navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .topbar__subtitle {
+            margin-top: 3px;
+            color: var(--od-muted);
+            font-size: 11px;
+        }
+
+        .topbar__avatar {
+            width: 43px;
+            height: 43px;
+            border: 2px solid #e4eee8;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .topbar__menu-btn {
+            border: 0;
+            background: var(--od-primary-light);
+            color: var(--od-primary);
+            border-radius: 10px;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+
+        .main-content {
+            max-width: 1500px;
+            width: 100%;
+            margin: auto;
+            padding: 14px 40px 40px;
+        }
+
+        .page-header {
+            margin-bottom: 22px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: var(--od-navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            margin-top: 6px;
+            color: var(--od-muted);
+            font-size: 12px;
+        }
+
+        /* ================= SETTINGS CARDS ================= */
+
+        .settings-card {
+            margin-bottom: 22px;
+            padding: 25px;
+            background: linear-gradient(
+                145deg,
+                #ffffff 0%,
+                #f5faf7 55%,
+                #edf6f0 100%
+            );
+            border: 1px solid #d5e8dc;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(23,107,77,.04);
+            transition: .25s ease;
+        }
+
+        .settings-card:hover {
+            border-color: #b8d9c6;
+            box-shadow: var(--od-shadow);
+        }
+
+        .settings-card__header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .settings-card__icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: var(--od-primary);
+            background: #e5f3eb;
+            border-radius: 13px;
+            font-size: 19px;
+        }
+
+        .settings-card__header h2 {
+            margin: 0 0 5px;
+            color: var(--od-navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .settings-card__header p {
+            margin: 0;
+            color: var(--od-muted);
+            font-size: 12px;
+        }
+
+        /* ================= SETTINGS ITEMS ================= */
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 17px 15px;
+            background: rgba(255,255,255,.75);
+            border: 1px solid rgba(220,235,225,.8);
+            border-radius: 12px;
+            transition: .2s ease;
+        }
+
+        .settings-item:hover {
+            background: #fff;
+            border-color: #b8d9c6;
+            transform: translateY(-2px);
+        }
+
+        .settings-item__info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .settings-item__icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: var(--od-primary);
+            background: var(--od-primary-light);
+            border-radius: 11px;
+            font-size: 16px;
+        }
+
+        .settings-item h3,
+        .settings-link h3 {
+            margin: 0 0 5px;
+            color: var(--od-navy);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .settings-item p,
+        .settings-link p {
+            margin: 0;
+            color: var(--od-muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .settings-btn {
+            min-height: 38px;
+            padding: 9px 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            flex-shrink: 0;
+            color: #fff;
+            background: var(--od-primary);
+            border: 1px solid var(--od-primary);
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .settings-btn:hover {
+            background: var(--od-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .settings-divider {
+            height: 1px;
+            margin: 13px 0;
+            background: #dcebe2;
+        }
+
+        /* ================= APPLICATION LINKS ================= */
+
+        .settings-link {
+            padding: 16px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            color: var(--od-primary);
+            background: rgba(255,255,255,.7);
+            border: 1px solid transparent;
+            border-radius: 11px;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .settings-link:hover {
+            background: #fff;
+            border-color: #d5e8dc;
+            transform: translateX(3px);
+        }
+
+        .settings-link__left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .settings-link__left > i {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: var(--od-primary);
+            background: var(--od-primary-light);
+            border-radius: 11px;
+            font-size: 16px;
+        }
+
+        .settings-link > i {
+            color: #8da99a;
+            font-size: 13px;
+        }
+
+        /* ================= ACTION BUTTONS ================= */
+
+        .settings-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .settings-actions .btn {
+            min-height: 42px;
+            padding: 10px 19px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .settings-actions .btn-primary {
+            color: #fff;
+            background: var(--od-primary);
+            border: 1px solid var(--od-primary);
+        }
+
+        .settings-actions .btn-primary:hover {
+            background: var(--od-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .settings-actions .btn-ghost {
+            color: #60746a;
+            background: #fff;
+            border: 1px solid var(--od-border);
+        }
+
+        .settings-actions .btn-ghost:hover {
+            color: var(--od-primary);
+            border-color: #b8d9c6;
+        }
+
+        /* ================= POPUP ================= */
+
+        .popup-overlay[hidden] {
+            display: none;
+        }
+
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(10,25,19,.65);
+        }
+
+        .popup {
+            width: min(400px,100%);
+            padding: 30px;
+            background: #fff;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,.2);
+        }
+
+        .popup__icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: var(--od-primary);
+            border-radius: 50%;
+            font-size: 23px;
+        }
+
+        .popup h3 {
+            margin: 0 0 8px;
+            color: var(--od-navy);
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .popup p {
+            margin: 0 0 22px;
+            color: var(--od-muted);
+            font-size: 13px;
+        }
+
+        .btn-block {
+            width: 100%;
+            min-height: 42px;
+            color: #fff;
+            background: var(--od-primary);
+            border: 0;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .app-footer {
+            padding: 20px;
+            color: #8b9992;
+            background: #fff;
+            border-top: 1px solid var(--od-border);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .app-footer i {
+            color: var(--od-primary);
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+            .main-content {
+                padding: 18px 25px 35px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .topbar {
+                padding: 0 17px;
+            }
+
+            .main-content {
+                padding: 14px 17px 30px;
+            }
+
+            .page-header h1 {
+                font-size: 22px;
+            }
+
+            .settings-card {
+                padding: 19px;
+            }
+
+            .settings-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .settings-btn {
+                width: 100%;
+            }
+
+            .settings-actions {
+                flex-direction: column-reverse;
+            }
+
+            .settings-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .main-content {
+                padding: 12px 12px 25px;
+            }
+
+            .settings-card {
+                padding: 15px;
+            }
+
+            .settings-card__header h2 {
+                font-size: 15px;
+            }
+
+            .settings-card__header p {
+                font-size: 11px;
+            }
+
+            .settings-link {
+                padding: 13px 8px;
+            }
+
+            .settings-link__left {
+                gap: 10px;
+            }
+
+            .settings-link__left > i {
+                width: 37px;
+                height: 37px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="app-shell">
 
-  <!-- ================= SIDEBAR ================= -->
-  <aside class="sidebar" aria-label="Primary navigation">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary navigation">
 
-    <div class="sidebar__brand">
-      <img
-        src="images/gov-logo.svg"
-        alt="Government of India emblem"
-      >
+        <div class="sidebar__brand">
+            <img src="images/gov-logo.svg" alt="Government emblem">
 
-      <div class="sidebar__brand-text">
-        <span class="sidebar__brand-name">Raise It</span>
-        <span class="sidebar__brand-tag">
-          Village Grievance Portal
+            <div class="sidebar__brand-text">
+                <span class="sidebar__brand-name">Raise It</span>
+                <span class="sidebar__brand-tag">Village Grievance Portal</span>
+            </div>
+        </div>
+
+        <!-- Same order as All Complaints page -->
+        <nav class="sidebar__nav">
+
+            <a class="sidebar__link" href="dashboard.html">
+                <i class="fa-solid fa-grid-2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="sidebar__link" href="complaint-details.html">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>All Complaints</span>
+            </a>
+
+            <a class="sidebar__link" href="profile.html">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a class="sidebar__link active"
+               href="settings.html"
+               aria-current="page">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Settings</span>
+            </a>
+
+            <a class="sidebar__link" href="help.html">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Help & Support</span>
+            </a>
+
+            <a class="sidebar__link" href="logout.html">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar__footer">
+            Raise It v1.0 <span>&middot; Team CodeHexa</span>
+        </div>
+
+    </aside>
+
+    <div class="sidebar__overlay"></div>
+
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="topbar__left">
+
+            <button class="topbar__menu-btn"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <div class="topbar__title">Settings</div>
+                <div class="topbar__subtitle">Manage your account</div>
+            </div>
+
+        </div>
+
+        <div class="topbar__right">
+
+            <a href="choose.html"
+               class="icon-btn"
+               aria-label="Main portal"
+               title="Main Portal">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="profile.html"
+               aria-label="My profile"
+               title="My Profile">
+                <img class="topbar__avatar"
+                     src="images/officer-avatar.svg"
+                     alt="Officer profile picture">
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="page-header fade-in">
+            <h1>Settings</h1>
+            <p>Manage your account and security preferences.</p>
+        </div>
+
+
+        <!-- ACCOUNT SETTINGS -->
+        <section class="settings-card fade-in">
+
+            <div class="settings-card__header">
+
+                <div class="settings-card__icon">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+
+                <div>
+                    <h2>Account Settings</h2>
+                    <p>Manage your profile information and password.</p>
+                </div>
+
+            </div>
+
+
+            <div class="settings-item">
+
+                <div class="settings-item__info">
+
+                    <div class="settings-item__icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h3>Profile Details</h3>
+                        <p>
+                            Update your name, contact information
+                            and office details.
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="profile.html" class="settings-btn">
+                    Edit Profile
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="settings-divider"></div>
+
+
+            <div class="settings-item">
+
+                <div class="settings-item__info">
+
+                    <div class="settings-item__icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+
+                    <div>
+                        <h3>Change Password</h3>
+                        <p>Change your account password securely.</p>
+                    </div>
+
+                </div>
+
+                <a href="profile.html?changePassword=true"
+                   class="settings-btn">
+                    Change Password
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATION SETTINGS -->
+        <section class="settings-card fade-in">
+
+            <div class="settings-card__header">
+
+                <div class="settings-card__icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <div>
+                    <h2>Application</h2>
+                    <p>Information about Raise It.</p>
+                </div>
+
+            </div>
+
+
+            <a href="help.html#privacy" class="settings-link">
+
+                <div class="settings-link__left">
+                    <i class="fa-solid fa-user-shield"></i>
+
+                    <div>
+                        <h3>Privacy Policy</h3>
+                        <p>Learn how information is handled.</p>
+                    </div>
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </a>
+
+
+            <a href="help.html#terms" class="settings-link">
+
+                <div class="settings-link__left">
+                    <i class="fa-solid fa-file-contract"></i>
+
+                    <div>
+                        <h3>Terms & Conditions</h3>
+                        <p>View the terms for using Raise It.</p>
+                    </div>
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </a>
+
+
+            <a href="help.html" class="settings-link">
+
+                <div class="settings-link__left">
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <div>
+                        <h3>About Raise It</h3>
+                        <p>Learn more about the Village Grievance Portal.</p>
+                    </div>
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </a>
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="settings-actions fade-in">
+
+            <button type="button"
+                    class="btn btn-ghost"
+                    id="resetSettingsBtn">
+                <i class="fa-solid fa-arrow-rotate-left"></i>
+                Reset
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="saveSettingsBtn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Settings
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <span>
+            &copy; 2026 Raise It
+            <i class="fa-solid fa-leaf"></i>
+            Developed by Team CodeHexa
         </span>
-      </div>
-    </div>
-
-    <nav class="sidebar__nav">
-
-      <a class="sidebar__link" href="dashboard.html">
-        <i class="fa-solid fa-gauge-high"></i>
-        <span>Dashboard</span>
-      </a>
-
-      <a class="sidebar__link" href="profile.html">
-        <i class="fa-solid fa-id-badge"></i>
-        <span>My Profile</span>
-      </a>
-
-      <a class="sidebar__link" href="complaint-details.html">
-        <i class="fa-solid fa-clipboard-list"></i>
-        <span>All Complaints</span>
-      </a>
-
-      <a
-        class="sidebar__link active"
-        href="settings.html"
-        aria-current="page"
-      >
-        <i class="fa-solid fa-gear"></i>
-        <span>Settings</span>
-      </a>
-
-      <a class="sidebar__link" href="help.html">
-        <i class="fa-solid fa-circle-info"></i>
-        <span>Help / About</span>
-      </a>
-
-      <a class="sidebar__link" href="logout.html">
-        <i class="fa-solid fa-right-from-bracket"></i>
-        <span>Logout</span>
-      </a>
-
-    </nav>
-
-    <div class="sidebar__footer">
-      Raise It v1.0
-      <span>&middot; Team CodeHexa</span>
-    </div>
-
-  </aside>
-
-  <div class="sidebar__overlay"></div>
-
-
-  <!-- ================= TOPBAR ================= -->
-  <header class="topbar">
-
-    <div class="topbar__left">
-
-      <button
-        class="topbar__menu-btn"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-      >
-        <i class="fa-solid fa-bars"></i>
-      </button>
-
-      <div>
-        <div class="topbar__title">
-          Settings
-        </div>
-
-        <div class="topbar__subtitle">
-          Manage your account
-        </div>
-      </div>
-
-    </div>
-
-    <div class="topbar__right">
-
-      <a href="profile.html" aria-label="My profile">
-        <img
-          class="topbar__avatar"
-          src="images/officer-avatar.svg"
-          alt="Officer profile picture"
-        >
-      </a>
-
-    </div>
-
-  </header>
-
-
-  <!-- ================= MAIN ================= -->
-  <main class="main-content">
-
-    <div class="page-header fade-in">
-      <h1>Settings</h1>
-
-      <p>
-        Manage your account and security preferences.
-      </p>
-    </div>
-
-
-    <!-- ================= ACCOUNT ================= -->
-    <section class="settings-card fade-in">
-
-      <div class="settings-card__header">
-        <div class="settings-card__icon">
-          <i class="fa-solid fa-user-gear"></i>
-        </div>
-
-        <div>
-          <h2>Account Settings</h2>
-          <p>
-            Manage your profile information and password.
-          </p>
-        </div>
-      </div>
-
-
-      <div class="settings-item">
-
-        <div class="settings-item__info">
-
-          <div class="settings-item__icon">
-            <i class="fa-solid fa-user"></i>
-          </div>
-
-          <div>
-            <h3>Profile Details</h3>
-
-            <p>
-              Update your name, contact information
-              and office details.
-            </p>
-          </div>
-
-        </div>
-
-        <a
-          href="profile.html"
-          class="settings-btn"
-        >
-          Edit Profile
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-      </div>
-
-
-      <div class="settings-divider"></div>
-
-
-      <div class="settings-item">
-
-        <div class="settings-item__info">
-
-          <div class="settings-item__icon">
-            <i class="fa-solid fa-lock"></i>
-          </div>
-
-          <div>
-            <h3>Change Password</h3>
-
-            <p>
-              Change your account password securely.
-            </p>
-          </div>
-
-        </div>
-
-        <a
-          href="profile.html?changePassword=true"
-          class="settings-btn"
-        >
-          Change Password
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-      </div>
-
-    </section>
-
-
-    <!-- ================= APPLICATION ================= -->
-    <section class="settings-card fade-in">
-
-      <div class="settings-card__header">
-
-        <div class="settings-card__icon">
-          <i class="fa-solid fa-circle-info"></i>
-        </div>
-
-        <div>
-          <h2>Application</h2>
-
-          <p>
-            Information about Raise It.
-          </p>
-        </div>
-
-      </div>
-
-
-      <a
-        href="help.html#privacy"
-        class="settings-link"
-      >
-
-        <div class="settings-link__left">
-          <i class="fa-solid fa-user-shield"></i>
-
-          <div>
-            <h3>Privacy Policy</h3>
-            <p>Learn how information is handled.</p>
-          </div>
-        </div>
-
-        <i class="fa-solid fa-chevron-right"></i>
-
-      </a>
-
-
-      <a
-        href="help.html#terms"
-        class="settings-link"
-      >
-
-        <div class="settings-link__left">
-          <i class="fa-solid fa-file-contract"></i>
-
-          <div>
-            <h3>Terms & Conditions</h3>
-            <p>View the terms for using Raise It.</p>
-          </div>
-        </div>
-
-        <i class="fa-solid fa-chevron-right"></i>
-
-      </a>
-
-
-      <a
-        href="help.html"
-        class="settings-link"
-      >
-
-        <div class="settings-link__left">
-          <i class="fa-solid fa-circle-info"></i>
-
-          <div>
-            <h3>About Raise It</h3>
-            <p>Learn more about the Village Grievance Portal.</p>
-          </div>
-        </div>
-
-        <i class="fa-solid fa-chevron-right"></i>
-
-      </a>
-
-    </section>
-
-
-    <!-- ================= ACTIONS ================= -->
-    <div class="settings-actions fade-in">
-
-      <button
-        type="button"
-        class="btn btn-ghost"
-        id="resetSettingsBtn"
-      >
-        <i class="fa-solid fa-arrow-rotate-left"></i>
-        Reset
-      </button>
-
-      <button
-        type="button"
-        class="btn btn-primary"
-        id="saveSettingsBtn"
-      >
-        <i class="fa-solid fa-floppy-disk"></i>
-        Save Settings
-      </button>
-
-    </div>
-
-  </main>
-
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="app-footer">
-
-    <span>
-      &copy; 2026 Raise It
-      <i class="fa-solid fa-leaf"></i>
-      Developed by Team CodeHexa
-    </span>
-
-  </footer>
+    </footer>
 
 </div>
 
 
-<!-- ================= SUCCESS POPUP ================= -->
-<div
-  class="popup-overlay"
-  id="successPopup"
-  hidden
-  role="alertdialog"
-  aria-modal="true"
-  aria-labelledby="successPopupTitle"
->
+<!-- SUCCESS POPUP -->
+<div class="popup-overlay"
+     id="successPopup"
+     hidden
+     role="alertdialog"
+     aria-modal="true"
+     aria-labelledby="successPopupTitle">
 
-  <div class="popup">
+    <div class="popup">
 
-    <div class="popup__icon">
-      <i class="fa-solid fa-check"></i>
+        <div class="popup__icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h3 id="successPopupTitle">Settings Saved</h3>
+
+        <p>Your settings have been updated successfully.</p>
+
+        <button class="btn-block" id="successPopupClose">
+            Done
+        </button>
+
     </div>
-
-    <h3 id="successPopupTitle">
-      Settings Saved
-    </h3>
-
-    <p>
-      Your settings have been updated successfully.
-    </p>
-
-    <button
-      class="btn btn-primary btn-block"
-      id="successPopupClose"
-    >
-      Done
-    </button>
-
-  </div>
 
 </div>
 
 
+<!-- JAVASCRIPT -->
 <script src="js/main.js"></script>
 <script src="js/settings.js"></script>
 

@@ -1,412 +1,1083 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard | Raise It — Village Grievance Management System</title>
-<meta name="description" content="Raise It officer dashboard — access your profile, notifications, settings and support.">
 
-<!-- Google Font: Poppins -->
+<title>Raise Complaint | Raise It</title>
+
+<meta name="description" content="Report village problems easily through Raise It Village Grievance Portal.">
+
+<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<!-- Stylesheet -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Existing Stylesheets -->
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="raise-complaint.css">
 
+<style>
 
-    <link rel="stylesheet" href="raise-complaint.css">
+/* =====================================================
+   RAISE IT - COMPLETE RAISE COMPLAINT UI
+   ===================================================== */
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-          
+:root {
+    --primary: #176b4d;
+    --primary-dark: #104c38;
+    --primary-light: #e9f5ef;
+    --background: #f4f7f6;
+    --text: #253746;
+    --muted: #81909b;
+    --border: #e8eeeb;
+    --white: #ffffff;
+    --sidebar: #142b25;
+    --shadow: 0 5px 20px rgba(24,65,48,0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input, textarea {
+    font-family: inherit;
+}
+
+/* =====================================================
+   APP LAYOUT
+   ===================================================== */
+
+.app-shell {
+    min-height: 100vh;
+}
+
+/* =====================================================
+   SIDEBAR
+   ===================================================== */
+
+.sidebar {
+    background: var(--sidebar);
+    color: white;
+}
+
+.sidebar__brand {
+    padding: 25px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar__brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.sidebar__brand-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: white;
+}
+
+.sidebar__brand-tag {
+    display: block;
+    margin-top: 3px;
+    color: #a9c8b9;
+    font-size: 10px;
+}
+
+.sidebar__nav {
+    padding: 15px 13px;
+}
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    margin-bottom: 7px;
+    color: #c5d7cf;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.sidebar__link i {
+    width: 19px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.sidebar__link:hover,
+.sidebar__link.active {
+    background: rgba(255,255,255,0.12);
+    color: white;
+}
+
+.sidebar__link.active {
+    border-left: 3px solid #75c69a;
+}
+
+.sidebar__footer {
+    padding: 20px;
+    color: #b3c9bf;
+    font-size: 11px;
+}
+
+/* =====================================================
+   TOPBAR
+   ===================================================== */
+
+.topbar {
+    min-height: 76px;
+    padding: 14px 32px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar__title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.topbar__subtitle {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.topbar__menu-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--primary);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* =====================================================
+   MAIN CONTENT
+   ===================================================== */
+
+.raise-content {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 35px 40px 45px;
+}
+
+/* =====================================================
+   PAGE HEADING
+   ===================================================== */
+
+.raise-page-title {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.title-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 16px;
+    font-size: 23px;
+}
+
+.raise-page-title h1 {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.raise-page-title p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================================
+   PHOTO CARD
+   ===================================================== */
+
+.photo-card {
+    background: white;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.photo-card h2 {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.photo-help {
+    margin: 7px 0 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================================
+   PHOTO OPTIONS
+   ===================================================== */
+
+.photo-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.photo-button {
+    min-height: 165px;
+    padding: 22px;
+    background: #fbfdfc;
+    border: 1.5px dashed #c8ded2;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.photo-button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    border-style: solid;
+    transform: translateY(-3px);
+}
+
+.photo-button i {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 23px;
+}
+
+.photo-button:hover i {
+    background: var(--primary);
+    color: white;
+}
+
+.photo-button strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.photo-button span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =====================================================
+   CAMERA
+   ===================================================== */
+
+.camera-box {
+    margin-top: 22px;
+    padding: 18px;
+    background: #f7faf8;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.camera-box video {
+    width: 100%;
+    max-height: 450px;
+    display: block;
+    object-fit: cover;
+    background: #142b25;
+    border-radius: 12px;
+}
+
+.camera-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.capture-button,
+.cancel-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.capture-button {
+    background: var(--primary);
+    color: white;
+}
+
+.cancel-button {
+    background: #e9efeb;
+    color: var(--text);
+}
+
+/* =====================================================
+   PHOTO PREVIEW
+   ===================================================== */
+
+.photo-preview {
+    margin-top: 22px;
+}
+
+.preview-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.preview-container img {
+    width: 100%;
+    max-height: 450px;
+    display: block;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.remove-photo {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 11px;
+    background: rgba(20,43,37,0.9);
+    color: white;
+    cursor: pointer;
+}
+
+/* =====================================================
+   AUTOMATIC DETAILS
+   ===================================================== */
+
+.complaint-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-card {
+    background: white;
+    min-height: 85px;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    transition: 0.2s;
+}
+
+.detail-card:hover {
+    border-color: #c9dfd2;
+}
+
+.detail-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.problem-icon,
+.location-icon,
+.description-icon {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.detail-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-content > span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.detail-content strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.detail-content small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.detail-content p {
+    margin: 0;
+    color: #52636c;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   LOCATION
+   ===================================================== */
+
+.enter-location-button {
+    margin-top: 12px;
+    padding: 10px 15px;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.enter-location-button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.manual-location {
+    background: white;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.manual-location input {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+    border: 1px solid #dce6e0;
+    border-radius: 9px;
+    background: #fbfdfc;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.manual-location input:focus {
+    border-color: var(--primary);
+}
+
+.manual-location button {
+    padding: 12px 19px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =====================================================
+   OPTIONAL DESCRIPTION
+   ===================================================== */
+
+.optional-description {
+    background: white;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.optional-description label {
+    display: block;
+    margin-bottom: 11px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.optional-description label span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.optional-description textarea {
+    width: 100%;
+    min-height: 115px;
+    padding: 14px;
+    border: 1px solid #dce6e0;
+    border-radius: 10px;
+    background: #fbfdfc;
+    color: var(--text);
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+}
+
+.optional-description textarea:focus {
+    border-color: var(--primary);
+    background: white;
+}
+
+/* =====================================================
+   SUBMIT BUTTON
+   ===================================================== */
+
+.submit-button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(115deg,#123f32 0%,#176b4d 58%,#25845c 100%);
+    color: white;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(23,107,77,0.16);
+    transition: 0.25s;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 19px rgba(23,107,77,0.23);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.app-footer {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    background: white;
+}
+
+.app-footer i {
+    color: var(--primary);
+    margin: 0 4px;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
+
+@media(max-width: 900px) {
+    .raise-content {
+        padding: 28px 24px;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .topbar {
+        padding: 12px 16px;
+        min-height: 65px;
+    }
+
+    .topbar__title {
+        font-size: 16px;
+    }
+
+    .raise-content {
+        padding: 22px 15px 30px;
+    }
+
+    .raise-page-title {
+        gap: 13px;
+        margin-bottom: 22px;
+    }
+
+    .title-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 20px;
+    }
+
+    .raise-page-title h1 {
+        font-size: 21px;
+    }
+
+    .raise-page-title p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .photo-card {
+        padding: 19px;
+    }
+
+    .photo-buttons {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .photo-button {
+        min-height: 135px;
+    }
+
+    .detail-card {
+        padding: 17px;
+        gap: 13px;
+    }
+
+    .detail-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+    }
+
+    .detail-content strong {
+        font-size: 14px;
+    }
+
+    .manual-location,
+    .optional-description {
+        padding: 19px;
+    }
+
+    .camera-buttons {
+        flex-direction: column;
+    }
+
+    .capture-button,
+    .cancel-button {
+        width: 100%;
+    }
+}
+
+@media(max-width:380px) {
+
+    .raise-content {
+        padding: 17px 12px;
+    }
+
+    .raise-page-title h1 {
+        font-size: 19px;
+    }
+
+    .detail-card {
+        padding: 14px;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
 <div class="app-shell">
 
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary navigation">
 
-    
+        <div class="sidebar__brand">
+            <img src="images/gov-logo.svg" alt="Government of India emblem">
 
-
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar" aria-label="Primary navigation">
-    <div class="sidebar__brand">
-      <img src="images/gov-logo.svg" alt="Government of India emblem">
-      <div class="sidebar__brand-text">
-        <span class="sidebar__brand-name">Raise It</span>
-        <span class="sidebar__brand-tag">Village Grievance Portal</span>
-      </div>
-    </div>
-    <nav class="sidebar__nav">
-      <a class="sidebar__link" href="citizenhome.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
-       
-
-      <a class="sidebar__link" href="new.html"><i class="fa-solid fa-id-badge"></i><span>Raise Complaint</span></a>
-
-  <a class="sidebar__link" href="citcomplaint.html">
-    <i class="fa fa-clipboard-list"></i><span>My Complaints</span>
-  </a>
-
-
-      <a class="sidebar__link" href="citizenhelp.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
-     
-    </nav>
-    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
-  </aside>
-  <div class="sidebar__overlay"></div>
-
-  <!-- ============ TOPBAR ============ -->
-  <header class="topbar">
-    <div class="topbar__left">
-      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <div>
-        <div class="topbar__title"> Raise Complaints</div>
-        <div class="topbar__subtitle">  </div>
-      </div>
-    </div>
-   
-  </header>
-
-  <!-- ============ MAIN ============ -->
-
-
-<!-- RAISE COMPLAINT MAIN CONTENT ONLY -->
-
-<!-- RAISE COMPLAINT MAIN CONTENT -->
-
-<!-- ============ MAIN CONTENT ============ -->
-
-<main class="raise-content">
-
-    <!-- PAGE TITLE -->
-    <div class="raise-page-title">
-
-        <div class="title-icon">
-            <i class="fa-solid fa-bullhorn"></i>
+            <div class="sidebar__brand-text">
+                <span class="sidebar__brand-name">Raise It</span>
+                <span class="sidebar__brand-tag">Village Grievance Portal</span>
+            </div>
         </div>
 
-        <div>
-            <h1>Raise a Complaint</h1>
-            <p>Take a photo and we will automatically collect the details.</p>
+        <nav class="sidebar__nav">
+
+            <a class="sidebar__link" href="citizenhome.html">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="sidebar__link active" href="new.html">
+                <i class="fa-solid fa-id-badge"></i>
+                <span>Raise Complaint</span>
+            </a>
+
+            <a class="sidebar__link" href="citcomplaint.html">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>My Complaints</span>
+            </a>
+
+            <a class="sidebar__link" href="citizenhelp.html">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Help / About</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar__footer">
+            Raise It v1.0 <span>&middot; Team CodeHexa</span>
         </div>
 
-    </div>
+    </aside>
 
+    <div class="sidebar__overlay"></div>
 
-    <!-- PHOTO SECTION -->
-    <div class="photo-card">
+    <!-- TOPBAR -->
+    <header class="topbar">
 
-        <h2>Report a Problem</h2>
+        <div class="topbar__left">
 
-        <p class="photo-help">
-            Take a photo or upload an existing photo.
-        </p>
+            <button class="topbar__menu-btn"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
 
-
-        <!-- PHOTO BUTTONS -->
-        <div class="photo-buttons">
-
-            <!-- CAMERA -->
-            <button type="button"
-                    class="photo-button"
-                    onclick="openCamera()">
-
-                <i class="fa-solid fa-camera"></i>
-
-                <strong>Take Photo</strong>
-
-                <span>Open camera</span>
+                <i class="fa-solid fa-bars"></i>
 
             </button>
 
-
-            <!-- UPLOAD -->
-            <button type="button"
-                    class="photo-button"
-                    onclick="openUpload()">
-
-                <i class="fa-solid fa-image"></i>
-
-                <strong>Upload Photo</strong>
-
-                <span>Choose photo</span>
-
-            </button>
+            <div>
+                <div class="topbar__title">Raise Complaints</div>
+                <div class="topbar__subtitle">Report a village problem</div>
+            </div>
 
         </div>
 
+    </header>
 
-        <!-- FILE INPUTS -->
-        <input type="file"
-               id="cameraInput"
-               accept="image/*"
-               capture="environment"
-               hidden>
+    <!-- MAIN CONTENT -->
+    <main class="raise-content">
 
-        <input type="file"
-               id="uploadInput"
-               accept="image/*"
-               hidden>
+        <!-- PAGE TITLE -->
+        <div class="raise-page-title">
 
+            <div class="title-icon">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
 
-        <!-- CAMERA VIEW -->
-        <div id="cameraBox"
-             class="camera-box"
-             style="display:none;">
+            <div>
+                <h1>Raise a Complaint</h1>
+                <p>Take a photo and we will automatically collect the details.</p>
+            </div>
 
-            <video id="cameraVideo"
-                   autoplay
-                   playsinline>
-            </video>
+        </div>
 
-            <canvas id="cameraCanvas"
-                    hidden>
-            </canvas>
+        <!-- PHOTO SECTION -->
+        <div class="photo-card">
 
-            <div class="camera-buttons">
+            <h2>Report a Problem</h2>
+
+            <p class="photo-help">
+                Take a photo or upload an existing photo.
+            </p>
+
+            <div class="photo-buttons">
 
                 <button type="button"
-                        class="capture-button"
-                        onclick="takeCameraPhoto()">
+                        class="photo-button"
+                        onclick="openCamera()">
 
                     <i class="fa-solid fa-camera"></i>
 
-                    Capture Photo
+                    <strong>Take Photo</strong>
+
+                    <span>Open camera</span>
 
                 </button>
 
-
                 <button type="button"
-                        class="cancel-button"
-                        onclick="closeCamera()">
+                        class="photo-button"
+                        onclick="openUpload()">
 
-                    Cancel
+                    <i class="fa-solid fa-image"></i>
+
+                    <strong>Upload Photo</strong>
+
+                    <span>Choose photo</span>
 
                 </button>
 
             </div>
 
+            <!-- FILE INPUTS -->
+            <input type="file"
+                   id="cameraInput"
+                   accept="image/*"
+                   capture="environment"
+                   hidden>
+
+            <input type="file"
+                   id="uploadInput"
+                   accept="image/*"
+                   hidden>
+
+            <!-- CAMERA VIEW -->
+            <div id="cameraBox"
+                 class="camera-box"
+                 style="display:none;">
+
+                <video id="cameraVideo"
+                       autoplay
+                       playsinline>
+                </video>
+
+                <canvas id="cameraCanvas" hidden></canvas>
+
+                <div class="camera-buttons">
+
+                    <button type="button"
+                            class="capture-button"
+                            onclick="takeCameraPhoto()">
+
+                        <i class="fa-solid fa-camera"></i>
+                        Capture Photo
+
+                    </button>
+
+                    <button type="button"
+                            class="cancel-button"
+                            onclick="closeCamera()">
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- PHOTO PREVIEW -->
+            <div id="photoPreview"
+                 class="photo-preview"
+                 style="display:none;">
+
+                <div class="preview-container">
+
+                    <img id="previewImage" alt="Complaint photo">
+
+                    <button type="button"
+                            class="remove-photo"
+                            onclick="removePhoto()">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
         </div>
 
-
-        <!-- PHOTO PREVIEW -->
-        <div id="photoPreview"
-             class="photo-preview"
+        <!-- AUTOMATIC DETAILS -->
+        <div id="complaintDetails"
+             class="complaint-details"
              style="display:none;">
 
-            <div class="preview-container">
+            <!-- PROBLEM TYPE -->
+            <div class="detail-card">
 
-                <img id="previewImage"
-                     alt="Complaint photo">
+                <div class="detail-icon problem-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <div class="detail-content">
+
+                    <span>Problem Type</span>
+
+                    <strong id="aiProblemType">Detecting...</strong>
+
+                    <small id="aiProblemStatus">
+                        AI is analyzing the photo
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- LOCATION -->
+            <div class="detail-card">
+
+                <div class="detail-icon location-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div class="detail-content">
+
+                    <span>Location</span>
+
+                    <strong id="locationName">Detecting location...</strong>
+
+                    <small id="locationDetails">
+                        Getting your current location
+                    </small>
+
+                    <button type="button"
+                            id="enterLocationBtn"
+                            class="enter-location-button"
+                            onclick="showManualLocation()"
+                            style="display:inline-block;">
+
+                        <i class="fa-solid fa-pen"></i>
+                        Enter Location
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- MANUAL LOCATION -->
+            <div id="manualLocationBox"
+                 class="manual-location"
+                 style="display:none;">
+
+                <input type="text"
+                       id="manualArea"
+                       placeholder="Area / Village / Street">
+
+                <input type="text"
+                       id="manualDistrict"
+                       placeholder="District">
+
+                <input type="text"
+                       id="manualState"
+                       placeholder="State">
 
                 <button type="button"
-                        class="remove-photo"
-                        onclick="removePhoto()">
+                        onclick="saveManualLocation()">
 
-                    <i class="fa-solid fa-xmark"></i>
+                    Save Location
 
                 </button>
 
             </div>
 
-        </div>
+            <!-- AI DESCRIPTION -->
+            <div class="detail-card">
 
-    </div>
+                <div class="detail-icon description-icon">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
 
+                <div class="detail-content">
 
-    <!-- AUTOMATIC DETAILS -->
-    <div id="complaintDetails"
-         class="complaint-details"
-         style="display:none;">
+                    <span>Description</span>
 
+                    <p id="aiDescription">
+                        AI-generated description will appear here.
+                    </p>
 
-        <!-- PROBLEM TYPE -->
-        <div class="detail-card">
-
-            <div class="detail-icon problem-icon">
-                <i class="fa-solid fa-robot"></i>
-            </div>
-
-            <div class="detail-content">
-
-                <span>Problem Type</span>
-
-                <strong id="aiProblemType">
-                    Detecting...
-                </strong>
-
-                <small id="aiProblemStatus">
-                    AI is analyzing the photo
-                </small>
+                </div>
 
             </div>
 
-        </div>
+            <!-- BACKEND VALUES -->
+            <input type="hidden" id="latitude" name="latitude">
+            <input type="hidden" id="longitude" name="longitude">
+            <input type="hidden" id="manualLocationValue" name="manual_location">
 
-     <!-- LOCATION -->
-        <div class="detail-card">
+            <!-- OPTIONAL DESCRIPTION -->
+            <div class="optional-description">
 
-            <div class="detail-icon location-icon">
-                <i class="fa-solid fa-location-dot"></i>
-            </div>
+                <label for="description">
+                    Add anything else
+                    <span>(Optional)</span>
+                </label>
 
-            <div class="detail-content">
-
-                <span>Location</span>
-
-                <strong id="locationName">
-                    Detecting location...
-                </strong>
-
-                <small id="locationDetails">
-                    Getting your current location
-                </small>
-
-
-                <!-- Only shown when GPS fails -->
-                <button type="button"
-                        id="enterLocationBtn"
-                        class="enter-location-button"
-                        onclick="showManualLocation()"
-                        style="display:inline-block;">
-
-                    <i class="fa-solid fa-pen"></i>
-
-                    Enter Location
-
-                </button>
+                <textarea id="description"
+                          name="description"
+                          rows="3"
+                          placeholder="Add additional information if needed..."></textarea>
 
             </div>
 
-        </div>
-
-
-        <!-- MANUAL LOCATION -->
-        <div id="manualLocationBox"
-             class="manual-location"
-             style="display:none;">
-
-            <input type="text"
-                   id="manualArea"
-                   placeholder="Area / Village / Street">
-
-            <input type="text"
-                   id="manualDistrict"
-                   placeholder="District">
-
-            <input type="text"
-                   id="manualState"
-                   placeholder="State">
-
+            <!-- SUBMIT -->
             <button type="button"
-                    onclick="saveManualLocation()">
+                    id="submitComplaintBtn"
+                    class="submit-button"
+                    onclick="submitComplaint()">
 
-                Save Location
+                <i class="fa-solid fa-paper-plane"></i>
+                Raise Complaint
 
             </button>
 
         </div>
 
+    </main>
 
-        <!-- AI DESCRIPTION -->
-        <div class="detail-card">
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <span>
+            &copy; 2026 Raise It
+            <i class="fa-solid fa-leaf"></i>
+            Developed by Team CodeHexa
+        </span>
+    </footer>
 
-            <div class="detail-icon description-icon">
-                <i class="fa-solid fa-file-lines"></i>
-            </div>
-
-            <div class="detail-content">
-
-                <span>Description</span>
-
-                <p id="aiDescription">
-                    AI-generated description will appear here.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- VALUES SENT TO BACKEND -->
-        
-
-        <input type="hidden"
-               id="latitude"
-               name="latitude">
-
-        <input type="hidden"
-               id="longitude"
-               name="longitude">
-
-        <input type="hidden"
-               id="manualLocationValue"
-               name="manual_location">
-
-
-        <!-- OPTIONAL DESCRIPTION -->
-        <div class="optional-description">
-
-            <label for="description">
-
-                Add anything else
-
-                <span>(Optional)</span>
-
-            </label>
-
-            <textarea id="description"
-                      name="description"
-                      rows="3"
-                      placeholder="Add additional information if needed..."></textarea>
-
-        </div>
-
-
-        <!-- SUBMIT -->
-        <button type="button"
-                id="submitComplaintBtn"
-                class="submit-button"
-                onclick="submitComplaint()">
-
-            <i class="fa-solid fa-paper-plane"></i>
-
-            Raise Complaint
-
-        </button>
-
-    </div>
-
-</main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="app-footer">
-    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
-  </footer>
 </div>
 
-
-<style>
-  .quick-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1.25rem;
-  }
-  .quick-card { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
-  .quick-card__icon {
-    width: 52px; height: 52px; border-radius: var(--radius-md);
-    background: var(--color-primary-light); color: var(--color-primary-dark);
-    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
-    margin-bottom: 0.4rem; transition: background var(--transition-fast), color var(--transition-fast);
-  }
-  .quick-card:hover .quick-card__icon { background: var(--color-primary); color: var(--color-white); }
-  .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
-  .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
-</style>
+<!-- EXISTING JAVASCRIPT - PRESERVED -->
 <script src="js/main.js"></script>
 <script src="js/citizen.js"></script>
 <script src="raisecomplaint.js"></script>

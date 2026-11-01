@@ -1345,3 +1345,11 @@ canvas {
     outline: 2px solid #228b22;
     border-radius: 4px;
 }
+.profile-photo-remove i {
+    color: #dc3545;
+}
+
+.profile-photo-remove:hover {
+    background: #fff5f5;
+    border-color: #f1b8bd;
+}

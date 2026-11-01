@@ -3,79 +3,450 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard | Raise It — Village Grievance Management System</title>
-<meta name="description" content="Raise It officer dashboard — access your profile, notifications, settings and support.">
+<title>All Complaints | Raise It</title>
 
-<!-- Google Font: Poppins -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Font Awesome -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<!-- Stylesheet -->
+
 <link rel="stylesheet" href="css/style.css">
-<!-- Complaints-only CSS -->
-    <link rel="stylesheet" href="complaints.css">
+<link rel="stylesheet" href="complaints.css">
+
+<style>
+:root {
+    --od-primary: #176b4d;
+    --od-primary-dark: #104c38;
+    --od-primary-light: #e9f5ef;
+    --od-navy: #172b3a;
+    --od-text: #253746;
+    --od-muted: #81909b;
+    --od-bg: #f4f7f6;
+    --od-white: #ffffff;
+    --od-border: #e8eeeb;
+    --od-shadow: 0 12px 35px rgba(28, 55, 44, .07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--od-bg);
+    color: var(--od-text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.app-shell {
+    min-height: 100vh;
+    background: var(--od-bg);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    background: #142b25;
+    color: #fff;
+    border-right: none;
+    box-shadow: 5px 0 25px rgba(15, 40, 30, .08);
+}
+
+.sidebar__brand {
+    padding: 27px 22px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.sidebar__brand img {
+    width: 43px;
+    height: 48px;
+    object-fit: contain;
+    background: #fff;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.sidebar__brand-name {
+    display: block;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.sidebar__brand-tag {
+    display: block;
+    margin-top: 3px;
+    color: #a9c8b9;
+    font-size: 10px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.sidebar__nav {
+    padding: 30px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar__link {
+    min-height: 49px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #b7c9c1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.sidebar__link i {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.sidebar__link:hover,
+.sidebar__link.active {
+    color: #fff;
+    background: #216849;
+}
+
+.sidebar__link.active {
+    box-shadow: inset 3px 0 #8ed5ae;
+}
+
+.sidebar__link:last-child {
+    margin-top: 18px;
+    color: #f0a6a6;
+}
+
+.sidebar__link:last-child:hover {
+    background: rgba(220, 70, 70, .15);
+}
+
+.sidebar__footer {
+    padding: 18px 20px;
+    color: #9bb4a8;
+    font-size: 11px;
+    border-top: 1px solid rgba(255,255,255,.09);
+}
+
+/* TOPBAR */
+
+.topbar {
+    height: 78px;
+    padding: 0 38px;
+    background: #fff;
+    border-bottom: 1px solid var(--od-border);
+    box-shadow: 0 3px 15px rgba(0,0,0,.025);
+}
+
+.topbar__title {
+    color: var(--od-navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.topbar__subtitle {
+    margin-top: 3px;
+    color: var(--od-muted);
+    font-size: 11px;
+}
+
+.topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topbar__avatar {
+    width: 43px;
+    height: 43px;
+    border: 2px solid #e4eee8;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: var(--od-primary);
+    background: var(--od-primary-light);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.icon-btn:hover {
+    color: #fff;
+    background: var(--od-primary);
+    transform: translateY(-2px);
+}
+
+.topbar__menu-btn {
+    border: 0;
+    background: var(--od-primary-light);
+    color: var(--od-primary);
+    border-radius: 10px;
+}
+
+/* MAIN CONTENT */
+/* Reduce unnecessary top spacing */
+.main-content {
+    max-width: 1500px;
+    width: 100%;
+    margin: auto;
+    padding: 14px 40px 40px;
+}
+
+.od-breadcrumb {
+    margin-top: 0;
+    margin-bottom: 14px;
+    color: var(--od-muted);
+    font-size: 12px;
+}
+
+.od-breadcrumb span {
+    color: var(--od-primary);
+    font-weight: 700;
+}
+
+/* COMPLAINTS HEADING */
+
+.complaints-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.complaints-heading h1 {
+    margin: 0;
+    color: var(--od-navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.complaints-heading p {
+    margin: 5px 0 0;
+    color: var(--od-muted);
+    font-size: 12px;
+}
+
+/* TOTAL COMPLAINTS */
+
+.total-complaints {
+    min-width: 105px;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #fff;
+    border: 1px solid var(--od-border);
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(30,60,45,.025);
+}
+
+.total-complaints strong {
+    color: var(--od-primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.total-complaints span {
+    color: var(--od-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* COMPLAINT CONTAINER */
+
+#complaintsContainer {
+    width: 100%;
+}
+
+/* FOOTER */
+
+.app-footer {
+    padding: 20px;
+    color: #8b9992;
+    background: #fff;
+    border-top: 1px solid var(--od-border);
+    font-size: 11px;
+    text-align: center;
+}
+
+.app-footer i {
+    color: var(--od-primary);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .topbar {
+        padding: 0 17px;
+    }
+
+    .main-content {
+        padding: 23px 17px 35px;
+    }
+
+    .complaints-heading h1 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 420px) {
+    .sidebar {
+        width: 245px;
+    }
+
+    .topbar__title {
+        font-size: 16px;
+    }
+
+    .topbar__avatar {
+        width: 37px;
+        height: 37px;
+    }
+
+    .total-complaints {
+        min-width: auto;
+        padding: 10px 13px;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <div class="app-shell">
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar" aria-label="Primary navigation">
-    <div class="sidebar__brand">
-      <img src="images/gov-logo.svg" alt="Government of India emblem">
-      <div class="sidebar__brand-text">
-        <span class="sidebar__brand-name">Raise It</span>
-        <span class="sidebar__brand-tag">Village Grievance Portal</span>
-      </div>
-    </div>
-    <nav class="sidebar__nav">
-      <a class="sidebar__link" href="dashboard.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
-       
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary navigation">
 
-      <a class="sidebar__link" href="profile.html"><i class="fa-solid fa-id-badge"></i><span>My Profile</span></a>
+        <div class="sidebar__brand">
+            <img src="images/gov-logo.svg" alt="Government emblem">
 
-  <a class="sidebar__link" href="complaint-details.html">
-    <i class="fa fa-clipboard-list"></i><span>All Complaints</span>
-  </a>
-      
-      <a class="sidebar__link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
-      <a class="sidebar__link" href="help.html"><i class="fa-solid fa-circle-info"></i><span>Help / About</span></a>
-      <a class="sidebar__link" href="logout.html"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
-    </nav>
-    <div class="sidebar__footer">Raise It v1.0 <span>&middot; Team CodeHexa</span></div>
-  </aside>
-  <div class="sidebar__overlay"></div>
+            <div class="sidebar__brand-text">
+                <span class="sidebar__brand-name">Raise It</span>
+                <span class="sidebar__brand-tag">Village Grievance Portal</span>
+            </div>
+        </div>
 
-  <!-- ============ TOPBAR ============ -->
-  <header class="topbar">
-    <div class="topbar__left">
-      <button class="topbar__menu-btn" aria-label="Toggle navigation" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <div>
-        <div class="topbar__title">Complaints</div>
-        <div class="topbar__subtitle">  </div>
-      </div>
-    </div>
-    <div class="topbar__right">
-      
-      <a href="profile.html" aria-label="My profile">
-        <img class="topbar__avatar" src="images/officer-avatar.svg" alt="Officer profile picture">
-      </a>
-    </div>
-  </header>
+        <nav class="sidebar__nav">
 
-  <!-- ============ MAIN ============ -->
+            <a class="sidebar__link" href="dashboard.html">
+                <i class="fa-solid fa-grid-2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="sidebar__link active" href="complaint-details.html">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>All Complaints</span>
+            </a>
+
+            <a class="sidebar__link" href="profile.html">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a class="sidebar__link" href="settings.html">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Settings</span>
+            </a>
+
+            <a class="sidebar__link" href="help.html">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Help & Support</span>
+            </a>
+
+            <a class="sidebar__link" href="logout.html">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar__footer">
+            Raise It v1.0 <span>· Team CodeHexa</span>
+        </div>
+
+    </aside>
+
+    <div class="sidebar__overlay"></div>
 
 
+    <!-- TOPBAR -->
+    <header class="topbar">
 
-    <!-- ONLY COMPLAINT CONTENT -->
-    <main class="complaints-content">
+        <div class="topbar__left">
 
-        <div class="complaints-heading">
+            <button class="topbar__menu-btn"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
             <div>
-                <h1> My Complaints</h1>
+                <div class="topbar__title">All Complaints</div>
+                <div class="topbar__subtitle">Government Official Portal</div>
+            </div>
+
+        </div>
+
+        <div class="topbar__right">
+
+            <a href="choose.html"
+               class="icon-btn"
+               aria-label="Main portal"
+               title="Main Portal">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="profile.html"
+               aria-label="My profile"
+               title="My Profile">
+                <img class="topbar__avatar"
+                     src="images/officer-avatar.svg"
+                     alt="Officer profile">
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="od-breadcrumb">
+            Raise It <i class="fa-solid fa-angle-right"></i>
+            <span>All Complaints</span>
+        </div>
+
+        <section class="complaints-heading">
+
+            <div>
+                <h1>All Complaints</h1>
                 <p>Manage citizen complaints</p>
             </div>
 
@@ -83,177 +454,137 @@
                 <strong>0</strong>
                 <span>Total</span>
             </div>
-        </div>
+
+        </section>
+
 
         <!-- DYNAMIC COMPLAINTS -->
-
         <div id="complaintsContainer">
-
             <p>Loading complaints...</p>
-
-        </div>
-       
-    <!-- ==================================================
-     UPDATE STATUS MODAL
-     ================================================== -->
-
-<div id="statusModal" class="status-modal">
-
-    <div class="status-modal-content">
-
-        <button
-            type="button"
-            class="modal-close"
-            onclick="closeStatusModal()"
-        >
-            &times;
-        </button>
-
-        <h2>Update Complaint Status</h2>
-
-        <p id="modalComplaintId" class="modal-complaint-id">
-            Complaint
-        </p>
-
-        <!-- Proof upload -->
-
-        <div class="proof-upload-section">
-
-            <label for="proofInput">
-                Upload Proof Picture
-            </label>
-
-            <p class="proof-help">
-                Upload a picture showing the completed work.
-            </p>
-
-            <label
-                for="proofInput"
-                class="proof-upload-box"
-            >
-                <i class="fa-solid fa-cloud-arrow-up"></i>
-
-                <span>
-                    Click to upload proof
-                </span>
-
-                <small>
-                    Image only · Maximum 5 MB
-                </small>
-            </label>
-
-            <input
-                type="file"
-                id="proofInput"
-                accept="image/*"
-                onchange="handleProofUpload(event)"
-                hidden
-            >
-
-            <img
-                id="proofPreview"
-                class="proof-preview"
-                alt="Proof preview"
-            >
-
         </div>
 
-        <!-- Status buttons -->
 
-        <div class="status-options">
+        <!-- UPDATE STATUS MODAL -->
+        <div id="statusModal" class="status-modal">
 
-            <button
-                type="button"
-                class="status-option processing-option"
-                onclick="submitStatusUpdate('In Progress')"
-            >
-                <i class="fa-solid fa-spinner"></i>
-                Processing
-            </button>
+            <div class="status-modal-content">
 
-            <button
-                type="button"
-                class="status-option resolved-option"
-                onclick="submitStatusUpdate('Resolved')"
-            >
-                <i class="fa-solid fa-circle-check"></i>
-                Resolved
-            </button>
+                <button type="button"
+                        class="modal-close"
+                        onclick="closeStatusModal()">
+                    &times;
+                </button>
+
+                <h2>Update Complaint Status</h2>
+
+                <p id="modalComplaintId" class="modal-complaint-id">
+                    Complaint
+                </p>
+
+                <div class="proof-upload-section">
+
+                    <label for="proofInput">
+                        Upload Proof Picture
+                    </label>
+
+                    <p class="proof-help">
+                        Upload a picture showing the completed work.
+                    </p>
+
+                    <label for="proofInput" class="proof-upload-box">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Click to upload proof</span>
+                        <small>Image only · Maximum 5 MB</small>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="proofInput"
+                        accept="image/*"
+                        onchange="handleProofUpload(event)"
+                        hidden
+                    >
+
+                    <img
+                        id="proofPreview"
+                        class="proof-preview"
+                        alt="Proof preview"
+                    >
+
+                </div>
+
+                <div class="status-options">
+
+                    <button
+                        type="button"
+                        class="status-option processing-option"
+                        onclick="submitStatusUpdate('In Progress')">
+                        <i class="fa-solid fa-spinner"></i>
+                        Processing
+                    </button>
+
+                    <button
+                        type="button"
+                        class="status-option resolved-option"
+                        onclick="submitStatusUpdate('Resolved')">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Resolved
+                    </button>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="cancel-modal-btn"
+                    onclick="closeStatusModal()">
+                    Cancel
+                </button>
+
+            </div>
 
         </div>
 
-        <button
-            type="button"
-            class="cancel-modal-btn"
-            onclick="closeStatusModal()"
-        >
-            Cancel
-        </button>
 
-    </div>
+        <!-- VIEW OFFICIAL PROOF MODAL -->
+        <div id="proofModal" class="status-modal">
 
-</div>
+            <div class="proof-modal-content">
 
+                <button
+                    type="button"
+                    class="modal-close"
+                    onclick="closeProofModal()">
+                    &times;
+                </button>
 
-<!-- ==================================================
-     PROOF VIEW MODAL
-     ================================================== -->
+                <h2>Official Proof</h2>
 
-<div id="proofModal" class="status-modal">
+                <img
+                    id="proofModalImage"
+                    src=""
+                    alt="Official uploaded proof"
+                >
 
-    <div class="proof-modal-content">
+            </div>
 
-        <button
-            type="button"
-            class="modal-close"
-            onclick="closeProofModal()"
-        >
-            &times;
-        </button>
-
-        <h2>Official Proof</h2>
-
-        <img
-            id="proofModalImage"
-            src=""
-            alt="Official uploaded proof"
-        >
-
-    </div>
-
-</div>    
+        </div>
 
     </main>
 
 
-    <script src="official-complaints.js"></script>
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        &copy; 2026 Raise It
+        <i class="fa-solid fa-leaf"></i>
+        Developed by Team CodeHexa
+    </footer>
 
-</body>
-</html>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="app-footer">
-    <span>&copy; 2026 Raise It <i class="fa-solid fa-leaf"></i> Developed by Team CodeHexa</span>
-  </footer>
 </div>
 
+
+<!-- JAVASCRIPT -->
+<script src="official-complaints.js"></script>
 <script src="js/main.js"></script>
-<style>
-  .quick-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1.25rem;
-  }
-  .quick-card { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
-  .quick-card__icon {
-    width: 52px; height: 52px; border-radius: var(--radius-md);
-    background: var(--color-primary-light); color: var(--color-primary-dark);
-    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
-    margin-bottom: 0.4rem; transition: background var(--transition-fast), color var(--transition-fast);
-  }
-  .quick-card:hover .quick-card__icon { background: var(--color-primary); color: var(--color-white); }
-  .quick-card h3 { font-size: 1.05rem; color: var(--color-text); }
-  .quick-card p { font-size: 0.86rem; color: var(--color-text-muted); }
-</style>
+
 </body>
 </html>

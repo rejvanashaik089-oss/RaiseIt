@@ -1,1231 +1,2068 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta charset="UTF-8">
+<title>Official Profile | Raise It</title>
+<meta name="description" content="Government official profile - Raise It">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <title>Official Profile | Raise It</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/profile.css">
 
-    <meta name="description"
-          content="Government official profile - Raise It">
+<style>
+:root {
+    --od-primary: #176b4d;
+    --od-primary-dark: #104c38;
+    --od-primary-light: #e9f5ef;
+    --od-navy: #172b3a;
+    --od-text: #253746;
+    --od-muted: #81909b;
+    --od-bg: #f4f7f6;
+    --od-white: #ffffff;
+    --od-border: #e8eeeb;
+    --od-shadow: 0 12px 35px rgba(28,55,44,.07);
 
-    <!-- Google Font -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+    /* Profile theme variables */
+    --pv-primary: #176b4d;
+    --pv-primary-dark: #104c38;
+    --pv-primary-light: #e9f5ef;
+    --pv-navy: #172b3a;
+    --pv-text: #253746;
+    --pv-muted: #81909b;
+    --pv-bg: #f4f7f6;
+    --pv-white: #ffffff;
+    --pv-border: #e8eeeb;
+    --pv-shadow: 0 12px 35px rgba(28,55,44,.07);
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
+* {
+    box-sizing: border-box;
+}
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+body {
+    margin: 0;
+    background: var(--od-bg);
+    color: var(--od-text);
+    font-family: 'DM Sans', sans-serif;
+}
 
-    <!-- Main CSS -->
-    <link rel="stylesheet"
-          href="css/style.css">
+.app-shell {
+    min-height: 100vh;
+    background: var(--od-bg);
+}
 
-    <!-- Profile CSS -->
-    <link rel="stylesheet"
-          href="css/profile.css">
+/* SIDEBAR */
 
+.sidebar {
+    width: 260px;
+    background: #142b25;
+    color: #fff;
+    border-right: none;
+    box-shadow: 5px 0 25px rgba(15,40,30,.08);
+}
 
+.sidebar__brand {
+    padding: 27px 22px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
 
+.sidebar__brand img {
+    width: 43px;
+    height: 48px;
+    object-fit: contain;
+    background: #fff;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.sidebar__brand-name {
+    display: block;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.sidebar__brand-tag {
+    display: block;
+    margin-top: 3px;
+    color: #a9c8b9;
+    font-size: 10px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.sidebar__nav {
+    padding: 30px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar__link {
+    min-height: 49px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #b7c9c1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.sidebar__link i {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.sidebar__link:hover,
+.sidebar__link.active {
+    color: #fff;
+    background: #216849;
+}
+
+.sidebar__link.active {
+    box-shadow: inset 3px 0 #8ed5ae;
+}
+
+.sidebar__link:last-child {
+    margin-top: 18px;
+    color: #f0a6a6;
+}
+
+.sidebar__link:last-child:hover {
+    background: rgba(220,70,70,.15);
+}
+
+.sidebar__footer {
+    padding: 18px 20px;
+    color: #9bb4a8;
+    font-size: 11px;
+    border-top: 1px solid rgba(255,255,255,.09);
+}
+
+/* TOPBAR */
+
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--pv-border);
+    box-shadow: 0 3px 15px rgba(0,0,0,.025);
+}
+
+.topbar__title {
+    color: var(--pv-navy);
+    font-weight: 800;
+}
+
+.topbar__subtitle {
+    color: var(--pv-muted);
+}
+
+.topbar__avatar {
+    border: 2px solid #e4eee8;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 34px 40px 50px;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    color: var(--pv-navy);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+}
+
+.page-header p {
+    color: var(--pv-muted);
+}
+
+.app-footer {
+    background: #fff;
+    border-top: 1px solid var(--pv-border);
+    color: #8b9992;
+}
+
+/* PROFILE HERO */
+
+.pv-profile-v2 {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.pv-hero-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--pv-border);
+    border-radius: 20px;
+    box-shadow: var(--pv-shadow);
+}
+
+.pv-hero-cover {
+    height: 95px;
+    position: relative;
+    overflow: hidden;
+    padding: 25px 30px;
+    background: linear-gradient(115deg,#123f32 0%,#176b4d 58%,#25845c 100%);
+}
+
+.pv-account-label {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    color: #d8f4e5;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pv-cover-orbit {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pv-cover-orbit-one {
+    width: 340px;
+    height: 340px;
+    right: 8%;
+    top: -190px;
+}
+
+.pv-cover-orbit-two {
+    width: 260px;
+    height: 260px;
+    right: -50px;
+    bottom: -170px;
+}
+
+.pv-hero-body {
+    padding: 0 32px 28px;
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    gap: 25px;
+}
+
+.pv-avatar-wrap {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin-top: -48px;
+    flex-shrink: 0;
+}
+
+.pv-avatar {
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: var(--pv-primary-light);
+    box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
+
+.pv-camera-btn {
+    position: absolute;
+    right: 1px;
+    bottom: 4px;
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--pv-primary);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.pv-camera-btn:hover {
+    background: var(--pv-primary-dark);
+    transform: scale(1.06);
+}
+
+.pv-identity {
+    min-width: 0;
+    padding-top: 12px;
+}
+
+.pv-active-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+    padding: 6px 11px;
+    color: var(--pv-primary);
+    background: var(--pv-primary-light);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pv-identity h2 {
+    margin: 0;
+    color: var(--pv-navy);
+    font-size: 25px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.pv-identity > p {
+    margin: 5px 0 14px;
+    color: var(--pv-muted);
+    font-size: 13px;
+}
+
+.pv-quick-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.pv-quick-info span {
+    color: var(--pv-muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.pv-quick-info i {
+    margin-right: 5px;
+    color: var(--pv-primary);
+}
+
+.pv-quick-info b {
+    font-weight: 700;
+    color: var(--pv-text);
+}
+
+.pv-profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 155px;
+    transform: translateY(15px);
+}
+
+.pv-btn {
+    min-height: 41px;
+    padding: 10px 14px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pv-btn-primary {
+    color: #fff;
+    background: var(--pv-primary);
+    border: 1px solid var(--pv-primary);
+}
+
+.pv-btn-primary:hover {
+    background: var(--pv-primary-dark);
+    transform: translateY(-2px);
+}
+
+.pv-btn-outline {
+    color: var(--pv-primary);
+    background: #fff;
+    border: 1px solid #cfe5d8;
+}
+
+.pv-btn-outline:hover {
+    background: var(--pv-primary-light);
+}
+
+.pv-btn-ghost {
+    color: #60746a;
+    background: #f7faf8;
+    border: 1px solid var(--pv-border);
+}
+
+.pv-btn-ghost:hover {
+    color: var(--pv-primary);
+    border-color: #b8d9c6;
+}
+
+/* ACCOUNT DETAILS */
+
+.pv-details-section {
+    margin-top: 31px;
+}
+
+.pv-section-heading {
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pv-eyebrow {
+    color: var(--pv-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.pv-section-heading h2 {
+    margin: 5px 0;
+    color: var(--pv-navy);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.pv-section-heading p {
+    margin: 0;
+    color: var(--pv-muted);
+    font-size: 12px;
+}
+
+.pv-heading-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    color: var(--pv-primary);
+    background: var(--pv-primary-light);
+    border-radius: 13px;
+    font-size: 18px;
+}
+
+.pv-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.pv-info-card {
+    min-width: 0;
+    min-height: 92px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff;
+    border: 1px solid var(--pv-border);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(30,60,45,.025);
+    transition: .25s ease;
+}
+
+.pv-info-card:hover {
+    transform: translateY(-3px);
+    border-color: #b8d9c6;
+    box-shadow: var(--pv-shadow);
+}
+
+.pv-info-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--pv-primary);
+    background: var(--pv-primary-light);
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.pv-info-card > div {
+    min-width: 0;
+}
+
+.pv-info-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--pv-muted);
+    font-size: 11px;
+}
+
+.pv-info-card strong {
+    display: block;
+    color: var(--pv-navy);
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.pv-info-card .pv-status {
+    color: var(--pv-primary);
+}
+
+.pv-status i {
+    font-size: 9px;
+    margin-right: 5px;
+}
+
+/* SECURITY */
+
+.pv-security-card {
+    margin-top: 22px;
+    padding: 20px 23px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: #f0f7f2;
+    border: 1px solid #dcece1;
+    border-radius: 15px;
+}
+
+.pv-security-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--pv-primary);
+    background: #fff;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.pv-security-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.pv-security-copy h3 {
+    margin: 0 0 5px;
+    color: var(--pv-primary-dark);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.pv-security-copy p {
+    margin: 0;
+    color: #668174;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pv-security-note {
+    padding: 9px 12px;
+    color: var(--pv-primary);
+    background: #fff;
+    border: 1px solid #dcece1;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* PHOTO DIALOGS */
+
+.profile-photo-options,
+.profile-webcam-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,25,19,.68);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.profile-photo-options[hidden],
+.profile-webcam-modal[hidden] {
+    display: none;
+}
+
+.profile-photo-options__box,
+.profile-webcam-modal__box {
+    width: min(460px,100%);
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    text-align: center;
+}
+
+.profile-photo-options__box h3,
+.profile-webcam-modal__box h3 {
+    margin: 0 0 8px;
+    color: var(--pv-navy);
+    font-family: 'Manrope', sans-serif;
+}
+
+.profile-photo-options__box p {
+    margin: 0 0 20px;
+    color: var(--pv-muted);
+}
+
+.profile-photo-options__buttons {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.profile-photo-option {
+    min-height: 90px;
+    border: 1px solid var(--pv-border);
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font: inherit;
+    transition: .2s ease;
+}
+
+.profile-photo-option i {
+    font-size: 25px;
+    color: var(--pv-primary);
+}
+
+.profile-photo-option:hover {
+    transform: translateY(-2px);
+    border-color: #b8d9c6;
+    box-shadow: var(--pv-shadow);
+}
+
+.profile-photo-remove {
+    color: #c0392b;
+}
+
+.profile-photo-remove i {
+    color: #c0392b;
+}
+
+.profile-photo-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #eef4f0;
+    color: var(--pv-primary);
+    cursor: pointer;
+}
+
+#profileWebcamVideo {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #111;
+    margin: 15px 0 18px;
+}
+
+.profile-webcam-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* PASSWORD INPUTS */
+
+.password-input-wrap {
+    position: relative;
+}
+
+.password-input-wrap .form-control {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.password-eye-btn {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #81909b;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 6px;
+}
+
+.password-eye-btn:hover {
+    color: var(--pv-primary);
+}
+
+.password-rules {
+    margin: 12px 0 5px;
+    padding: 13px 15px;
+    background: #f5f9f6;
+    border: 1px solid #e2eee6;
+    border-radius: 10px;
+}
+
+.password-rules p {
+    margin: 0 0 9px;
+    color: var(--pv-navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.password-rules ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+}
+
+.password-rules li {
+    font-size: 11px;
+    color: #81909b;
+}
+
+.password-rules li i {
+    width: 16px;
+    color: #aab6af;
+}
+
+.password-rules li.valid {
+    color: var(--pv-primary);
+}
+
+.password-rules li.valid i {
+    color: var(--pv-primary);
+}
+
+.password-match-message {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.password-match-message.valid {
+    color: var(--pv-primary);
+}
+
+.password-match-message.invalid {
+    color: #c0392b;
+}
+
+.form-control:focus {
+    border-color: var(--pv-primary) !important;
+    box-shadow: 0 0 0 3px rgba(23,107,77,.10) !important;
+    outline: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .pv-hero-body {
+        grid-template-columns: auto minmax(0,1fr);
+    }
+
+    .pv-profile-actions {
+        grid-column: 1/-1;
+        flex-direction: row;
+        transform: none;
+    }
+
+    .pv-profile-actions .pv-btn {
+        flex: 1;
+    }
+}
+
+@media(max-width:700px) {
+    .main-content {
+        padding: 23px 17px 35px;
+    }
+
+    .topbar {
+        padding: 0 17px;
+    }
+
+    .pv-hero-body {
+        padding: 0 20px 23px;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .pv-avatar-wrap {
+        margin-top: -48px;
+    }
+
+    .pv-identity {
+        padding-top: 0;
+    }
+
+    .pv-identity h2 {
+        font-size: 21px;
+    }
+
+    .pv-quick-info {
+        justify-content: center;
+    }
+
+    .pv-profile-actions {
+        width: 100%;
+        grid-column: auto;
+        flex-direction: column;
+    }
+
+    .pv-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pv-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .pv-security-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .pv-security-copy {
+        flex-basis: calc(100% - 65px);
+    }
+
+    .pv-security-note {
+        width: 100%;
+        text-align: center;
+    }
+
+    .topbar__subtitle {
+        font-size: 10px;
+    }
+}
+
+@media(max-width:420px) {
+    .main-content {
+        padding: 20px 12px 30px;
+    }
+
+    .pv-hero-cover {
+        height: 95px;
+        padding: 20px;
+    }
+
+    .pv-hero-body {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .pv-avatar-wrap,
+    .pv-avatar {
+        width: 96px;
+        height: 96px;
+    }
+
+    .pv-quick-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .pv-info-card {
+        padding: 15px;
+    }
+
+    .pv-section-heading p {
+        font-size: 11px;
+    }
+
+    .password-rules ul {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
-
 
 <body>
 
-
 <div class="app-shell">
 
-
-    <!-- =====================================================
-         SIDEBAR
-    ====================================================== -->
-
-    <aside class="sidebar"
-           aria-label="Primary navigation">
-
-
-        <!-- BRAND -->
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary navigation">
 
         <div class="sidebar__brand">
-
-            <img src="images/gov-logo.svg"
-                 alt="Government of India emblem">
+            <img src="images/gov-logo.svg" alt="Government of India emblem">
 
             <div class="sidebar__brand-text">
-
-                <span class="sidebar__brand-name">
-                    Raise It
-                </span>
-
-                <span class="sidebar__brand-tag">
-                    Village Grievance Portal
-                </span>
-
+                <span class="sidebar__brand-name">Raise It</span>
+                <span class="sidebar__brand-tag">Village Grievance Portal</span>
             </div>
-
         </div>
-
-
-        <!-- NAVIGATION -->
 
         <nav class="sidebar__nav">
 
-
-            <a class="sidebar__link"
-               href="dashboard.html">
-
+            <a class="sidebar__link" href="dashboard.html">
                 <i class="fa-solid fa-gauge-high"></i>
-
-                <span>
-                    Dashboard
-                </span>
-
+                <span>Dashboard</span>
             </a>
 
-
-            <a class="sidebar__link active"
-               href="profile.html">
-
+            <a class="sidebar__link active" href="profile.html">
                 <i class="fa-solid fa-id-badge"></i>
-
-                <span>
-                    My Profile
-                </span>
-
+                <span>My Profile</span>
             </a>
 
-
-            <a class="sidebar__link"
-               href="complaint-details.html">
-
+            <a class="sidebar__link" href="complaint-details.html">
                 <i class="fa-solid fa-clipboard-list"></i>
-
-                <span>
-                    All Complaints
-                </span>
-
+                <span>All Complaints</span>
             </a>
 
-
-             
-
-
-            <a class="sidebar__link"
-               href="settings.html">
-
+            <a class="sidebar__link" href="settings.html">
                 <i class="fa-solid fa-gear"></i>
-
-                <span>
-                    Settings
-                </span>
-
+                <span>Settings</span>
             </a>
 
-
-            <a class="sidebar__link"
-               href="help.html">
-
+            <a class="sidebar__link" href="help.html">
                 <i class="fa-solid fa-circle-info"></i>
-
-                <span>
-                    Help / About
-                </span>
-
+                <span>Help / About</span>
             </a>
 
-
-            <a class="sidebar__link"
-               href="logout.html">
-
+            <a class="sidebar__link" href="logout.html">
                 <i class="fa-solid fa-right-from-bracket"></i>
-
-                <span>
-                    Logout
-                </span>
-
+                <span>Logout</span>
             </a>
-
 
         </nav>
 
-
         <div class="sidebar__footer">
-
             Raise It v1.0
-
-            <span>
-                &middot; Team CodeHexa
-            </span>
-
+            <span>&middot; Team CodeHexa</span>
         </div>
-
 
     </aside>
 
-
     <div class="sidebar__overlay"></div>
 
-
-
-    <!-- =====================================================
-         TOPBAR
-    ====================================================== -->
-
+    <!-- TOPBAR -->
     <header class="topbar">
 
-
         <div class="topbar__left">
-
 
             <button class="topbar__menu-btn"
                     aria-label="Toggle navigation"
                     aria-expanded="false">
 
                 <i class="fa-solid fa-bars"></i>
-
             </button>
 
-
             <div>
-
-                <div class="topbar__title">
-
-                    Official Profile
-
-                </div>
-
-
+                <div class="topbar__title">Official Profile</div>
                 <div class="topbar__subtitle">
-
                     Your government account details
-
                 </div>
-
             </div>
 
-
         </div>
-
-
 
         <div class="topbar__right">
-
-
-            
-
-           <a href="profile.html" aria-label="My profile">
-        <img class="topbar__avatar" src="images/officer-avatar.svg" alt="Officer profile picture">
-      </a>
-
+            <a href="profile.html" aria-label="My profile">
+                <img class="topbar__avatar"
+                     src="images/officer-avatar.svg"
+                     alt="Officer profile picture">
+            </a>
         </div>
-
 
     </header>
 
-
-
-    <!-- =====================================================
-         MAIN CONTENT
-    ====================================================== -->
-
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-
-        <!-- PAGE HEADER -->
-
         <div class="page-header fade-in">
-
-            <h1>
-                Government Official Profile
-            </h1>
-
-            <p>
-                View your registered government account details.
-            </p>
-
+            <h1>Government Official Profile</h1>
+            <p>View your registered government account details.</p>
         </div>
 
+        <div class="pv-profile-v2">
 
+            <!-- PROFILE SUMMARY -->
+            <section class="pv-hero-card fade-in">
 
-        <!-- PROFILE LAYOUT -->
+                <div class="pv-hero-cover">
 
-        <div class="profile-layout">
+                    <span class="pv-account-label">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        VERIFIED GOVERNMENT ACCOUNT
+                    </span>
 
+                    <span class="pv-cover-orbit pv-cover-orbit-one"></span>
+                    <span class="pv-cover-orbit pv-cover-orbit-two"></span>
 
-            <!-- =================================================
-                 PROFILE SUMMARY
-            ================================================== -->
+                </div>
 
-            <section class="card profile-card fade-in"
-                     aria-labelledby="profile-name">
+                <div class="pv-hero-body">
 
+                    <div class="pv-avatar-wrap">
 
-                <div class="profile-card__cover"></div>
+                        <img id="profileImage"
+                             src="images/officer-avatar.svg"
+                             alt="Government official"
+                             class="pv-avatar">
 
+                        <button type="button"
+                                class="pv-camera-btn"
+                                id="changeProfilePhotoBtn"
+                                aria-label="Change profile photo">
 
-                <div class="profile-card__body">
+                            <i class="fa-solid fa-camera"></i>
 
+                        </button>
 
-                    <!-- AVATAR -->
-
-                    <div class="profile-card__avatar-wrap">
-<img id="profileImage"
-     src="images/officer-avatar.svg"
-     alt="Government official"
-     class="profile-card__avatar">
-
-<button type="button"
-        class="profile-photo-edit"
-        id="changeProfilePhotoBtn"
-        aria-label="Change profile photo">
-    <i class="fa-solid fa-camera"></i>
-</button>
-
-<input type="file"
-       id="profilePhotoInput"
-       accept="image/*"
-       hidden>
-       <div class="camera-modal" id="cameraModal" hidden>
-    <div class="camera-box">
-
-        <button type="button"
-                class="camera-close"
-                id="closeCameraBtn">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <h3>Take Profile Photo</h3>
-
-        <video id="cameraVideo"
-               autoplay
-               playsinline></video>
-
-        <canvas id="cameraCanvas" hidden></canvas>
-
-        <div class="camera-actions">
-
-            <button type="button"
-                    class="btn btn-primary"
-                    id="capturePhotoBtn">
-                <i class="fa-solid fa-camera"></i>
-                Capture Photo
-            </button>
-            
-
-            <button type="button"
-                    class="btn btn-ghost"
-                    id="cancelCameraBtn">
-                Cancel
-            </button>
-
-        </div>
-
-    </div>
-</div>
-
-                        <span class="profile-card__status"
-                              title="Active">
-
-                            <i class="fa-solid fa-circle"></i>
-
-                        </span>
+                        <input type="file"
+                               id="profilePhotoInput"
+                               accept="image/*"
+                               hidden>
 
                     </div>
 
+                    <div class="pv-identity">
 
+                        <span class="pv-active-badge">
+                            <i class="fa-solid fa-circle-check"></i>
+                            ACTIVE ACCOUNT
+                        </span>
 
-                    <!-- NAME -->
+                        <h2 id="profile-name">Loading...</h2>
 
-                    <h2 id="profile-name">
-                        Loading...
-                    </h2>
+                        <p id="profile-role">Loading...</p>
 
+                        <div class="pv-quick-info">
 
-                    <!-- DESIGNATION -->
+                            <span>
+                                <i class="fa-solid fa-id-badge"></i>
+                                Official ID:
+                                <b id="profile-official-id">-</b>
+                            </span>
 
-                    <p class="profile-card__role"
-                       id="profile-role">
+                            <span>
+                                <i class="fa-solid fa-building-columns"></i>
+                                <b id="profile-department">-</b>
+                            </span>
 
-                        Loading...
-
-                    </p>
-
-
-                    <!-- STATUS -->
-
-                    <span class="badge badge-success">
-
-                        <i class="fa-solid fa-circle-check"></i>
-
-                        Active
-
-                    </span>
-
-
-
-                    <!-- BASIC INFORMATION -->
-
-                    <dl class="profile-card__meta">
-
-
-                        <div>
-
-                            <dt>
-                                Official ID
-                            </dt>
-
-                            <dd id="profile-official-id">
-                                -
-                            </dd>
+                            <span>
+                                <i class="fa-solid fa-calendar-days"></i>
+                                Joined:
+                                <b id="profile-joined">-</b>
+                            </span>
 
                         </div>
 
+                    </div>
 
-                        <div>
+                    <div class="pv-profile-actions">
 
-                            <dt>
-                                Department
-                            </dt>
-
-                            <dd id="profile-department">
-                                -
-                            </dd>
-
-                        </div>
-
-
-                        <div>
-
-                            <dt>
-                                Joined
-                            </dt>
-
-                            <dd id="profile-joined">
-                                -
-                            </dd>
-
-                        </div>
-
-
-                    </dl>
-
-
-
-                    <!-- ACTIONS -->
-
-                    <div class="profile-card__actions">
-
-
-                        <button class="btn btn-primary btn-block"
+                        <button class="pv-btn pv-btn-primary"
                                 id="editProfileBtn"
                                 type="button">
 
                             <i class="fa-solid fa-pen"></i>
-
                             Edit Profile
 
                         </button>
 
-
-
-                        <button class="btn btn-outline btn-block"
+                        <button class="pv-btn pv-btn-outline"
                                 id="changePasswordBtn"
                                 type="button">
 
                             <i class="fa-solid fa-lock"></i>
-
                             Change Password
 
                         </button>
 
-
-
-                        <a class="btn btn-ghost btn-block"
+                        <a class="pv-btn pv-btn-ghost"
                            href="dashboard.html">
 
                             <i class="fa-solid fa-arrow-left"></i>
-
                             Back to Dashboard
 
                         </a>
 
-
                     </div>
-
 
                 </div>
 
-
             </section>
 
+            <!-- ACCOUNT DETAILS -->
+            <section class="pv-details-section fade-in">
 
+                <div class="pv-section-heading">
 
-            <!-- =================================================
-                 ACCOUNT DETAILS
-            ================================================== -->
+                    <div>
+                        <span class="pv-eyebrow">PERSONAL INFORMATION</span>
+                        <h2>Account Details</h2>
+                        <p>Your registered government account information.</p>
+                    </div>
 
-            <section class="card detail-card fade-in"
-                     aria-label="Detailed officer information">
+                    <span class="pv-heading-icon">
+                        <i class="fa-solid fa-address-card"></i>
+                    </span>
 
+                </div>
 
-                <h3 class="detail-card__title">
+                <div class="pv-details-grid">
 
-                    <i class="fa-solid fa-address-card"></i>
-
-                    Account Details
-
-                </h3>
-
-
-
-                <div class="detail-grid">
-
-
-                    <!-- OFFICIAL ID -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-id-badge"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Official ID
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-official-id">
-
-                                -
-
-                            </span>
-
+                            <span class="pv-info-label">Official ID</span>
+                            <strong id="detail-official-id">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- DEPARTMENT -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-building-columns"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Department
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-department">
-
-                                -
-
-                            </span>
-
+                            <span class="pv-info-label">Department</span>
+                            <strong id="detail-department">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- DESIGNATION -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-briefcase"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Designation
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-designation">
-
-                                -
-
-                            </span>
-
+                            <span class="pv-info-label">Designation</span>
+                            <strong id="detail-designation">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- EMAIL -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-envelope"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Email
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-email">
-
-                                
-
-                            </span>
-
+                            <span class="pv-info-label">Email Address</span>
+                            <strong id="detail-email">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- MOBILE -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-phone"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Phone Number
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-mobile">
-
-                                -
-
-                            </span>
-
+                            <span class="pv-info-label">Phone Number</span>
+                            <strong id="detail-mobile">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- DISTRICT -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-location-dot"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                District
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-district">
-
-                                -
-
-                            </span>
-
+                            <span class="pv-info-label">District</span>
+                            <strong id="detail-district">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- MANDAL -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-map"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Mandal
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-mandal">
-
-                                -
-
-                            </span>
-
+                            <span class="pv-info-label">Mandal</span>
+                            <strong id="detail-mandal">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- VILLAGE -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-house"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Village / Gram Panchayat
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-village">
-
-                                -
-
-                            </span>
-
+                            <span class="pv-info-label">Village / Gram Panchayat</span>
+                            <strong id="detail-village">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- JOINED DATE -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-calendar-day"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Joined Date
-                            </span>
-
-                            <span class="detail-item__value"
-                                  id="detail-joined">
-
-                                -
-
-                            </span>
-
+                            <span class="pv-info-label">Joined Date</span>
+                            <strong id="detail-joined">-</strong>
                         </div>
-
                     </div>
 
-
-
-                    <!-- STATUS -->
-
-                    <div class="detail-item">
-
-                        <span class="detail-item__icon">
-
+                    <div class="pv-info-card">
+                        <span class="pv-info-icon">
                             <i class="fa-solid fa-circle-check"></i>
-
                         </span>
-
                         <div>
-
-                            <span class="detail-item__label">
-                                Profile Status
-                            </span>
-
-                            <span class="detail-item__value">
-
-                                <span class="badge badge-success">
-                                    Active
-                                </span>
-
-                            </span>
-
+                            <span class="pv-info-label">Profile Status</span>
+                            <strong class="pv-status">
+                                <i class="fa-solid fa-circle"></i>
+                                Active
+                            </strong>
                         </div>
-
                     </div>
-
 
                 </div>
 
-
             </section>
 
+            <!-- SECURITY CARD -->
+            <section class="pv-security-card">
+
+                <span class="pv-security-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </span>
+
+                <div class="pv-security-copy">
+                    <h3>Your Account Security Matters</h3>
+                    <p>
+                        Keep your account information up to date.
+                        Use a strong password and never share your
+                        login credentials with anyone.
+                    </p>
+                </div>
+
+                <span class="pv-security-note">
+                    <i class="fa-solid fa-lock"></i>
+                    Secure Account
+                </span>
+
+            </section>
 
         </div>
 
-
     </main>
 
-
-
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
+    <!-- FOOTER -->
     <footer class="app-footer">
-
         <span>
-
             &copy; 2026 Raise It
-
             <i class="fa-solid fa-leaf"></i>
-
             Developed by Team CodeHexa
-
         </span>
-
     </footer>
-
 
 </div>
 
-
-
-<!-- =====================================================
-     EDIT PROFILE MODAL
-====================================================== -->
-
+<!-- EDIT PROFILE MODAL -->
 <div class="modal-overlay"
      id="editProfileModal"
      role="dialog"
      aria-modal="true"
      hidden>
 
-
     <div class="modal">
 
-
         <div class="modal__header">
-
             <h3>
-
                 <i class="fa-solid fa-pen"></i>
-
                 Edit Profile
-
             </h3>
-
 
             <button class="modal__close"
                     data-close-modal
                     aria-label="Close dialog">
-
                 <i class="fa-solid fa-xmark"></i>
-
             </button>
-
         </div>
 
-
-
-        <form class="modal__body"
-              id="editProfileForm">
-
+        <form class="modal__body" id="editProfileForm">
 
             <div class="form-group">
-
-                <label class="form-label"
-                       for="fullName">
-
-                    Full Name
-
-                </label>
-
-                <input class="form-control"
-                       type="text"
-                       id="fullName"
-                       required>
-
+                <label class="form-label" for="fullName">Full Name</label>
+                <input class="form-control" type="text" id="fullName" required>
             </div>
 
-
-
             <div class="form-group">
-
-                <label class="form-label"
-                       for="email">
-
-                    Email
-
-                </label>
-
-                <input class="form-control"
-                       type="email"
-                       id="email"
-                       readonly>
-
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" type="email" id="email" readonly>
             </div>
 
-
-
             <div class="form-group">
-
-                <label class="form-label"
-                       for="phone">
-
-                    Phone Number
-
-                </label>
-
-                <input class="form-control"
-                       type="tel"
-                       id="phone"
-                       required>
-
+                <label class="form-label" for="phone">Phone Number</label>
+                <input class="form-control" type="tel" id="phone" required>
             </div>
 
-
-
             <div class="form-group">
-
-                <label class="form-label"
-                       for="department">
-
-                    Department
-
-                </label>
-
-                <input class="form-control"
-                       type="text"
-                       id="department"
-                       required>
-
+                <label class="form-label" for="department">Department</label>
+                <input class="form-control" type="text" id="department" required>
             </div>
 
-
-
             <div class="form-group">
-
-                <label class="form-label"
-                       for="designation">
-
-                    Designation
-
-                </label>
-
-                <input class="form-control"
-                       type="text"
-                       id="designation"
-                       required>
-
+                <label class="form-label" for="designation">Designation</label>
+                <input class="form-control" type="text" id="designation" required>
             </div>
 
-
-
             <div class="form-group">
-
-                <label class="form-label"
-                       for="district">
-
-                    District
-
-                </label>
-
-                <input class="form-control"
-                       type="text"
-                       id="district"
-                       required>
-
+                <label class="form-label" for="district">District</label>
+                <input class="form-control" type="text" id="district" required>
             </div>
 
-
-
             <div class="form-group">
-
-                <label class="form-label"
-                       for="mandal">
-
-                    Mandal
-
-                </label>
-
-                <input class="form-control"
-                       type="text"
-                       id="mandal"
-                       required>
-
+                <label class="form-label" for="mandal">Mandal</label>
+                <input class="form-control" type="text" id="mandal" required>
             </div>
 
-
-
             <div class="form-group">
-
-                <label class="form-label"
-                       for="village">
-
+                <label class="form-label" for="village">
                     Village / Gram Panchayat
-
                 </label>
-
-                <input class="form-control"
-                       type="text"
-                       id="village"
-                       required>
-
+                <input class="form-control" type="text" id="village" required>
             </div>
-
-
 
             <div class="modal__actions">
-
-                <button type="button"
-                        class="btn btn-ghost"
-                        data-close-modal>
-
+                <button type="button" class="btn btn-ghost" data-close-modal>
                     Cancel
-
                 </button>
 
-
-                <button type="submit"
-                        class="btn btn-primary">
-
+                <button type="submit" class="btn btn-primary">
                     <i class="fa-solid fa-check"></i>
-
                     Save Changes
-
                 </button>
-
             </div>
 
-
         </form>
-
     </div>
-
 </div>
 
-
-
-<!-- =====================================================
-     CHANGE PASSWORD MODAL
-====================================================== -->
-
+<!-- CHANGE PASSWORD MODAL -->
 <div class="modal-overlay"
      id="changePasswordModal"
      role="dialog"
      aria-modal="true"
      hidden>
 
-
     <div class="modal">
 
-
         <div class="modal__header">
-
             <h3>
-
                 <i class="fa-solid fa-lock"></i>
-
                 Change Password
-
             </h3>
-
 
             <button class="modal__close"
                     data-close-modal
                     aria-label="Close dialog">
-
                 <i class="fa-solid fa-xmark"></i>
-
             </button>
-
         </div>
 
+        <form class="modal__body" id="changePasswordForm">
 
-
-        <form class="modal__body"
-              id="changePasswordForm">
-
-
+            <!-- CURRENT PASSWORD -->
             <div class="form-group">
-
-                <label class="form-label"
-                       for="currentPassword">
-
+                <label class="form-label" for="currentPassword">
                     Current Password
-
                 </label>
 
-                <div class="password-input-wrapper">
-    <input
-        class="form-control"
-        type="password"
-        id="currentPassword"
-        placeholder="Enter current password"
-        required
-    >
+                <div class="password-input-wrap">
+                    <input class="form-control"
+                           type="password"
+                           id="currentPassword"
+                           placeholder="Enter current password"
+                           autocomplete="current-password"
+                           required>
 
-    <button
-        type="button"
-        class="password-toggle"
-        aria-label="Show current password"
-    >
-        <i class="fa-solid fa-eye"></i>
-    </button>
-</div>
+                    <button type="button"
+                            class="password-eye-btn"
+                            data-toggle-password="currentPassword"
+                            aria-label="Show current password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
             </div>
 
-
-
+            <!-- NEW PASSWORD -->
             <div class="form-group">
-
-                <label class="form-label"
-                       for="newPassword">
-
+                <label class="form-label" for="newPassword">
                     New Password
-
                 </label>
 
-                <div class="password-input-wrapper">
-    <input
-        class="form-control"
-        type="password"
-        id="newPassword"
-        placeholder="Enter new password"
-        required
-        minlength="8"
-    >
+                <div class="password-input-wrap">
+                    <input class="form-control"
+                           type="password"
+                           id="newPassword"
+                           placeholder="Enter new password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
 
-    <button
-        type="button"
-        class="password-toggle"
-        aria-label="Show new password"
-    >
-        <i class="fa-solid fa-eye"></i>
-    </button>
-</div>
+                    <button type="button"
+                            class="password-eye-btn"
+                            data-toggle-password="newPassword"
+                            aria-label="Show new password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
 
+                <!-- PASSWORD REQUIREMENTS -->
+                <div class="password-rules">
+
+                    <p>Password must contain:</p>
+
+                    <ul>
+                        <li id="rule-length">
+                            <i class="fa-solid fa-circle"></i>
+                            At least 8 characters
+                        </li>
+
+                        <li id="rule-uppercase">
+                            <i class="fa-solid fa-circle"></i>
+                            One uppercase letter (A-Z)
+                        </li>
+
+                        <li id="rule-lowercase">
+                            <i class="fa-solid fa-circle"></i>
+                            One lowercase letter (a-z)
+                        </li>
+
+                        <li id="rule-number">
+                            <i class="fa-solid fa-circle"></i>
+                            One number (0-9)
+                        </li>
+
+                        <li id="rule-special">
+                            <i class="fa-solid fa-circle"></i>
+                            One special character (!@#$...)
+                        </li>
+                    </ul>
+
+                </div>
             </div>
 
-
-
+            <!-- CONFIRM PASSWORD -->
             <div class="form-group">
-
-                <label class="form-label"
-                       for="confirmPassword">
-
+                <label class="form-label" for="confirmPassword">
                     Confirm New Password
-
                 </label>
 
-                <div class="password-input-wrapper">
-    <input
-        class="form-control"
-        type="password"
-        id="confirmPassword"
-        placeholder="Confirm new password"
-        required
-        minlength="8"
-    >
+                <div class="password-input-wrap">
+                    <input class="form-control"
+                           type="password"
+                           id="confirmPassword"
+                           placeholder="Confirm new password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
 
-    <button
-        type="button"
-        class="password-toggle"
-        aria-label="Show confirm password"
-    >
-        <i class="fa-solid fa-eye"></i>
-    </button>
-</div>
+                    <button type="button"
+                            class="password-eye-btn"
+                            data-toggle-password="confirmPassword"
+                            aria-label="Show confirm password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
 
+                <span id="passwordMatchMessage"
+                      class="password-match-message"
+                      aria-live="polite"></span>
             </div>
 
-
-<div class="password-requirements" id="passwordRequirements">
-    <p id="lengthRule">
-        <i class="fa-solid fa-circle-xmark"></i>
-        At least 8 characters
-    </p>
-    <p id="uppercaseRule">
-        <i class="fa-solid fa-circle-xmark"></i>
-        At least one uppercase letter (A-Z)
-    </p>
-    <p id="lowercaseRule">
-        <i class="fa-solid fa-circle-xmark"></i>
-        At least one lowercase letter (a-z)
-    </p>
-    <p id="numberRule">
-        <i class="fa-solid fa-circle-xmark"></i>
-        At least one number (0-9)
-    </p>
-    <p id="specialRule">
-        <i class="fa-solid fa-circle-xmark"></i>
-        At least one special character (@, #, $, !, etc.)
-    </p>
-</div>
             <div class="modal__actions">
 
                 <button type="button"
                         class="btn btn-ghost"
                         data-close-modal>
-
                     Cancel
-
                 </button>
 
-
-                <button type="submit"
-                        class="btn btn-primary">
-
+                <button type="submit" class="btn btn-primary">
                     <i class="fa-solid fa-check"></i>
-
                     Update Password
-
                 </button>
 
             </div>
 
-
         </form>
-
     </div>
-
 </div>
 
+<!-- PROFILE PHOTO OPTIONS -->
+<div class="profile-photo-options"
+     id="profilePhotoOptions"
+     role="dialog"
+     aria-modal="true"
+     hidden>
 
+    <div class="profile-photo-options__box">
 
-<!-- =====================================================
-     JAVASCRIPT
-====================================================== -->
+        <button type="button"
+                class="profile-photo-modal-close"
+                id="closeProfilePhotoOptions"
+                aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
 
+        <h3>Change Profile Photo</h3>
+        <p>Choose how you want to add your profile photo.</p>
+
+        <div class="profile-photo-options__buttons">
+
+            <button type="button"
+                    class="profile-photo-option"
+                    id="openWebcamBtn">
+                <i class="fa-solid fa-video"></i>
+                <span>Webcam</span>
+            </button>
+
+            <button type="button"
+                    class="profile-photo-option"
+                    id="openPhoneCameraBtn">
+                <i class="fa-solid fa-camera"></i>
+                <span>Phone Camera</span>
+            </button>
+
+            <button type="button"
+                    class="profile-photo-option"
+                    id="openUploadBtn">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Upload File</span>
+            </button>
+
+            <button type="button"
+                    class="profile-photo-option profile-photo-remove"
+                    id="removeProfilePhotoBtn">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Remove Photo</span>
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- FILE INPUTS -->
+<input type="file"
+       id="profileUploadInput"
+       accept="image/*"
+       hidden>
+
+<input type="file"
+       id="profilePhoneCameraInput"
+       accept="image/*"
+       capture="user"
+       hidden>
+
+<!-- WEBCAM MODAL -->
+<div class="profile-webcam-modal"
+     id="profileWebcamModal"
+     role="dialog"
+     aria-modal="true"
+     hidden>
+
+    <div class="profile-webcam-modal__box">
+
+        <button type="button"
+                class="profile-photo-modal-close"
+                id="closeProfileWebcam"
+                aria-label="Close camera">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h3>Take Profile Photo</h3>
+
+        <video id="profileWebcamVideo"
+               autoplay
+               playsinline></video>
+
+        <canvas id="profileWebcamCanvas" hidden></canvas>
+
+        <div class="profile-webcam-actions">
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="captureWebcamPhoto">
+                <i class="fa-solid fa-camera"></i>
+                Capture Photo
+            </button>
+
+            <button type="button"
+                    class="btn btn-ghost"
+                    id="cancelWebcam">
+                Cancel
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- PROFILE PHOTO JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const image = document.getElementById("profileImage");
+    const topAvatar = document.querySelector(".topbar__avatar");
+
+    const defaultPhoto = "images/officer-avatar.svg";
+
+    const photoBtn = document.getElementById("changeProfilePhotoBtn");
+    const options = document.getElementById("profilePhotoOptions");
+
+    const closeOptions =
+        document.getElementById("closeProfilePhotoOptions");
+
+    const uploadInput =
+        document.getElementById("profileUploadInput");
+
+    const phoneInput =
+        document.getElementById("profilePhoneCameraInput");
+
+    const webcamModal =
+        document.getElementById("profileWebcamModal");
+
+    const video =
+        document.getElementById("profileWebcamVideo");
+
+    const canvas =
+        document.getElementById("profileWebcamCanvas");
+
+    const removePhotoBtn =
+        document.getElementById("removeProfilePhotoBtn");
+
+    let stream = null;
+
+    function updatePhoto(src) {
+        if (!src) return;
+
+        image.src = src;
+
+        if (topAvatar) {
+            topAvatar.src = src;
+        }
+
+        try {
+            localStorage.setItem("raiseitProfilePhoto", src);
+        } catch (error) {
+            console.warn("Could not save profile photo locally.", error);
+        }
+    }
+
+    function removePhoto() {
+        image.src = defaultPhoto;
+
+        if (topAvatar) {
+            topAvatar.src = defaultPhoto;
+        }
+
+        localStorage.removeItem("raiseitProfilePhoto");
+        options.hidden = true;
+    }
+
+    const savedPhoto = localStorage.getItem("raiseitProfilePhoto");
+
+    if (savedPhoto) {
+        updatePhoto(savedPhoto);
+    }
+
+    photoBtn.addEventListener("click", () => {
+        options.hidden = false;
+    });
+
+    closeOptions.addEventListener("click", () => {
+        options.hidden = true;
+    });
+
+    removePhotoBtn.addEventListener("click", removePhoto);
+
+    options.addEventListener("click", event => {
+        if (event.target === options) {
+            options.hidden = true;
+        }
+    });
+
+    document.getElementById("openUploadBtn")
+        .addEventListener("click", () => {
+            options.hidden = true;
+            uploadInput.click();
+        });
+
+    document.getElementById("openPhoneCameraBtn")
+        .addEventListener("click", () => {
+            options.hidden = true;
+            phoneInput.click();
+        });
+
+    function handleImageUpload(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image.");
+            event.target.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Please select an image smaller than 5 MB.");
+            event.target.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => updatePhoto(reader.result);
+
+        reader.readAsDataURL(file);
+
+        event.target.value = "";
+    }
+
+    uploadInput.addEventListener("change", handleImageUpload);
+    phoneInput.addEventListener("change", handleImageUpload);
+
+    async function stopWebcam() {
+
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+
+        video.srcObject = null;
+        webcamModal.hidden = true;
+    }
+
+    document.getElementById("openWebcamBtn")
+        .addEventListener("click", async () => {
+
+            options.hidden = true;
+
+            try {
+
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user" },
+                    audio: false
+                });
+
+                video.srcObject = stream;
+                webcamModal.hidden = false;
+
+            } catch (error) {
+
+                alert("Unable to access your camera. Please check camera permissions.");
+
+            }
+        });
+
+    document.getElementById("captureWebcamPhoto")
+        .addEventListener("click", () => {
+
+            if (!video.videoWidth) {
+                alert("Camera is not ready. Please try again.");
+                return;
+            }
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const context = canvas.getContext("2d");
+
+            context.drawImage(video, 0, 0);
+
+            updatePhoto(canvas.toDataURL("image/jpeg", 0.9));
+
+            stopWebcam();
+        });
+
+    document.getElementById("closeProfileWebcam")
+        .addEventListener("click", stopWebcam);
+
+    document.getElementById("cancelWebcam")
+        .addEventListener("click", stopWebcam);
+
+    webcamModal.addEventListener("click", event => {
+        if (event.target === webcamModal) {
+            stopWebcam();
+        }
+    });
+
+});
+</script>
+
+<!-- EXISTING PROJECT JAVASCRIPT -->
 <script src="js/main.js"></script>
-
 <script src="js/profile.js"></script>
 
+<!-- PASSWORD VALIDATION AND VISIBILITY -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form = document.getElementById("changePasswordForm");
+
+    const currentPassword =
+        document.getElementById("currentPassword");
+
+    const newPassword =
+        document.getElementById("newPassword");
+
+    const confirmPassword =
+        document.getElementById("confirmPassword");
+
+    const matchMessage =
+        document.getElementById("passwordMatchMessage");
+
+    /* SHOW / HIDE PASSWORD */
+
+    document.querySelectorAll("[data-toggle-password]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const inputId =
+                    button.getAttribute("data-toggle-password");
+
+                const input = document.getElementById(inputId);
+
+                const icon = button.querySelector("i");
+
+                if (input.type === "password") {
+
+                    input.type = "text";
+
+                    icon.classList.remove("fa-eye");
+                    icon.classList.add("fa-eye-slash");
+
+                    button.setAttribute("aria-label", "Hide password");
+
+                } else {
+
+                    input.type = "password";
+
+                    icon.classList.remove("fa-eye-slash");
+                    icon.classList.add("fa-eye");
+
+                    button.setAttribute("aria-label", "Show password");
+                }
+            });
+        });
+
+    /* PASSWORD RULES */
+
+    const rules = {
+        length: {
+            element: document.getElementById("rule-length"),
+            test: value => value.length >= 8
+        },
+
+        uppercase: {
+            element: document.getElementById("rule-uppercase"),
+            test: value => /[A-Z]/.test(value)
+        },
+
+        lowercase: {
+            element: document.getElementById("rule-lowercase"),
+            test: value => /[a-z]/.test(value)
+        },
+
+        number: {
+            element: document.getElementById("rule-number"),
+            test: value => /[0-9]/.test(value)
+        },
+
+        special: {
+            element: document.getElementById("rule-special"),
+            test: value => /[^A-Za-z0-9]/.test(value)
+        }
+    };
+
+    function validatePasswordRules() {
+
+        const value = newPassword.value;
+
+        let allValid = true;
+
+        Object.values(rules).forEach(rule => {
+
+            const valid = rule.test(value);
+
+            rule.element.classList.toggle("valid", valid);
+
+            const icon = rule.element.querySelector("i");
+
+            icon.className = valid
+                ? "fa-solid fa-circle-check"
+                : "fa-solid fa-circle";
+
+            if (!valid) {
+                allValid = false;
+            }
+        });
+
+        return allValid;
+    }
+
+    /* CONFIRM PASSWORD */
+
+    function validatePasswordMatch() {
+
+        const newValue = newPassword.value;
+        const confirmValue = confirmPassword.value;
+
+        if (!confirmValue) {
+
+            matchMessage.textContent = "";
+            matchMessage.className = "password-match-message";
+
+            return false;
+        }
+
+        if (newValue === confirmValue) {
+
+            matchMessage.textContent = "Passwords match.";
+            matchMessage.className =
+                "password-match-message valid";
+
+            return true;
+
+        } else {
+
+            matchMessage.textContent = "Passwords do not match.";
+            matchMessage.className =
+                "password-match-message invalid";
+
+            return false;
+        }
+    }
+
+    newPassword.addEventListener("input", () => {
+        validatePasswordRules();
+        validatePasswordMatch();
+    });
+
+    confirmPassword.addEventListener("input", validatePasswordMatch);
+
+    /* FORM VALIDATION */
+
+    form.addEventListener("submit", event => {
+
+        const validRules = validatePasswordRules();
+
+        const passwordsMatch = validatePasswordMatch();
+
+        const currentValue = currentPassword.value;
+        const newValue = newPassword.value;
+
+        let errorMessage = "";
+
+        if (!validRules) {
+
+            errorMessage =
+                "Your new password does not meet all the requirements.";
+
+        } else if (newValue !== confirmPassword.value) {
+
+            errorMessage =
+                "New password and confirm password do not match.";
+
+        } else if (newValue === currentValue) {
+
+            errorMessage =
+                "Your new password must be different from your current password.";
+
+        }
+
+        if (errorMessage) {
+
+            event.preventDefault();
+
+            alert(errorMessage);
+
+            if (!validRules) {
+                newPassword.focus();
+            } else if (newValue === currentValue) {
+                newPassword.focus();
+            } else {
+                confirmPassword.focus();
+            }
+
+            return;
+        }
+
+    }, true);
+
+    /* RESET PASSWORD FORM WHEN MODAL CLOSES */
+
+    document.querySelectorAll(
+        '#changePasswordModal [data-close-modal]'
+    ).forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            setTimeout(() => {
+
+                form.reset();
+
+                Object.values(rules).forEach(rule => {
+                    rule.element.classList.remove("valid");
+
+                    rule.element.querySelector("i").className =
+                        "fa-solid fa-circle";
+                });
+
+                matchMessage.textContent = "";
+                matchMessage.className = "password-match-message";
+
+                document.querySelectorAll(
+                    "#changePasswordForm input"
+                ).forEach(input => {
+                    input.type = "password";
+                });
+
+                document.querySelectorAll(
+                    "#changePasswordForm .password-eye-btn i"
+                ).forEach(icon => {
+                    icon.className = "fa-solid fa-eye";
+                });
+
+            }, 100);
+        });
+    });
+
+});
+</script>
 
 </body>
-
 </html>

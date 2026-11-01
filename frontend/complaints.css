@@ -8,7 +8,28 @@
     max-width: 950px;
     box-sizing: border-box;
 }
+/* Complaint card – Dashboard-style two-shade design */
+#complaintsContainer .complaint-card {
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #f5faf7 55%,
+        #edf6f0 100%
+    );
 
+    border: 1px solid #d2e7da;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 18px rgba(23, 107, 77, 0.04);
+    transition: all 0.25s ease;
+}
+
+#complaintsContainer .complaint-card:hover {
+    transform: translateY(-3px);
+    border-color: #a9d3ba;
+    box-shadow: 0 10px 25px rgba(23, 107, 77, 0.09);
+}
 
 /* Heading */
 
