@@ -5,103 +5,330 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Government Official Login | Raise It</title>
+    <title>Official Login | Raise It</title>
 
     <link rel="stylesheet" href="css/login.css">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-    >
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 
 <body>
 
-    <div class="login-container">
+    <main class="login-container">
 
         <div class="login-card">
 
-            <div class="brand-section">
-                <div class="brand-icon">
-                    <i class="fa-solid fa-landmark"></i>
-                </div>
+            <!-- LEFT VISUAL PANEL -->
 
-                <h2>Raise It</h2>
-                <p>Village Grievance Portal</p>
-            </div>
+            <section class="visual-panel">
 
-            <div class="login-heading">
-                <h1>Official Login</h1>
-                <p>Welcome back! Sign in to access your official portal.</p>
-            </div>
+                <div class="visual-overlay"></div>
 
-            <form id="loginForm">
+                <header class="visual-brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
 
-                <div class="input-group">
+                    <div>
+                        <h2>Raise It</h2>
+                        <p>Village Grievance Portal</p>
+                    </div>
+                </header>
 
-                    <label for="email">Official Email</label>
+                <div class="visual-content">
 
-                    <div class="input-box">
-                        <i class="fa-solid fa-envelope"></i>
+                    <span class="visual-badge">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        OFFICIAL GOVERNMENT PORTAL
+                    </span>
 
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="Enter your official email"
-                            required
-                        >
+                    <h1>Building Better<br>
+                        <span>Villages Together.</span>
+                    </h1>
+
+                    <p>
+                        Empowering government officials to address public
+                        grievances, improve communities, and create a better
+                        tomorrow.
+                    </p>
+
+                    <div class="visual-features">
+
+                        <div class="feature-item">
+                            <span class="feature-icon">
+                                <i class="fa-solid fa-file-circle-check"></i>
+                            </span>
+                            <div>
+                                <h4>Manage Grievances</h4>
+                                <p>Track and resolve citizen complaints.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="feature-icon">
+                                <i class="fa-solid fa-people-group"></i>
+                            </span>
+                            <div>
+                                <h4>Serve Communities</h4>
+                                <p>Make village development a priority.</p>
+                            </div>
+                        </div>
+
                     </div>
 
                 </div>
 
-                <div class="input-group">
+                <!-- VILLAGE ILLUSTRATION -->
 
-                    <label for="password">Password</label>
+                <div class="village-art">
 
-                    <div class="input-box">
+                    <svg viewBox="0 0 600 270"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="Illustration of a peaceful village">
+
+                        <circle cx="475" cy="58" r="35" fill="#f5d58a" opacity=".9"/>
+
+                        <path d="M0 170 Q120 90 240 165 T480 145 T600 150 V270 H0Z"
+                            fill="#8ebd91"/>
+
+                        <path d="M0 205 Q150 125 300 200 T600 180 V270 H0Z"
+                            fill="#6da77b"/>
+
+                        <!-- HOUSE 1 -->
+
+                        <rect x="90" y="125" width="105" height="92" rx="3"
+                            fill="#f1d9a8"/>
+
+                        <path d="M72 132 L142 76 L212 132Z"
+                            fill="#a85d43"/>
+
+                        <rect x="127" y="164" width="32" height="53"
+                            fill="#85533d"/>
+
+                        <rect x="103" y="146" width="18" height="23"
+                            fill="#8bb8c2"/>
+
+                        <rect x="165" y="146" width="18" height="23"
+                            fill="#8bb8c2"/>
+
+                        <!-- HOUSE 2 -->
+
+                        <rect x="285" y="145" width="100" height="75"
+                            fill="#ead3a2"/>
+
+                        <path d="M268 150 L335 100 L402 150Z"
+                            fill="#8e5140"/>
+
+                        <rect x="320" y="177" width="28" height="43"
+                            fill="#85533d"/>
+
+                        <rect x="296" y="162" width="17" height="20"
+                            fill="#8bb8c2"/>
+
+                        <rect x="356" y="162" width="17" height="20"
+                            fill="#8bb8c2"/>
+
+                        <!-- TREES -->
+
+                        <rect x="45" y="160" width="12" height="60"
+                            fill="#76533b"/>
+
+                        <circle cx="51" cy="145" r="30" fill="#4f8d60"/>
+
+                        <rect x="440" y="155" width="13" height="65"
+                            fill="#76533b"/>
+
+                        <circle cx="446" cy="138" r="35" fill="#4f8d60"/>
+
+                        <rect x="510" y="170" width="11" height="50"
+                            fill="#76533b"/>
+
+                        <circle cx="516" cy="155" r="27" fill="#4f8d60"/>
+
+                        <!-- PATH -->
+
+                        <path d="M220 270 Q285 210 330 220 Q390 235 440 270Z"
+                            fill="#d9c29a"/>
+
+                        <!-- SMALL PEOPLE -->
+
+                        <circle cx="240" cy="188" r="8" fill="#d9a27a"/>
+                        <rect x="233" y="197" width="14" height="28" rx="5"
+                            fill="#e8f2e9"/>
+                        <path d="M235 223 L230 244 M245 223 L250 244"
+                            stroke="#475d4c" stroke-width="5"
+                            stroke-linecap="round"/>
+
+                        <circle cx="265" cy="195" r="7" fill="#c98c65"/>
+                        <rect x="259" y="203" width="12" height="24" rx="4"
+                            fill="#d6a66b"/>
+                        <path d="M261 225 L258 243 M269 225 L273 243"
+                            stroke="#475d4c" stroke-width="4"
+                            stroke-linecap="round"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="visual-footer">
+                    <span>
+                        <i class="fa-solid fa-leaf"></i>
+                        Better Governance. Better Villages.
+                    </span>
+                    <span>TEAM CODEHEXA</span>
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT LOGIN PANEL -->
+
+            <section class="form-panel">
+
+                <div class="form-top">
+                    <div class="mini-brand">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span>Raise It</span>
+                    </div>
+
+                    <span class="secure-badge">
                         <i class="fa-solid fa-lock"></i>
+                        Secure Portal
+                    </span>
+                </div>
 
-                        <input
-                            type="password"
-                            id="password"
-                            placeholder="Enter your password"
-                            required
-                        >
 
-                        <i class="fa-solid fa-eye toggle-password"></i>
+                <div class="login-heading">
+
+                    <span class="login-label">
+                        GOVERNMENT OFFICIAL ACCESS
+                    </span>
+
+                    <h1>Welcome Back<span>.</span></h1>
+
+                    <p>
+                        Sign in to manage public grievances and access
+                        your official dashboard.
+                    </p>
+
+                </div>
+
+
+                <!-- LOGIN FORM: ORIGINAL IDs PRESERVED -->
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+
+                        <label for="email">
+                            Official Email Address
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-envelope input-icon"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your official email"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
                     </div>
 
+
+                    <div class="input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-lock input-icon"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <i
+                                class="fa-solid fa-eye toggle-password"
+                                aria-label="Show password"
+                                role="button"
+                                tabindex="0"
+                            ></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="forgot-password">
+                        <a href="forgot-password.html">
+                            Forgot Password?
+                        </a>
+                    </div>
+
+
+                    <button type="submit" class="login-btn">
+
+                        <span>Sign In to Dashboard</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <p class="register-text">
+                        Don't have an account?
+                        <a href="official-signup.html">Register Here</a>
+                    </p>
+
+                </form>
+
+
+                <div class="form-divider">
+                    <span></span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span></span>
                 </div>
 
-                <div class="forgot-password">
-                    <a href="forgot-password.html">Forgot Password?</a>
+
+                <div class="security-note">
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+                        Secure access for authorized government officials
+                    </span>
                 </div>
 
-                <button type="submit" class="login-btn">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    Login
-                </button>
-
-                <p class="register-text">
-                    Don't have an account?
-                    <a href="official-signup.html">Register Here</a>
+                <p class="copyright">
+                    © Raise It — Village Grievance Portal
                 </p>
 
-            </form>
-
-            <div class="security-note">
-                <i class="fa-solid fa-shield-halved"></i>
-                Secure Government Official Access
-            </div>
+            </section>
 
         </div>
 
-    </div>
+    </main>
+
+
+    <!-- EXISTING JAVASCRIPT -->
 
     <script src="js/login.js"></script>
 

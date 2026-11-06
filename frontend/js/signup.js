@@ -1,5 +1,7 @@
 const API_URL = "https://raiseit-1.onrender.com/api";
+
 let emailVerified = false;
+
 
 // ========================================
 // EMAIL OTP ELEMENTS
@@ -19,6 +21,8 @@ const verificationMessage = document.getElementById("verificationMessage");
 
 function showMessage(message, type) {
 
+    if (!verificationMessage) return;
+
     verificationMessage.textContent = message;
 
     verificationMessage.className =
@@ -34,7 +38,6 @@ verifyEmailBtn.addEventListener("click", async function () {
 
     const email = emailInput.value.trim();
 
-
     if (!email || !emailInput.checkValidity()) {
 
         showMessage(
@@ -45,10 +48,8 @@ verifyEmailBtn.addEventListener("click", async function () {
         return;
     }
 
-
     verifyEmailBtn.disabled = true;
     verifyEmailBtn.textContent = "Sending...";
-
 
     try {
 
@@ -67,9 +68,7 @@ verifyEmailBtn.addEventListener("click", async function () {
             }
         );
 
-
         const data = await response.json();
-
 
         if (data.success) {
 
@@ -82,9 +81,7 @@ verifyEmailBtn.addEventListener("click", async function () {
 
             verifyEmailBtn.textContent = "Resend";
 
-        }
-
-        else {
+        } else {
 
             showMessage(
                 data.message || "Failed to send OTP",
@@ -94,9 +91,7 @@ verifyEmailBtn.addEventListener("click", async function () {
             verifyEmailBtn.textContent = "Verify";
         }
 
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.error("OTP Error:", error);
 
@@ -106,8 +101,8 @@ verifyEmailBtn.addEventListener("click", async function () {
         );
 
         verifyEmailBtn.textContent = "Verify";
-    }
 
+    }
 
     verifyEmailBtn.disabled = false;
 
@@ -121,9 +116,7 @@ verifyEmailBtn.addEventListener("click", async function () {
 verifyOtpBtn.addEventListener("click", async function () {
 
     const email = emailInput.value.trim();
-
     const otp = otpInput.value.trim();
-
 
     if (!/^\d{6}$/.test(otp)) {
 
@@ -135,16 +128,13 @@ verifyOtpBtn.addEventListener("click", async function () {
         return;
     }
 
-
     verifyOtpBtn.disabled = true;
-
     verifyOtpBtn.textContent = "Checking...";
-
 
     try {
 
         const response = await fetch(
-    `       ${API_URL}/verify-otp`,
+            `${API_URL}/verify-otp`,
             {
                 method: "POST",
 
@@ -159,33 +149,24 @@ verifyOtpBtn.addEventListener("click", async function () {
             }
         );
 
-
         const data = await response.json();
-
 
         if (data.success) {
 
             emailVerified = true;
 
-
             emailInput.readOnly = true;
-
             otpInput.readOnly = true;
 
-
             verifyEmailBtn.style.display = "none";
-
             verifyOtpBtn.style.display = "none";
-
 
             showMessage(
                 "✓ Email verified successfully",
                 "success-message"
             );
 
-        }
-
-        else {
+        } else {
 
             showMessage(
                 data.message || "Invalid OTP",
@@ -195,9 +176,7 @@ verifyOtpBtn.addEventListener("click", async function () {
             verifyOtpBtn.textContent = "Confirm";
         }
 
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.error("Verification Error:", error);
 
@@ -207,8 +186,8 @@ verifyOtpBtn.addEventListener("click", async function () {
         );
 
         verifyOtpBtn.textContent = "Confirm";
-    }
 
+    }
 
     verifyOtpBtn.disabled = false;
 
@@ -249,28 +228,19 @@ const otherDesignationGroup =
 
 if (designation && otherDesignationGroup) {
 
-    designation.addEventListener(
-        "change",
-        function () {
+    designation.addEventListener("change", function () {
 
-            if (designation.value === "Other") {
+        if (designation.value === "Other") {
 
-                otherDesignationGroup
-                    .classList
-                    .remove("hidden");
+            otherDesignationGroup.classList.remove("hidden");
 
-            }
+        } else {
 
-            else {
-
-                otherDesignationGroup
-                    .classList
-                    .add("hidden");
-
-            }
+            otherDesignationGroup.classList.add("hidden");
 
         }
-    );
+
+    });
 
 }
 
@@ -288,28 +258,19 @@ const otherDistrictGroup =
 
 if (district && otherDistrictGroup) {
 
-    district.addEventListener(
-        "change",
-        function () {
+    district.addEventListener("change", function () {
 
-            if (district.value === "Other") {
+        if (district.value === "Other") {
 
-                otherDistrictGroup
-                    .classList
-                    .remove("hidden");
+            otherDistrictGroup.classList.remove("hidden");
 
-            }
+        } else {
 
-            else {
-
-                otherDistrictGroup
-                    .classList
-                    .add("hidden");
-
-            }
+            otherDistrictGroup.classList.add("hidden");
 
         }
-    );
+
+    });
 
 }
 
@@ -322,44 +283,138 @@ document
     .querySelectorAll(".toggle-password")
     .forEach(function (icon) {
 
-        icon.addEventListener(
-            "click",
-            function () {
+        icon.addEventListener("click", function () {
 
-                const input =
-                    icon.previousElementSibling;
+            const input = icon.previousElementSibling;
 
+            if (!input) return;
 
-                if (input.type === "password") {
+            if (input.type === "password") {
 
-                    input.type = "text";
+                input.type = "text";
 
-                    icon.classList.remove("fa-eye");
+                icon.classList.remove("fa-eye");
 
-                    icon.classList.add(
-                        "fa-eye-slash"
-                    );
+                icon.classList.add("fa-eye-slash");
 
-                }
+            } else {
 
-                else {
+                input.type = "password";
 
-                    input.type = "password";
+                icon.classList.remove("fa-eye-slash");
 
-                    icon.classList.remove(
-                        "fa-eye-slash"
-                    );
-
-                    icon.classList.add(
-                        "fa-eye"
-                    );
-
-                }
+                icon.classList.add("fa-eye");
 
             }
-        );
+
+        });
 
     });
+
+
+// ========================================
+// PASSWORD VALIDATION
+// ========================================
+
+const passwordInput =
+    document.getElementById("password");
+
+
+const passwordRules = [
+
+    {
+        id: "lengthCheck",
+        test: password => password.length >= 8
+    },
+
+    {
+        id: "uppercaseCheck",
+        test: password => /[A-Z]/.test(password)
+    },
+
+    {
+        id: "lowercaseCheck",
+        test: password => /[a-z]/.test(password)
+    },
+
+    {
+        id: "numberCheck",
+        test: password => /[0-9]/.test(password)
+    },
+
+    {
+        id: "specialCheck",
+        test: password => /[^A-Za-z0-9]/.test(password)
+    }
+
+];
+
+
+// ========================================
+// UPDATE PASSWORD REQUIREMENTS
+// WHILE TYPING
+// ========================================
+
+passwordInput.addEventListener("input", function () {
+
+    const password = passwordInput.value;
+
+    passwordRules.forEach(function (rule) {
+
+        const requirement =
+            document.getElementById(rule.id);
+
+        if (!requirement) return;
+
+        const icon =
+            requirement.querySelector("i");
+
+        const isValid =
+            rule.test(password);
+
+        requirement.classList.toggle(
+            "valid",
+            isValid
+        );
+
+        if (icon) {
+
+            if (isValid) {
+
+                icon.classList.remove("fa-circle-xmark");
+
+                icon.classList.add("fa-circle-check");
+
+            } else {
+
+                icon.classList.remove("fa-circle-check");
+
+                icon.classList.add("fa-circle-xmark");
+
+            }
+
+        }
+
+    });
+
+});
+
+
+// ========================================
+// CHECK PASSWORD VALIDITY
+// ========================================
+
+function isPasswordValid() {
+
+    const password = passwordInput.value;
+
+    return passwordRules.every(function (rule) {
+
+        return rule.test(password);
+
+    });
+
+}
 
 
 // ========================================
@@ -370,345 +425,247 @@ const signupForm =
     document.getElementById("signupForm");
 
 
-signupForm.addEventListener(
-    "submit",
+signupForm.addEventListener("submit", async function (event) {
 
-    async function (event) {
-
-        event.preventDefault();
+    event.preventDefault();
 
 
-        // CHECK EMAIL VERIFICATION
+    // ========================================
+    // CHECK EMAIL VERIFICATION
+    // ========================================
 
-        if (!emailVerified) {
+    if (!emailVerified) {
 
-            alert(
-                "Please verify your email first"
-            );
+        alert("Please verify your email first");
 
-            return;
-        }
+        emailInput.focus();
 
-
-        // CHECK PASSWORD
-
-        const password =
-            document
-                .getElementById("password")
-                .value;
-
-
-        const confirmPassword =
-            document
-                .getElementById("confirmPassword")
-                .value;
-
-
-        if (password !== confirmPassword) {
-
-            alert(
-                "Passwords do not match"
-            );
-
-            return;
-        }
-
-
-        // ========================================
-        // HANDLE OTHER DESIGNATION
-        // ========================================
-
-        let finalDesignation =
-            designation.value;
-
-
-        if (designation.value === "Other") {
-
-            finalDesignation =
-                document
-                    .getElementById(
-                        "otherDesignation"
-                    )
-                    .value
-                    .trim();
-
-
-            if (!finalDesignation) {
-
-                alert(
-                    "Please enter your designation"
-                );
-
-                return;
-            }
-
-        }
-
-
-        // ========================================
-        // HANDLE OTHER DISTRICT
-        // ========================================
-
-        let finalDistrict =
-            district.value;
-
-
-        if (district.value === "Other") {
-
-            finalDistrict =
-                document
-                    .getElementById(
-                        "otherDistrict"
-                    )
-                    .value
-                    .trim();
-
-
-            if (!finalDistrict) {
-
-                alert(
-                    "Please enter your district"
-                );
-
-                return;
-            }
-
-        }
-
-
-        // ========================================
-        // COLLECT FORM DATA
-        // ========================================
-
-        const userData = {
-
-            fullname:
-                document
-                    .getElementById("fullname")
-                    .value
-                    .trim(),
-
-            email:
-                emailInput.value
-                    .trim(),
-
-            mobile:
-                document
-                    .getElementById("mobile")
-                    .value
-                    .trim(),
-
-            department:
-                document
-                    .getElementById("department")
-                    .value,
-
-            designation:
-                finalDesignation,
-
-            district:
-                finalDistrict,
-
-            mandal:
-                document
-                    .getElementById("mandal")
-                    .value
-                    .trim(),
-
-            village:
-                document
-                    .getElementById("village")
-                    .value
-                    .trim(),
-
-            password:
-                password
-
-        };
-
-// ================= PASSWORD VALIDATION =================
-
-const passwordInput = document.getElementById("password");
-
-const passwordRules = [
-    {
-        id: "lengthCheck",
-        test: password => password.length >= 8
-    },
-    {
-        id: "uppercaseCheck",
-        test: password => /[A-Z]/.test(password)
-    },
-    {
-        id: "lowercaseCheck",
-        test: password => /[a-z]/.test(password)
-    },
-    {
-        id: "numberCheck",
-        test: password => /[0-9]/.test(password)
-    },
-    {
-        id: "specialCheck",
-        test: password => /[^A-Za-z0-9]/.test(password)
+        return;
     }
-];
 
-// Update requirements while typing
 
-passwordInput.addEventListener("input", function () {
+    // ========================================
+    // CHECK PASSWORD MATCH
+    // ========================================
 
-    const password = passwordInput.value;
+    const password =
+        document.getElementById("password").value;
 
-    passwordRules.forEach(rule => {
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
 
-        const requirement = document.getElementById(rule.id);
-        const icon = requirement.querySelector("i");
 
-        const isValid = rule.test(password);
+    if (password !== confirmPassword) {
 
-        requirement.classList.toggle("valid", isValid);
+        alert("Passwords do not match");
 
-        if (isValid) {
+        document.getElementById("confirmPassword").focus();
 
-            icon.classList.remove("fa-circle-xmark");
-            icon.classList.add("fa-circle-check");
+        return;
+    }
+
+
+    // ========================================
+    // CHECK PASSWORD REQUIREMENTS
+    // ========================================
+
+    if (!isPasswordValid()) {
+
+        alert(
+            "Please satisfy all password requirements before creating your account."
+        );
+
+        passwordInput.focus();
+
+        return;
+    }
+
+
+    // ========================================
+    // HANDLE OTHER DESIGNATION
+    // ========================================
+
+    let finalDesignation =
+        designation.value;
+
+
+    if (designation.value === "Other") {
+
+        finalDesignation =
+            document
+                .getElementById("otherDesignation")
+                .value
+                .trim();
+
+
+        if (!finalDesignation) {
+
+            alert("Please enter your designation");
+
+            return;
+        }
+
+    }
+
+
+    // ========================================
+    // HANDLE OTHER DISTRICT
+    // ========================================
+
+    let finalDistrict =
+        district.value;
+
+
+    if (district.value === "Other") {
+
+        finalDistrict =
+            document
+                .getElementById("otherDistrict")
+                .value
+                .trim();
+
+
+        if (!finalDistrict) {
+
+            alert("Please enter your district");
+
+            return;
+        }
+
+    }
+
+
+    // ========================================
+    // COLLECT FORM DATA
+    // ========================================
+
+    const userData = {
+
+        fullname:
+            document
+                .getElementById("fullname")
+                .value
+                .trim(),
+
+        email:
+            emailInput.value.trim(),
+
+        mobile:
+            document
+                .getElementById("mobile")
+                .value
+                .trim(),
+
+        department:
+            document
+                .getElementById("department")
+                .value,
+
+        designation:
+            finalDesignation,
+
+        district:
+            finalDistrict,
+
+        mandal:
+            document
+                .getElementById("mandal")
+                .value
+                .trim(),
+
+        village:
+            document
+                .getElementById("village")
+                .value
+                .trim(),
+
+        password:
+            password
+
+    };
+
+
+    // ========================================
+    // SEND DATA TO BACKEND
+    // ========================================
+
+    const signupBtn =
+        document.getElementById("signupBtn");
+
+
+    try {
+
+        signupBtn.disabled = true;
+
+        signupBtn.innerHTML =
+            "Creating Account...";
+
+
+        const response = await fetch(
+            `${API_URL}/register-official`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(userData)
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (data.success) {
+
+            alert("Registration successful!");
+
+
+            // SAVE OFFICIAL DATA
+
+            localStorage.setItem(
+                "official",
+                JSON.stringify(data.official)
+            );
+
+
+            // GO TO PROFILE PAGE
+
+            window.location.href = "profile.html";
 
         } else {
 
-            icon.classList.remove("fa-circle-check");
-            icon.classList.add("fa-circle-xmark");
-
-        }
-
-    });
-
-});
-
-// Check whether all password requirements are satisfied
-
-function isPasswordValid() {
-
-    const password = passwordInput.value;
-
-    return passwordRules.every(rule => rule.test(password));
-
-}
-        // ========================================
-        // SEND DATA TO BACKEND
-        // ========================================
-if (!isPasswordValid()) {
-
-    alert(
-        "Please satisfy all password requirements before creating your account."
-    );
-
-    passwordInput.focus();
-
-    return;
-
-}
-        try {
-
-            const signupBtn =
-                document
-                    .getElementById("signupBtn");
-
-
-            signupBtn.disabled = true;
-
-            signupBtn.innerHTML =
-                "Creating Account...";
-
-
-            const response = await fetch(
-                `${API_URL}/register-official`, 
-
-                {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    body:
-                        JSON.stringify(userData)
-
-                }
-
-            );
-
-
-            const data =
-                await response.json();
-
-
-            if (data.success) {
-
-                alert(
-                    "Registration successful!"
-                );
-
-
-                // SAVE OFFICIAL DATA
-
-                localStorage.setItem(
-                    "official",
-                    JSON.stringify(data.official)
-                );
-
-
-                // GO TO PROFILE PAGE
-
-                window.location.href =
-                    "profile.html";
-
-            }
-
-            else {
-
-                alert(
-                    data.message ||
-                    "Registration failed"
-                );
-
-
-                signupBtn.disabled = false;
-
-                signupBtn.innerHTML =
-                    '<i class="fa-solid fa-user-plus"></i> Create Account';
-
-            }
-
-        }
-
-        catch (error) {
-
-            console.error(
-                "Registration Error:",
-                error
-            );
-
-
             alert(
-                "Cannot connect to server"
+                data.message ||
+                "Registration failed"
             );
-
-
-            const signupBtn =
-                document
-                    .getElementById("signupBtn");
 
 
             signupBtn.disabled = false;
-
 
             signupBtn.innerHTML =
                 '<i class="fa-solid fa-user-plus"></i> Create Account';
 
         }
 
+    } catch (error) {
+
+        console.error(
+            "Registration Error:",
+            error
+        );
+
+
+        alert("Cannot connect to server");
+
+
+        signupBtn.disabled = false;
+
+        signupBtn.innerHTML =
+            '<i class="fa-solid fa-user-plus"></i> Create Account';
+
     }
 
-);
+});

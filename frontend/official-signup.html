@@ -1,534 +1,713 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Government Official Registration | Raise It</title>
+    <title>Official Registration | Raise It</title>
 
     <link rel="stylesheet" href="css/signup.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
-
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
 
-<div class="signup-container">
-
-    <div class="signup-card">
+    <div class="signup-page">
 
         <!-- HEADER -->
 
-        <h2>Government Official Registration</h2>
+        <header class="signup-header">
 
-        <p class="subtitle">
-            Create your official account to access the Raise It Government Portal.
-        </p>
+            <a href="index.html" class="brand">
 
-
-        <!-- REGISTRATION FORM -->
-
-        <form id="signupForm">
-
-
-            <!-- ================= FULL NAME ================= -->
-
-            <div class="input-group">
-
-                <label for="fullname">
-                    Full Name
-                </label>
-
-                <div class="input-box">
-
-                    <i class="fa-solid fa-user"></i>
-
-                    <input
-                        type="text"
-                        id="fullname"
-                        placeholder="Enter Full Name"
-                        autocomplete="name"
-                        required>
-
+                <div class="brand-icon">
+                    <i class="fa-solid fa-landmark"></i>
                 </div>
 
-            </div>
-
-
-            <!-- ================= OFFICIAL EMAIL ================= -->
-
-            <div class="input-group">
-
-                <label for="email">
-                    Official Email
-                </label>
-
-                <div class="input-box">
-
-                    <i class="fa-solid fa-envelope"></i>
-
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter Official Email"
-                        autocomplete="email"
-                        required>
-
-                    <!-- EMAIL VERIFY BUTTON -->
-
-                    <button
-                        type="button"
-                        id="verifyEmailBtn"
-                        class="verify-btn">
-
-                        Verify
-
-                    </button>
-
+                <div class="brand-text">
+                    <h2>Raise <span>It</span></h2>
+                    <p>Village Grievance Portal</p>
                 </div>
 
-            </div>
+            </a>
 
+            <div class="header-right">
 
-            <!-- ================= OTP SECTION ================= -->
+                <span class="already-account">
+                    Already registered?
+                </span>
 
-            <div class="input-group hidden" id="otpGroup">
-
-                <label for="otp">
-                    Enter OTP
-                </label>
-
-                <div class="input-box">
-
-                    <i class="fa-solid fa-key"></i>
-
-                    <input
-                        type="text"
-                        id="otp"
-                        maxlength="6"
-                        inputmode="numeric"
-                        placeholder="Enter 6-digit OTP">
-
-                    <!-- OTP CONFIRM BUTTON -->
-
-                    <button
-                        type="button"
-                        id="verifyOtpBtn"
-                        class="verify-btn">
-
-                        Confirm
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- VERIFICATION MESSAGE -->
-
-            <p
-                id="verificationMessage"
-                class="verification-message">
-            </p>
-
-
-            <!-- ================= MOBILE ================= -->
-
-            <div class="input-group">
-
-                <label for="mobile">
-                    Mobile Number
-                </label>
-
-                <div class="input-box">
-
-                    <i class="fa-solid fa-phone"></i>
-
-                    <input
-                        type="tel"
-                        id="mobile"
-                        maxlength="10"
-                        pattern="[0-9]{10}"
-                        placeholder="Enter 10-digit Mobile Number"
-                        autocomplete="tel"
-                        required>
-
-                </div>
-
-            </div>
-
-
-            <!-- ================= DEPARTMENT ================= -->
-
-            <div class="input-group">
-
-                <label for="department">
-                    Department
-                </label>
-
-                <select id="department" required>
-
-                    <option value="">
-                        Select Department
-                    </option>
-
-                    <option value="Panchayat">
-                        Panchayat
-                    </option>
-
-                    <option value="Revenue">
-                        Revenue
-                    </option>
-
-                    <option value="Water Supply">
-                        Water Supply
-                    </option>
-
-                    <option value="Sanitation">
-                        Sanitation
-                    </option>
-
-                    <option value="Electricity">
-                        Electricity
-                    </option>
-
-                    <option value="Roads and Drainage">
-                        Roads & Drainage
-                    </option>
-
-                    <option value="Public Health">
-                        Public Health
-                    </option>
-
-                    <option value="Other">
-                        Other
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- ================= DESIGNATION ================= -->
-
-            <div class="input-group">
-
-                <label for="designation">
-                    Designation
-                </label>
-
-                <select id="designation" required>
-
-                    <option value="">
-                        Select Designation
-                    </option>
-
-                    <option value="Panchayat Secretary">
-                        Panchayat Secretary
-                    </option>
-
-                    <option value="Village Administrative Officer">
-                        Village Administrative Officer
-                    </option>
-
-                    <option value="Village Revenue Officer">
-                        Village Revenue Officer
-                    </option>
-
-                    <option value="Village Development Officer">
-                        Village Development Officer
-                    </option>
-
-                    <option value="Ward Secretary">
-                        Ward Secretary
-                    </option>
-
-                    <option value="Sanitation Supervisor">
-                        Sanitation Supervisor
-                    </option>
-
-                    <option value="Water Supply Officer">
-                        Water Supply Officer
-                    </option>
-
-                    <option value="Electrical Maintenance Officer">
-                        Electrical Maintenance Officer
-                    </option>
-
-                    <option value="Roads & Drainage Supervisor">
-                        Roads & Drainage Supervisor
-                    </option>
-
-                    <option value="Public Health Officer">
-                        Public Health Officer
-                    </option>
-
-                    <option value="Assistant Engineer">
-                        Assistant Engineer
-                    </option>
-
-                    <option value="Other">
-                        Other
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- OTHER DESIGNATION -->
-
-            <div class="input-group hidden"
-                 id="otherDesignationGroup">
-
-                <label for="otherDesignation">
-                    Enter Designation
-                </label>
-
-                <input
-                    type="text"
-                    id="otherDesignation"
-                    placeholder="Enter Designation">
-
-            </div>
-
-
-            <!-- ================= DISTRICT ================= -->
-
-            <div class="input-group">
-
-                <label for="district">
-                    District
-                </label>
-
-                <select id="district" required>
-
-                    <option value="">
-                        Select District
-                    </option>
-
-                    <option value="Prakasam">
-                        Prakasam
-                    </option>
-
-                    <option value="Bapatla">
-                        Bapatla
-                    </option>
-
-                    <option value="Guntur">
-                        Guntur
-                    </option>
-
-                    <option value="Nellore">
-                        Nellore
-                    </option>
-
-                    <option value="Palnadu">
-                        Palnadu
-                    </option>
-
-                    <option value="Other">
-                        Other
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- OTHER DISTRICT -->
-
-            <div class="input-group hidden"
-                 id="otherDistrictGroup">
-
-                <label for="otherDistrict">
-                    Enter District
-                </label>
-
-                <input
-                    type="text"
-                    id="otherDistrict"
-                    placeholder="Enter District">
-
-            </div>
-
-
-            <!-- ================= MANDAL ================= -->
-
-            <div class="input-group">
-
-                <label for="mandal">
-                    Mandal
-                </label>
-
-                <input
-                    type="text"
-                    id="mandal"
-                    placeholder="Enter Mandal"
-                    required>
-
-            </div>
-
-
-            <!-- ================= VILLAGE ================= -->
-
-            <div class="input-group">
-
-                <label for="village">
-                    Village / Gram Panchayat
-                </label>
-
-                <input
-                    type="text"
-                    id="village"
-                    placeholder="Enter Village / Gram Panchayat"
-                    required>
-
-            </div>
-
-
-            <!-- ================= PASSWORD ================= -->
-
-<div class="input-group">
-
-    <label for="password">Password</label>
-
-    <div class="input-box">
-
-        <i class="fa-solid fa-lock"></i>
-
-        <input
-            type="password"
-            id="password"
-            placeholder="Create Password"
-            autocomplete="new-password"
-            required>
-
-        <i class="fa-solid fa-eye toggle-password"></i>
-
-    </div>
-
-    <!-- PASSWORD REQUIREMENTS -->
-
-    <div class="password-requirements" id="passwordRequirements">
-
-        <p id="lengthCheck" class="requirement">
-            <i class="fa-solid fa-circle-xmark"></i>
-            At least 8 characters
-        </p>
-
-        <p id="uppercaseCheck" class="requirement">
-            <i class="fa-solid fa-circle-xmark"></i>
-            At least one uppercase letter (A-Z)
-        </p>
-
-        <p id="lowercaseCheck" class="requirement">
-            <i class="fa-solid fa-circle-xmark"></i>
-            At least one lowercase letter (a-z)
-        </p>
-
-        <p id="numberCheck" class="requirement">
-            <i class="fa-solid fa-circle-xmark"></i>
-            At least one number (0-9)
-        </p>
-
-        <p id="specialCheck" class="requirement">
-            <i class="fa-solid fa-circle-xmark"></i>
-            At least one special character (@, #, $, etc.)
-        </p>
-
-    </div>
-
-</div>
-
-            <!-- ================= CONFIRM PASSWORD ================= -->
-
-            <div class="input-group">
-
-                <label for="confirmPassword">
-                    Confirm Password
-                </label>
-
-                <div class="input-box">
-
-                    <i class="fa-solid fa-lock"></i>
-
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Confirm Password"
-                        autocomplete="new-password"
-                        required>
-
-                    <i class="fa-solid fa-eye toggle-password"></i>
-
-                </div>
-
-            </div>
-
-
-            <!-- ================= DECLARATION ================= -->
-
-            <div class="checkbox-group">
-
-                <input
-                    type="checkbox"
-                    id="agree"
-                    required>
-
-                <label for="agree">
-
-                    I certify that the information provided is
-                    accurate and that I am an authorized
-                    government official.
-
-                </label>
-
-            </div>
-
-
-            <!-- ================= REGISTER ================= -->
-
-            <button
-                type="submit"
-                class="signup-btn"
-                id="signupBtn">
-
-                <i class="fa-solid fa-user-plus"></i>
-
-                Create Account
-
-            </button>
-
-
-            <!-- ================= LOGIN ================= -->
-
-            <p class="login-text">
-
-                Already have an account?
-
-                <a href="official-login.html">
-                    Login Here
+                <a href="official-login.html" class="login-link">
+                    Sign in
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
-            </p>
+            </div>
 
-        </form>
+        </header>
+
+
+        <!-- MAIN -->
+
+        <main class="signup-main">
+
+            <!-- INTRO -->
+
+            <section class="signup-intro">
+
+                <div class="intro-badge">
+                    <span class="badge-dot"></span>
+                    GOVERNMENT OFFICIAL REGISTRATION
+                </div>
+
+                <h1>
+                    Join the team that<br>
+                    <span>makes a difference.</span>
+                </h1>
+
+                <p>
+                    Create your official account to manage village
+                    grievances, support citizens, and help build
+                    better communities.
+                </p>
+
+                <div class="intro-features">
+
+                    <div class="feature">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Secure registration
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+                        Email verification
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Local administration
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORM CARD -->
+
+            <section class="signup-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="form-label">CREATE ACCOUNT</span>
+
+                        <h2>Official details</h2>
+
+                        <p>
+                            Complete the information below to get started.
+                        </p>
+                    </div>
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                </div>
+
+
+                <form id="signupForm">
+
+                    <!-- PERSONAL DETAILS -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <span class="section-number">01</span>
+
+                            <div>
+                                <h3>Personal information</h3>
+                                <p>Your basic contact details</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <!-- FULL NAME -->
+
+                            <div class="input-group full-width">
+
+                                <label for="fullname">
+                                    Full name <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-regular fa-user"></i>
+
+                                    <input
+                                        type="text"
+                                        id="fullname"
+                                        name="fullname"
+                                        placeholder="Enter your full name"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="input-group full-width">
+
+                                <label for="email">
+                                    Official email address <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-regular fa-envelope"></i>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="name@example.com"
+                                        required
+                                    >
+
+                                    <button
+                                        type="button"
+                                        id="verifyEmailBtn"
+                                        class="verify-btn">
+                                        Verify
+                                    </button>
+
+                                </div>
+
+                                <div id="verificationMessage"
+                                     class="verification-message"></div>
+
+
+                                <!-- OTP -->
+
+                                <div id="otpGroup" class="hidden">
+
+                                    <label for="otp">
+                                        Enter 6-digit OTP
+                                    </label>
+
+                                    <div class="input-box otp-box">
+
+                                        <i class="fa-solid fa-key"></i>
+
+                                        <input
+                                            type="text"
+                                            id="otp"
+                                            name="otp"
+                                            placeholder="Enter OTP"
+                                            maxlength="6"
+                                            inputmode="numeric"
+                                        >
+
+                                        <button
+                                            type="button"
+                                            id="verifyOtpBtn"
+                                            class="verify-btn">
+                                            Confirm
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- MOBILE -->
+
+                            <div class="input-group">
+
+                                <label for="mobile">
+                                    Mobile number <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-phone"></i>
+
+                                    <input
+                                        type="tel"
+                                        id="mobile"
+                                        name="mobile"
+                                        placeholder="Enter mobile number"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OFFICIAL DETAILS -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <span class="section-number">02</span>
+
+                            <div>
+                                <h3>Official information</h3>
+                                <p>Your department and service location</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <!-- DEPARTMENT -->
+
+                            <div class="input-group">
+
+                                <label for="department">
+                                    Department <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-building"></i>
+
+                                    <select
+                                        id="department"
+                                        name="department"
+                                        required>
+
+                                        <option value="">
+                                            Select department
+                                        </option>
+
+                                        <option value="Sanitation">
+                                            Sanitation
+                                        </option>
+
+                                        <option value="Electricity">
+                                            Electricity
+                                        </option>
+
+                                        <option value="Roads and Drainage">
+                                            Roads and Drainage
+                                        </option>
+
+                                        <option value="Water Supply">
+                                            Water Supply
+                                        </option>
+
+                                        <option value="Revenue">
+                                            Revenue
+                                        </option>
+
+                                        <option value="Other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DESIGNATION -->
+
+                            <div class="input-group">
+
+                                <label for="designation">
+                                    Designation <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-id-badge"></i>
+
+                                    <select
+                                        id="designation"
+                                        name="designation"
+                                        required>
+
+                                        <option value="">
+                                            Select designation
+                                        </option>
+
+                                        <option value="Panchayat Secretary">
+                                            Panchayat Secretary
+                                        </option>
+
+                                        <option value="Village Revenue Officer">
+                                            Village Revenue Officer
+                                        </option>
+
+                                        <option value="Engineer">
+                                            Engineer
+                                        </option>
+
+                                        <option value="Sanitary Inspector">
+                                            Sanitary Inspector
+                                        </option>
+
+                                        <option value="Other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- OTHER DESIGNATION -->
+
+                            <div class="input-group full-width hidden"
+                                 id="otherDesignationGroup">
+
+                                <label for="otherDesignation">
+                                    Enter designation <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                    <input
+                                        type="text"
+                                        id="otherDesignation"
+                                        placeholder="Enter your designation"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DISTRICT -->
+
+                            <div class="input-group">
+
+                                <label for="district">
+                                    District <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-map"></i>
+
+                                    <select
+                                        id="district"
+                                        name="district"
+                                        required>
+
+                                        <option value="">
+                                            Select district
+                                        </option>
+
+                                        <option value="Nellore">
+                                            Nellore
+                                        </option>
+
+                                        <option value="Prakasam">
+                                            Prakasam
+                                        </option>
+
+                                        <option value="Guntur">
+                                            Guntur
+                                        </option>
+
+                                        <option value="Palnadu">
+                                            Palnadu
+                                        </option>
+
+                                        <option value="Other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- OTHER DISTRICT -->
+
+                            <div class="input-group hidden"
+                                 id="otherDistrictGroup">
+
+                                <label for="otherDistrict">
+                                    Enter district <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                    <input
+                                        type="text"
+                                        id="otherDistrict"
+                                        placeholder="Enter district"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- MANDAL -->
+
+                            <div class="input-group">
+
+                                <label for="mandal">
+                                    Mandal <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+                                    <input
+                                        type="text"
+                                        id="mandal"
+                                        name="mandal"
+                                        placeholder="Enter mandal"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- VILLAGE -->
+
+                            <div class="input-group">
+
+                                <label for="village">
+                                    Village <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-house"></i>
+
+                                    <input
+                                        type="text"
+                                        id="village"
+                                        name="village"
+                                        placeholder="Enter village"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <span class="section-number">03</span>
+
+                            <div>
+                                <h3>Account security</h3>
+                                <p>Create a strong password</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <!-- PASSWORD -->
+
+                            <div class="input-group">
+
+                                <label for="password">
+                                    Password <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        placeholder="Create password"
+                                        required
+                                    >
+
+                                    <i class="fa-solid fa-eye toggle-password"></i>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CONFIRM PASSWORD -->
+
+                            <div class="input-group">
+
+                                <label for="confirmPassword">
+                                    Confirm password <span>*</span>
+                                </label>
+
+                                <div class="input-box">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        name="confirmPassword"
+                                        placeholder="Re-enter password"
+                                        required
+                                    >
+
+                                    <i class="fa-solid fa-eye toggle-password"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PASSWORD REQUIREMENTS -->
+
+                        <div class="password-requirements">
+
+                            <p id="lengthCheck">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                At least 8 characters
+                            </p>
+
+                            <p id="uppercaseCheck">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                One uppercase letter
+                            </p>
+
+                            <p id="lowercaseCheck">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                One lowercase letter
+                            </p>
+
+                            <p id="numberCheck">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                One number
+                            </p>
+
+                            <p id="specialCheck">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                One special character
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SECURITY MESSAGE -->
+
+                    <div class="security-note">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <p>
+                            Your information is used only for official
+                            registration and grievance management.
+                        </p>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        id="signupBtn"
+                        class="signup-btn">
+
+                        <span>Create Official Account</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- LOGIN -->
+
+                    <div class="login-text">
+
+                        Already have an account?
+
+                        <a href="official-login.html">
+                            Sign in
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="signup-footer">
+
+            <span>© 2026 Raise It</span>
+
+            <span>Village Grievance Portal</span>
+
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Government Access
+            </span>
+
+        </footer>
 
     </div>
 
-</div>
 
-<script src="js/signup.js"></script>
-
+    <script src="js/signup.js"></script>
 
 </body>
 
