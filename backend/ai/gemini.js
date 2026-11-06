@@ -121,25 +121,62 @@ Rules:
   
 
 
-    const interaction = await ai.interactions.create({
+    let interaction;
 
-        model: "gemini-3.8-flash",
+const maxAttempts = 3;
 
-        input: [
-            {
-                type: "text",
-                text: prompt
-            },
-            {
-                type: "image",
-                data: image.data,
-                mime_type: image.mime_type
-            }
-        ]
+for (let attempt = 1; attempt <= maxAttempts; attempt++) {
 
-    });
+    try {
 
+        interaction = await ai.interactions.create({
 
+            model: "gemini-3.8-flash",
+
+            input: [
+                {
+                    type: "text",
+                    text: prompt
+                },
+                {
+                    type: "image",
+                    data: image.data,
+                    mime_type: image.mime_type
+                }
+            ]
+
+        });
+
+        break;
+
+    } catch (error) {
+
+        const errorMessage =
+            String(error.message || error);
+
+        const temporaryError =
+            /503|high demand|fetch failed|429|timeout|temporarily unavailable|ECONNRESET/i
+                .test(errorMessage);
+
+        if (
+            !temporaryError ||
+            attempt === maxAttempts
+        ) {
+            throw error;
+        }
+
+        const delay = 2000 * attempt;
+
+        console.log(
+            `Gemini temporary error. Retry ${attempt + 1}/${maxAttempts} after ${delay / 1000} seconds.`
+        );
+
+        await new Promise(
+            resolve => setTimeout(resolve, delay)
+        );
+
+    }
+}
     /*
     =====================================================
     GET RESPONSE TEXT

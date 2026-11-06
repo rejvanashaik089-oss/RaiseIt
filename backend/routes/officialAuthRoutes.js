@@ -5,7 +5,6 @@ const db = require("../db");
 const {
     sendEmail,
     sendOTP,
-    verifyOTP
 } = require("../utils/emailService");
 const bcrypt = require("bcrypt");
 
@@ -339,7 +338,6 @@ router.post("/send-otp", async (req, res) => {
         const result = await sendOTP(email);
 
         console.log("✅ Risu OTP request successful");
-        console.log("OTP session:", result);
 
         if (
             !result ||
@@ -351,12 +349,12 @@ router.post("/send-otp", async (req, res) => {
             );
         }
 
-        otpStore[email] = {
-            sessionId: result.data.sessionId,
-            expiresAt: new Date(
-                result.data.expiresAt
-            ).getTime()
-        };
+       otpStore[email] = {
+    sessionId: result.data.sessionId,
+    otp: result.data.otp,
+    expiresAt: new Date(result.data.expiresAt).getTime(),
+    verified: false
+};
 
         console.log(
             "✅ OTP session stored:",
@@ -368,7 +366,7 @@ router.post("/send-otp", async (req, res) => {
             message: "OTP sent successfully",
             sessionId: result.data.sessionId
         });
-
+delete otpStore[email];
     } catch (error) {
 
         console.error(
@@ -421,20 +419,21 @@ router.post("/verify-otp", async (req, res) => {
             });
         }
 
-        // Verify OTP through Risu
-        await verifyOTP(
-            email,
-            storedData.sessionId,
-            otp
-        );
+        // Verify OTP locally
+if (String(otp) !== String(storedData.otp)) {
+    return res.status(400).json({
+        success: false,
+        message: "Invalid OTP. Please try again."
+    });
+}
 
-        // Mark email verified
-        otpStore[email].verified = true;
-
-        return res.status(200).json({
-            success: true,
-            message: "Email verified successfully"
-        });
+// Mark email verified
+otpStore[email].verified = true;
+delete otpStore[email].otp;
+return res.status(200).json({
+    success: true,
+    message: "Email verified successfully"
+});
 
     } catch (error) {
 
@@ -930,8 +929,25 @@ router.post(
 
             }
 
+// VERIFY OTP BEFORE PASSWORD RESET
+const otpData = otpStore[email];
 
-            // ========================================
+if (!otpData || !otpData.verified) {
+    return res.status(403).json({
+        success: false,
+        message: "Please verify your email using OTP first."
+    });
+}
+
+if (Date.now() > otpData.expiresAt) {
+    delete otpStore[email];
+
+    return res.status(403).json({
+        success: false,
+        message: "OTP verification expired. Please verify again."
+    });
+}
+          // ========================================
             // CHECK EMAIL EXISTS
             // ========================================
 
@@ -1051,7 +1067,7 @@ router.post(
 
                             }
 
-
+delete otpStore[email];
                             return res.status(200).json({
 
                                 success: true,

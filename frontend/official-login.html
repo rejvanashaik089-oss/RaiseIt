@@ -9,13 +9,11 @@
 
     <link rel="stylesheet" href="css/login.css">
 
-    <!-- Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet"
     >
 
-    <!-- Font Awesome -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
@@ -28,117 +26,84 @@
 
         <div class="login-card">
 
-            <h2>Government Official Login</h2>
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
 
-            <p class="subtitle">
-                Login to access the Raise It Official Portal
-            </p>
+                <h2>Raise It</h2>
+                <p>Village Grievance Portal</p>
+            </div>
 
-            <!-- LOGIN FORM -->
+            <div class="login-heading">
+                <h1>Official Login</h1>
+                <p>Welcome back! Sign in to access your official portal.</p>
+            </div>
 
             <form id="loginForm">
 
-                <!-- Official Email -->
-
                 <div class="input-group">
 
-                    <label for="email">
-                        Official Email
-                    </label>
+                    <label for="email">Official Email</label>
 
                     <div class="input-box">
-
                         <i class="fa-solid fa-envelope"></i>
 
                         <input
                             type="email"
                             id="email"
-                            placeholder="Enter Official Email"
+                            placeholder="Enter your official email"
                             required
                         >
-
                     </div>
 
                 </div>
 
-
-                <!-- Password -->
-
                 <div class="input-group">
 
-                    <label for="password">
-                        Password
-                    </label>
+                    <label for="password">Password</label>
 
                     <div class="input-box">
-
                         <i class="fa-solid fa-lock"></i>
 
                         <input
                             type="password"
                             id="password"
-                            placeholder="Enter Password"
+                            placeholder="Enter your password"
                             required
                         >
 
-                        <i
-                            class="fa-solid fa-eye toggle-password"
-                        ></i>
-
+                        <i class="fa-solid fa-eye toggle-password"></i>
                     </div>
 
                 </div>
 
-
-                <!-- Forgot Password -->
-
                 <div class="forgot-password">
-
-                    <a href="forgot-password.html">
-                        Forgot Password?
-                    </a>
-
+                    <a href="forgot-password.html">Forgot Password?</a>
                 </div>
 
-
-                <!-- Login Button -->
-
-                <button
-                    type="submit"
-                    class="login-btn"
-                >
-
+                <button type="submit" class="login-btn">
                     <i class="fa-solid fa-right-to-bracket"></i>
-
                     Login
-
                 </button>
 
-
-                <!-- Register -->
-
                 <p class="register-text">
-
                     Don't have an account?
-
-                    <a href="official-signup.html">
-                        Register Here
-                    </a>
-
+                    <a href="official-signup.html">Register Here</a>
                 </p>
 
             </form>
+
+            <div class="security-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Government Official Access
+            </div>
 
         </div>
 
     </div>
 
-
-    <!-- LOGIN JAVASCRIPT -->
-
     <script src="js/login.js"></script>
-   
 
 </body>
-
 </html>

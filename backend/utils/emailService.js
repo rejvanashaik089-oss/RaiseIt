@@ -1,271 +1,71 @@
-const RISU_API_URL = "https://risumail.risu.in";
+const nodemailer = require("nodemailer");
+const crypto = require("crypto");
 
-// ==================================================
-// SEND OTP THROUGH RISU
-// ==================================================
+const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_APP_PASSWORD
+    }
+});
 
+
+// SEND OTP THROUGH RESEND
 async function sendOTP(email) {
-    try {
-        const response = await fetch(
-            `${RISU_API_URL}/api/v1/backend-otp/send`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Authorization":
-                        `Bearer ${process.env.RISU_API_KEY}`,
-
-                    "Content-Type":
-                        "application/json"
-                },
-
-                body: JSON.stringify({
-                    email: email,
-                    expiresInSeconds: 600
-                })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            console.error("❌ RISU OTP ERROR");
-            console.error("Status:", response.status);
-            console.error("Response:", data);
-
-            throw new Error(
-                data.message ||
-                "Failed to send OTP"
-            );
-        }
-
-        console.log("================================");
-        console.log("✅ RISU OTP SENT");
-        console.log("OTP EMAIL:", email);
-        console.log("================================");
-
-        return data;
-
-    } catch (error) {
-        console.error(
-            "❌ Risu OTP Error:",
-            error
-        );
-
-        throw error;
+    if (!email) {
+        throw new Error("Recipient email is required");
     }
+
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    const sessionId = crypto.randomUUID();
+    const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
+
+    const result = await transporter.sendMail({
+    from: process.env.GMAIL_USER,
+    to: email,
+        subject: "Raise It - Email Verification OTP",
+        html: `
+            <div style="font-family:Arial,sans-serif;padding:20px">
+                <h2 style="color:#2E7D32">Raise It Email Verification</h2>
+                <p>Your verification OTP is:</p>
+                <h1 style="letter-spacing:5px">${otp}</h1>
+                <p>This OTP expires in 10 minutes.</p>
+                <p>If you did not request this, please ignore this email.</p>
+            </div>
+        `
+    });
+
+   
+
+    console.log("OTP email sent successfully to:", email);
+
+    return {
+        data: {
+            sessionId,
+            expiresAt,
+            otp
+        }
+    };
 }
 
+// SEND NORMAL EMAIL THROUGH RESEND
+// SEND NORMAL EMAIL THROUGH GMAIL
+async function sendEmail({ to, subject, html }) {
+    if (!to) throw new Error("Recipient email is required");
+    if (!subject) throw new Error("Email subject is required");
+    if (!html) throw new Error("Email HTML is required");
 
-// ==================================================
-// VERIFY OTP THROUGH RISU
-// ==================================================
+    const result = await transporter.sendMail({
+        from: process.env.GMAIL_USER,
+        to,
+        subject,
+        html
+    });
 
-async function verifyOTP(
-    email,
-    sessionId,
-    code
-) {
-    try {
-        const response = await fetch(
-            `${RISU_API_URL}/api/v1/backend-otp/verify`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Authorization":
-                        `Bearer ${process.env.RISU_API_KEY}`,
-
-                    "Content-Type":
-                        "application/json"
-                },
-
-                body: JSON.stringify({
-                    sessionId: sessionId,
-                    email: email,
-                    code: code
-                })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            console.error(
-                "❌ RISU OTP VERIFY ERROR"
-            );
-
-            console.error(
-                "Status:",
-                response.status
-            );
-
-            console.error(
-                "Response:",
-                data
-            );
-
-            throw new Error(
-                data.message ||
-                "Invalid OTP"
-            );
-        }
-
-        console.log("================================");
-        console.log("✅ RISU OTP VERIFIED");
-        console.log("EMAIL:", email);
-        console.log("================================");
-
-        return data;
-
-    } catch (error) {
-        console.error(
-            "❌ Risu OTP Verify Error:",
-            error
-        );
-
-        throw error;
-    }
+    console.log("Email sent successfully to:", to);
+    return result;
 }
 
-
-// ==================================================
-// SEND NORMAL EMAIL THROUGH RISU
-// Used for complaint emails
-// ==================================================
-
-async function sendEmail({
-    to,
-    subject,
-    html
-}) {
-
-    if (!to) {
-        throw new Error(
-            "Recipient email is required"
-        );
-    }
-
-    if (!subject) {
-        throw new Error(
-            "Email subject is required"
-        );
-    }
-
-    if (!html) {
-        throw new Error(
-            "Email HTML is required"
-        );
-    }
-
-    if (!process.env.RISU_API_KEY) {
-        throw new Error(
-            "RISU_API_KEY is not configured"
-        );
-    }
-
-    try {
-
-        console.log("================================");
-        console.log("📧 SENDING EMAIL THROUGH RISU");
-        console.log("TO:", to);
-        console.log("SUBJECT:", subject);
-        console.log("================================");
-
-
-        const response = await fetch(
-            `${RISU_API_URL}/api/v1/emails`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Authorization":
-                        `Bearer ${process.env.RISU_API_KEY}`,
-
-                    "Content-Type":
-                        "application/json"
-                },
-
-                body: JSON.stringify({
-                    to: [to],
-                    subject: subject,
-                    html: html
-                })
-            }
-        );
-
-
-        const data = await response.json();
-
-
-        if (!response.ok) {
-
-            console.error(
-                "================================"
-            );
-
-            console.error(
-                "❌ RISU EMAIL ERROR"
-            );
-
-            console.error(
-                "Status:",
-                response.status
-            );
-
-            console.error(
-                "Response:",
-                data
-            );
-
-            console.error(
-                "================================"
-            );
-
-
-            throw new Error(
-                data.message ||
-                data.error ||
-                "Failed to send email"
-            );
-        }
-
-
-        console.log(
-            "================================"
-        );
-
-        console.log(
-            "✅ EMAIL SENT SUCCESSFULLY"
-        );
-
-        console.log(
-            "TO:",
-            to
-        );
-
-        console.log(
-            "RISU RESPONSE:",
-            data
-        );
-
-        console.log(
-            "================================"
-        );
-
-
-        return data;
-
-    } catch (error) {
-
-        console.error(
-            "❌ Complaint email error:",
-            error
-        );
-
-        throw error;
-    }
-}
 
 
 // ==================================================
@@ -598,18 +398,9 @@ async function sendComplaintEmail(
 }
 
 
-// ==================================================
-// EXPORT
-// ==================================================
 
 module.exports = {
-
     sendOTP,
-
-    verifyOTP,
-
     sendEmail,
-
     sendComplaintEmail
-
 };
